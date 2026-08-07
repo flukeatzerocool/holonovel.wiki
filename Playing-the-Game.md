@@ -48,11 +48,23 @@ store that survives every campaign and rebuild:
 
 > "Show me my character sheet."
 
-Outputs in Markdown (readable) or ASCII (compact). The sheet includes
-stats, saves, skills, equipment, spells, features, and personality fields.
+The sheet isn't a template — it's built from your ruleset. The builder
+reads every stat, save, and derived field the rulebook defines, then
+renders them in the ruleset's own format and order. D&D gets your six
+abilities and proficiency bonus. Mothership gets your four stats and
+Stress. If the ruleset doesn't provide a character sheet at all, the
+spec designs one from the entity model extracted during discovery.
 
-Source: spec §5.2 (REQ-104 — dual-mode creation), spec §5.8 (REQ-074 —
-multi-character support), README.md §3 (Character).
+Outputs in Markdown (readable) or ASCII (compact). The sheet is always
+live — every condition, wound, and level-up updates it in place.
+
+You can also feed the Convert workflow a character sheet from your
+group's PDF or template. The builder indexes it alongside the ruleset
+as a reference resource.
+
+Source: spec §5.1 (REQ-004a — ruleset baseline format, REQ-060 —
+comprehensive output), spec §5.2 (REQ-104 — dual-mode creation),
+spec §6.2 (character sheet intake).
 
 ## Dice
 
