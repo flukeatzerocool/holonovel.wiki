@@ -4,8 +4,10 @@
 
 You have the books. You know the rules. Holonovel makes your AI know them too —
 a single specification reads every mechanic, extracts every table, and builds you
-a complete MCP game server. D&D 5e today. Mothership tomorrow. Your books. Your
-server. Your table.
+a complete MCP game server. [D&D 5e](https://dnd.wizards.com) today.
+[Mothership](https://www.tuesdayknightgames.com/pages/mothership-rpg) tomorrow.
+[Call of Cthulhu](https://www.chaosium.com/call-of-cthulhu-rpg/) next.
+[Pathfinder](https://paizo.com/pathfinder) whenever. Your books. Your server. Your table.
 
 ## What's here
 
@@ -23,8 +25,6 @@ The D&D 5e SRD v5.1 server is built and verified: 58 tools, 1,021 indexed
 ruleset sections, 33 resources, 5 prompts. All blocking Gauntlet scenarios pass.
 Ten seconds to your first AI Game Master.
 
-The Mothership server is under active development.
-
 ## What's what
 
 **Holonovel the specification** (`holonovel.md`) — one file, 4,576 lines,
@@ -35,9 +35,6 @@ servers are disposable and rebuilt on demand. (See spec §1, §6.)
 **The D&D 5e server** (`dnd5e/`) — a pre-built reference implementation.
 Install it and play. It also proves the spec works — every line of server code
 was generated from the D&D 5e SRD v5.1 by following the spec's Build workflow.
-
-**The Mothership server** (`mothership/`) — built from the Mothership Sci-Fi
-Horror RPG. Under active development.
 
 **MCP (Model Context Protocol)** — the protocol Holonovel servers speak.
 Your AI client (Claude, DeepSeek, etc.) connects to the server, and the server
@@ -52,7 +49,6 @@ else. No cloud. No sync. The server runs on your machine. (See spec Appendix D.)
 | README (project overview) | [`README.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/README.md) |
 | Changelog | [`CHANGELOG.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/CHANGELOG.md) |
 | D&D 5e server | [`dnd5e/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/dnd5e) |
-| Mothership server | [`mothership/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/mothership) |
 | Issues & bugs | [Issues](https://git.gay/flukeatzerocool/Holonovel/issues) |
 | Source code | [Repository](https://git.gay/flukeatzerocool/Holonovel) |
 
