@@ -3,20 +3,16 @@
 - [Home](Home)
 - [What Holonovel Is](What-Holonovel-Is)
 
-**For Players**
+**For Players and Game Masters**
 - [Getting Started](Getting-Started)
-- [Playing the Game](Playing-the-Game)
-
-**For Game Masters**
-- [Game Mastering](Game-Mastering)
+- [Hats and Playing the Game](Hats-and-Playing)
+- [World and Narrative Model](World-and-Narrative-Model)
+- [Novels](Novels)
 - [Adventure Modules](Adventure-Modules)
 - [Lorebooks](Lorebooks)
 
 **For Builders**
-- [Building a Server](Building-a-Server)
-- [Updating a Server](Updating-a-Server)
-
-**For Spec Contributors**
+- [Jobs](Jobs)
 - [Spec Contributing](Spec-Contributing)
 
 **Reference**

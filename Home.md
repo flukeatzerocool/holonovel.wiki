@@ -20,12 +20,12 @@ servers are rebuilt on demand.
 
 | You are a... | Start here |
 |-------------|-----------|
-| **New to Holonovel** — what is this thing and why should you care? | [What Holonovel Is](What-Holonovel-Is) |
-| **Player** — you want to play D&D with an AI Game Master | [Getting Started](Getting-Started) |
-| **Game Master** — you want to run worlds, not track spreadsheets | [Game Mastering](Game-Mastering) |
-| **Builder** — you have rulebooks and want a server for your system | [Building a Server](Building-a-Server) |
-| **Server maintainer** — your spec changed and you need to update | [Updating a Server](Updating-a-Server) |
-| **Spec contributor** — you want to improve the specification itself | [Spec Contributing](Spec-Contributing) |
+| **New to Holonovel** — what is this and why should you care? | [What Holonovel Is](What-Holonovel-Is) |
+| **Player** — you want to play with an AI Game Master | [Getting Started](Getting-Started) → [Hats and Playing the Game](Hats-and-Playing) |
+| **Game Master** — you want to run worlds | [World and Narrative Model](World-and-Narrative-Model) → [Novels](Novels) → [Hats and Playing the Game](Hats-and-Playing) |
+| **Builder** — you have rulebooks and want a server | [Jobs](Jobs) |
+| **Server maintainer** — your spec changed, your server needs to follow | [Jobs](Jobs) |
+| **Spec contributor** — you want to improve the specification | [Spec Contributing](Spec-Contributing) |
 
 ## Feature inventory
 
@@ -49,8 +49,8 @@ while you spectate. Adjustable autonomy controls AI independence.
 
 ### World model
 Rooms, exits, containers, supports, doors — a real containment graph, not
-prose. Parser commands: `go north`, `take lamp`, `open chest`, `lock door`,
-`look`. Exits connect automatically in both directions. Rooms track contents.
+prose. Parser commands: go north, take lamp, open chest, lock door, look.
+Exits connect automatically in both directions. Rooms track contents.
 Powered by the Inform programming language.
 
 ### Narrative tools
