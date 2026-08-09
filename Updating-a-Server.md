@@ -63,8 +63,8 @@ updates, state model extensions. Each change cites its REQ.
 ### 4. Scoped verification
 
 The AI re-runs only the Gauntlet sub-workflows exercised by the changed surfaces —
-not the full 22-scenario suite. The surface-to-scenario mapping in §6.6 determines
-which scenarios to run. S1 (tool surface sweep) is always selected when new tools
+not the full 29-sub-workflow suite. The surface-to-sub-workflow mapping in §6.6 determines
+which sub-workflows to run. S1 (tool surface sweep) is always selected when new tools
 are added.
 
 Example: if only hat gating changed, only S6 (cross-hat boundary enforcement),
@@ -89,7 +89,7 @@ the server changed underneath them.
 - **Nuclear rebuild** (deleting `.holonovel-state/`): Roster survives (it's in
   `roster/`). Novels must be re-imported from exports.
 
-Source: spec §11.1 (Rebuild scenarios).
+Source: spec §6.7 (Update and rebuild), spec §11 (enrichment lifecycle).
 
 ## After the update
 
@@ -103,4 +103,4 @@ they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.

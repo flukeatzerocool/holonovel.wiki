@@ -7,7 +7,9 @@ a single specification reads every mechanic, extracts every table, and builds yo
 a complete MCP game server. [D&D 5e](https://dnd.wizards.com) today.
 [Mothership](https://www.tuesdayknightgames.com/pages/mothership-rpg) tomorrow.
 [Call of Cthulhu](https://www.chaosium.com/call-of-cthulhu-rpg/) next.
-[Pathfinder](https://paizo.com/pathfinder) whenever. Your books. Your server. Your table.
+[Pathfinder](https://paizo.com/pathfinder) whenever. And no ruleset at all? The
+[Inform server](#what-ships-today) gives you a ruleset-free world model and parser
+for interactive fiction. Your books. Your server. Your table.
 
 ## What's here
 
@@ -21,16 +23,21 @@ a complete MCP game server. [D&D 5e](https://dnd.wizards.com) today.
 
 ## What ships today
 
-The D&D 5e SRD v5.1 server is built and verified: 58 tools, 1,021 indexed
-ruleset sections, 33 resources, 5 prompts. All blocking Gauntlet scenarios pass.
-Ten seconds to your first AI Game Master.
+The **D&D 5e** SRD v5.1 server is built and verified: 63 tools, 1,817 indexed
+entries, 4 resources, 5 prompts. All blocking Gauntlet sub-workflows pass.
+
+The **Inform** server (`@holonovel/inform`) ships ruleset-free: ~44 tools, ~22
+resources, 5 prompts. World model, parser commands, hat gating, and the full
+narrative scaffold — no rulebook needed. All 13 Inform Gauntlet sub-workflows
+pass.
 
 ## What's what
 
-**Holonovel the specification** (`holonovel.md`) — one file, 4,576 lines,
-117 requirements, 6 verification gates. It tells an AI how to read any tabletop
-RPG rulebook and build an MCP server from it. The spec is the permanent artifact;
-servers are disposable and rebuilt on demand. (See spec §1, §6.)
+**Holonovel the specification** (`holonovel.md`) — one file, 10,934 lines,
+272 requirements, 7 verification workflows (G0a, G0b, G2–G6). It tells an AI how
+to read any tabletop RPG rulebook and build an MCP server from it. The spec is
+the permanent artifact; servers are disposable and rebuilt on demand. (See spec
+§1, §6.)
 
 **The D&D 5e server** (`dnd5e/`) — a pre-built reference implementation.
 Install it and play. It also proves the spec works — every line of server code
@@ -57,4 +64,4 @@ else. No cloud. No sync. The server runs on your machine. (See spec Appendix D.)
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.

@@ -63,7 +63,7 @@ group's PDF or template. The builder indexes it alongside the ruleset
 as a reference resource.
 
 Source: spec §5.1 (REQ-004a — ruleset baseline format, REQ-060 —
-comprehensive output), spec §5.2 (REQ-104 — dual-mode creation),
+comprehensive output), spec §5.4 (REQ-104 — dual-mode creation),
 spec §6.2 (character sheet intake).
 
 ## Dice
@@ -83,7 +83,7 @@ Saving throws, skill checks, and weapon attacks all follow the same pattern:
 you describe what you're doing, the AI picks the right tool and reports
 the outcome with full transparency.
 
-Source: spec §5.3 (REQ-003 — roll transparency), README.md §3 (Dice).
+Source: spec §5.1 (REQ-003 — roll transparency), README.md §3 (Dice).
 
 ## Action suggestions
 
@@ -97,7 +97,7 @@ context-sensitive — they know the scene type, your conditions, and your
 hat's visible tools. Multiple plausible tools may be returned for ambiguous
 intents. Unrecognized intents return an empty list — no guesswork.
 
-Source: spec §5.2 (REQ-023, REQ-084), README.md §3 (Action Suggestions).
+Source: spec §5.3 (REQ-023), §5.8 (REQ-084), README.md §3 (Action Suggestions).
 
 ## Looking up rules
 
@@ -112,8 +112,8 @@ Every result cites a source page. Full-text search returns match context,
 ordered by relevance. Canonical lookups include pointers to related sections
 when the source text cross-references them.
 
-Source: spec §5.2 (REQ-110 through REQ-114 — rules access), README.md §3
-(Rules Access).
+Source: spec §5.1 (REQ-113), §5.2 (REQ-111), §5.3 (REQ-110, REQ-112), §5.8
+(REQ-114) — rules access, README.md §3 (Rules Access).
 
 ## Player signals
 
@@ -139,7 +139,7 @@ Every mutation is a snapshot. Undo reverts the last step — 10 levels minimum
 per hat. Redo puts it back. The undo stack survives server restarts.
 Mutations clear the redo stack, matching standard undo/redo semantics.
 
-Source: spec §5.7 (REQ-041, REQ-116). README.md §3 (State & Recovery).
+Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 
 ## See also
 
@@ -147,4 +147,4 @@ Source: spec §5.7 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.

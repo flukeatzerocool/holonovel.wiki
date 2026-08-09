@@ -20,6 +20,11 @@ Building takes four workflows, any of which can run independently:
 | **Enrich** | Search the web for community play advice, lore templates, action patterns. | You want GM aids from real players. |
 | **Update** | Reconcile an existing server with a revised spec. Gap audit, implement, re-verify. | The spec changed and your server needs to follow. |
 
+The Build workflow also supports a **ruleset-free** mode (§6.2) — a B1=none build
+that produces an Inform server (`@holonovel/inform`) with the full narrative scaffold,
+world model, parser commands, and hat gating, but no ruleset-specific mechanics. Use
+this when you want interactive fiction infrastructure without a rulebook.
+
 Source: spec §6.1 (Workflow overview).
 
 ## Prerequisites
@@ -37,20 +42,25 @@ Source: README.md §6.
 
 ## How it works
 
-The Build workflow runs in five phases:
+The Build workflow runs in six phases (§6.2–§6.7):
 
 ### 1. Intake (§6.2)
 
 The AI asks you a batch of questions — which workflows to run, where your rulebook is,
-what to call the server, where to save data, which AI client you use. Answer once;
-answers go into `DECISIONS.md`. The AI confirms everything back before starting.
+what to call the server, where to save data, which AI client you use. For ruleset-free
+builds (B1=none), the ruleset questions are skipped. Answers go into `DECISIONS.md`.
+The AI confirms everything back before starting.
 
-### 2. Verification Gate 0 (§6.2)
+### 2. Verification Workflows G0a and G0b (§8)
 
-The AI checks your rulebook is readable, well-formed, and structurally sound. Counts
+G0a checks your rulebook is readable, well-formed, and structurally sound. Counts
 headings, tables, links. If the source isn't Markdown, the Convert workflow runs first
 (Appendix G). A viability pre-check warns if the ruleset has too few mechanical sections
 to produce a playable server.
+
+G0b verifies MCP conformance — the running server against the Appendix D checklist.
+Every check must pass. This is a ruleset-facing workflow; ruleset-free builds skip
+ruleset-specific checks and report "no ruleset — skipped."
 
 ### 3. Discovery (§6.3)
 
@@ -82,9 +92,9 @@ Six dependency-ordered steps, each with an acceptance check:
 The spec is copied into the server directory during Layer 1, establishing the
 `spec://build` resource (REQ-105).
 
-### 5. Verification and Convergence (§6.5, §6.6)
+### 5. Verification and Convergence (§6.5)
 
-The convergence loop measures six quality metrics in two phases:
+The convergence loop measures quality metrics in two phases:
 - **Phase 1** — extraction quality (confidence, extraction/conversion fidelity)
 - **Phase 2** — construction quality (MUST coverage, mechanics fidelity, process
   compliance)
@@ -92,11 +102,16 @@ The convergence loop measures six quality metrics in two phases:
 If thresholds aren't met, the AI iterates. A second model cross-audits the first when
 available — catching defects a single model would miss.
 
-The **Gauntlet** (§6.6) runs 22 adversarial scenarios — combat endurance, hat boundary
-enforcement, corrupted state recovery, 50-round combat stress testing. Blocking
-scenarios must pass. Failures feed back into the convergence loop.
+### 6. The Gauntlet (§6.6)
 
-Source: spec §6.2–§6.6.
+The Gauntlet runs 29 adversarial sub-workflows — tool surface sweeps, combat endurance,
+hat boundary enforcement, corrupted state recovery, 50-round combat stress testing,
+and narrative lifecycle scenarios. 16 blocking sub-workflows must pass. Failures feed
+back into the convergence loop per REQ-208. After two stalled Gauntlet iterations,
+residual failures are logged as accepted limitations.
+
+For ruleset-free Inform builds, the 13-sub-workflow Inform Gauntlet (I1–I13) applies
+instead, with 7 blocking sub-workflows (§6.6, §8 G5).
 
 ## What you get
 
@@ -123,4 +138,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Spec Contributing](Spec-Contributing) — improving the specification itself
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.

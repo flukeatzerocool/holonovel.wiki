@@ -5,22 +5,22 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, 4,576 lines. It's structured in layers:
+`holonovel.md` is one file, 10,934 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
 | §1 | Mission and play model | You need to understand what Holonovel is |
 | §2 | Requirements at a glance | You want a map of the REQ namespace |
-| §3 | How this build fails (6 failure modes, fault trees) | You're hardening against a known failure |
+| §3 | How this build fails (7 failure modes, fault trees) | You're hardening against a known failure |
 | §4 | Standing rules and terminology | You're writing new REQs or builder instructions |
-| §5 | Requirements (117 REQs across 9 domains) | You're auditing or modifying a specific REQ |
+| §5 | Requirements (272 REQs) | You're auditing or modifying a specific REQ |
 | §6 | Build process (intake, discovery, construction, verification, updates) | You're changing how builders work |
 | §7 | Runtime conventions (anchors, IDs, output contracts, state model) | You're changing server surface contracts |
-| §8 | Verification workflows (G0–G5, Gauntlet) | You're changing how builds are verified |
+| §8 | Verification workflows (G0a, G0b, G2–G6, Gauntlet) | You're changing how builds are verified |
 | §9 | Artifacts and handoff (4 artifacts, 12 checks) | You're changing what builds produce |
 | §10 | Independent verification (adversarial round) | You're hardening cross-model verification |
 | §11 | Optional workflows (enrichment) | You're changing community-sourced content |
-| Appendices A–S | Parsing principles, fixtures, formats, catalogs, threat model | You're implementing or verifying a specific subsystem |
+| Appendices A–Y | Parsing principles, fixtures, formats, catalogs, threat model | You're implementing or verifying a specific subsystem |
 
 Source: holonovel.md "How to read this specification."
 
@@ -81,7 +81,7 @@ Before committing any spec change:
 npm run check
 ```
 
-This runs six checks:
+This runs seven checks:
 
 | Command | What it checks |
 |---------|---------------|
@@ -91,6 +91,7 @@ This runs six checks:
 | `npm run scan-ambiguity` | Hedging, vague qualifiers in REQ bodies |
 | `npm run check-cross-refs` | Dead citations, orphan REQs, divergent scope |
 | `npm run detect-dupes` | Near-duplicate paragraphs within 40-sentence window |
+| `npm run validate-readme` | README guardrail (design comment, headings, tool names, voice, links, comparison table) |
 
 Also available:
 
@@ -128,7 +129,7 @@ After changing `holonovel.md`, before committing:
 - [ ] `npm run check` passes with 0 errors
 - [ ] All cross-section counts match their targets (e.g., §6.5 metric count matches
   REQ-025 text)
-- [ ] Appendix ranges like "Appendices A–S" match actual appendix count
+- [ ] Appendix ranges like "Appendices A–Y" match actual appendix count
 - [ ] No REQ body contains parameter types, `Default:` clauses, or enumerated
   catalogs — `npm run validate` flags these
 - [ ] Renamed headings or appendices are followed by a spec-wide grep for stale
@@ -150,4 +151,4 @@ Source: SPEC-QUEUE.md.
 - [Building a Server](Building-a-Server) — how spec changes become running servers
 - [Updating a Server](Updating-a-Server) — applying spec changes to existing servers
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.

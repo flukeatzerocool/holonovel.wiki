@@ -30,7 +30,7 @@ npm install
 npm run build
 ```
 
-That's it. The server is built. It indexes 1,021 ruleset sections — every spell,
+That's it. The server is built. It indexes 1,817 entries — every spell,
 monster, class, and mechanic from the D&D 5e SRD v5.1.
 
 ## Connect your MCP client
@@ -95,4 +95,4 @@ Source: spec §1 (play model), spec §5.5 (hats and access), README.md §3
 
 - [FAQ](FAQ) — common setup problems and solutions
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-08.
