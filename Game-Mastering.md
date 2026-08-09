@@ -1,7 +1,16 @@
 # Game Mastering
 
 **How-to.** For Game Masters. You know how to play. This page covers every
-GM tool — scenes, NPCs, lore, countdowns, combat, adventures, and safety nets.
+GM tool — scenes, NPCs, lore, countdowns, combat, campaigns, and safety nets.
+Everything is done by talking. The engine handles the state.
+
+## What makes this different
+
+In a traditional TTRPG, the GM tracks everything in their head. In most AI
+roleplaying tools, the GM tracks everything by typing it into prompts and
+hoping the AI remembers. In Holonovel, the engine tracks everything for you —
+structured, queryable, permanent. You set the scene. You create the NPCs. You
+trigger the lore. The engine remembers it all. The AI narrates from it.
 
 ## Novels
 
@@ -50,11 +59,56 @@ NPC speaks in-character, examples render ahead of trait descriptions.
 
 > "Make Sister Mora sound like this: [dialogue examples]"
 
-Update NPCs on the fly. Remove them when they leave the scene. NPCs persist
-in the Novel across server restarts.
+### NPC memory and evolution
 
-Source: spec §5.6 (REQ-077, REQ-126, REQ-127), README.md §3 (Narrative
-Management).
+NPCs maintain independent memories of their interactions with the party. The
+engine records what each NPC witnessed and tracks their disposition
+automatically — threaten the blacksmith and `disposition` shifts to `hostile`.
+Help them and it shifts toward `friendly`. This isn't a prompt instruction.
+It's structured state that persists across scenes and sessions. Every
+subsequent interaction reflects these changes without you needing to manually
+update anything.
+
+Source: spec §5.6 (REQ-077, REQ-126, REQ-127, REQ-311), README.md §3
+(Narrative Management).
+
+## Campaign Memory
+
+The engine maintains a Campaign Memory — a fact store organized per NPC, per
+plot thread, and per location. Every significant event is recorded
+automatically: NPC X said Y to character Z in scene W. Faction standing
+changes. Clues discovered. Relationships formed. This memory survives rebuilds
+and is reinjected as canonical context in your GM briefing, prioritized by
+relevance to the current scene.
+
+You never need to remember what happened 12 scenes ago. The engine remembers
+for you.
+
+Source: REQ-310.
+
+## World in Motion
+
+The world doesn't freeze when the party leaves. Between scenes, NPCs pursue
+their goals. Faction agendas advance. Consequences from player actions ripple
+through connected entities. The blacksmith the party threatened might have
+fled town. The rival faction the party ignored might have consolidated power.
+
+You see these changes in the `World in Motion` section of your GM briefing,
+with options to accept, modify, or defer each one. The engine proposes.
+You decide.
+
+Source: REQ-233a.
+
+## Narrative Freshness
+
+The AI's narrative prose is archived for the audit log and story journal but
+is **not** re-injected as raw text into future context windows. What enters
+the next context is the structured state delta — the facts, not the prose.
+This is the architecture that breaks the copy-of-a-copy loop: characters don't
+converge toward the model's default voice because the AI's own past output
+isn't contaminating the window.
+
+Source: spec §7.3a.
 
 ## Lore
 
@@ -145,6 +199,34 @@ for the reference.
 
 Source: spec §5.6 (REQ-079, REQ-132), README.md §3 (Adventures & Encounters).
 
+## Hats and roles
+
+You run the show, but you're not forced to stay in one hat:
+
+- **Game Master hat** — your default. Full access. You narrate, the AI plays
+  the characters.
+- **Player hat** — switch to experience the game from the other side. The AI
+  becomes your GM.
+- **Observer hat** — sit back and watch the AI run the entire table, playing
+  both Player and Game Master while you spectate. Set your autonomy level to
+  control how much the AI acts independently vs. defers to you for mechanical
+  decisions.
+
+The AI's narrative role is the counterpart of the active hat by default. You
+can lock it to a fixed role via `TTRPG_AI_ROLE`.
+
+Source: REQ-304, REQ-305, REQ-306.
+
+## Knowledge gating
+
+Characters only know what they were present for. The engine tracks entity
+presence per scene and gates knowledge accordingly. A scouting rogue sees
+things the party doesn't. An NPC absent from a scene doesn't learn what
+happened there. This makes split-party play mechanically sound — no more
+"pretending" characters don't know things.
+
+Source: REQ-307, REQ-308.
+
 ## Export and import
 
 > "Export the entire campaign."
@@ -179,4 +261,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Lorebooks](Lorebooks) — lorebook interchange format
 - [Playing the Game](Playing-the-Game) — the player side
 
-Last updated: 2026-08-08.
+Last updated: 2026-08-09.

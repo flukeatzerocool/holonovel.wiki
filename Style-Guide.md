@@ -181,4 +181,9 @@ Before publishing a page, verify:
 - [ ] Source citations present for claims.
 - [ ] Last updated date in footer.
 
-Last updated: 2026-08-06.
+## See also
+
+- [Home](Home) — the page that sets the tone
+- [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
+
+Last updated: 2026-08-09.

@@ -5,19 +5,19 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, 10,934 lines. It's structured in layers:
+`holonovel.md` is one file, 11,256 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
 | §1 | Mission and play model | You need to understand what Holonovel is |
 | §2 | Requirements at a glance | You want a map of the REQ namespace |
-| §3 | How this build fails (7 failure modes, fault trees) | You're hardening against a known failure |
+| §3 | How this build fails (failure modes, fault trees) | You're hardening against a known failure |
 | §4 | Standing rules and terminology | You're writing new REQs or builder instructions |
-| §5 | Requirements (272 REQs) | You're auditing or modifying a specific REQ |
+| §5 | Requirements (286 REQs) | You're auditing or modifying a specific REQ |
 | §6 | Build process (intake, discovery, construction, verification, updates) | You're changing how builders work |
-| §7 | Runtime conventions (anchors, IDs, output contracts, state model) | You're changing server surface contracts |
+| §7 | Runtime conventions (anchors, IDs, output contracts, state model, Narrative Freshness) | You're changing server surface contracts |
 | §8 | Verification workflows (G0a, G0b, G2–G6, Gauntlet) | You're changing how builds are verified |
-| §9 | Artifacts and handoff (4 artifacts, 12 checks) | You're changing what builds produce |
+| §9 | Artifacts and handoff (4 artifacts, 14 verification steps) | You're changing what builds produce |
 | §10 | Independent verification (adversarial round) | You're hardening cross-model verification |
 | §11 | Optional workflows (enrichment) | You're changing community-sourced content |
 | Appendices A–Y | Parsing principles, fixtures, formats, catalogs, threat model | You're implementing or verifying a specific subsystem |
@@ -30,8 +30,8 @@ The process for improving a subsystem is documented in
 `SPEC-QUEUE.md`. It runs in three phases:
 
 **Phase 0 — Discovery.** Read the specification section, the CHANGELOG for its
-revision history, the dnd5e implementation as a reference, and the `SPEC-QUEUE.md`
-for prior research. Collect open questions.
+revision history, the dnd5e-holonovel implementation as a reference, and the
+`SPEC-QUEUE.md` for prior research. Collect open questions.
 
 **Phase 1 — Research.** Load web research against community best practices,
 competing implementations, and subject-matter norms. Search across community forums,
@@ -43,7 +43,7 @@ diffs. Plans land in `.holonovel-state/queue-plans/` with machine-readable
 delimiters (`<!-- PLAN_BEGIN -->`, `<!-- CHANGE_BEGIN N -->`).
 
 **Phase 3 — Execute.** Apply approved changes, run `npm run check`, run the
-spec-driven update workflow to sync the dnd5e server, run the scoped Gauntlet,
+spec-driven update workflow to sync servers, run the scoped Gauntlet,
 commit everything as one batch.
 
 Source: SPEC-QUEUE.md, scripts/research-protocol.md.
@@ -102,7 +102,7 @@ Also available:
 | `npm run graph-deps` | REQ dependency graph (DOT/Graphviz) |
 | `npm run spec-health-trends` | REQ count, test count, cross-ref density |
 
-Source: README.md §6, AGENTS.md.
+Source: README.md §5, AGENTS.md.
 
 ## REQ authoring conventions
 
@@ -151,4 +151,4 @@ Source: SPEC-QUEUE.md.
 - [Building a Server](Building-a-Server) — how spec changes become running servers
 - [Updating a Server](Updating-a-Server) — applying spec changes to existing servers
 
-Last updated: 2026-08-08.
+Last updated: 2026-08-09.

@@ -63,7 +63,7 @@ updates, state model extensions. Each change cites its REQ.
 ### 4. Scoped verification
 
 The AI re-runs only the Gauntlet sub-workflows exercised by the changed surfaces —
-not the full 29-sub-workflow suite. The surface-to-sub-workflow mapping in §6.6 determines
+not the full Gauntlet suite. The surface-to-sub-workflow mapping in §6.6 determines
 which sub-workflows to run. S1 (tool surface sweep) is always selected when new tools
 are added.
 
@@ -103,4 +103,4 @@ they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-Last updated: 2026-08-08.
+Last updated: 2026-08-09.

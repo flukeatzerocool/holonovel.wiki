@@ -111,4 +111,4 @@ Source: REQ-083, REQ-022.
 - [Game Mastering](Game-Mastering) — creating and managing lore entries in play
 - [Adventure Modules](Adventure-Modules) — adventure module format
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-09.

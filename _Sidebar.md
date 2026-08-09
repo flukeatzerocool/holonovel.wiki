@@ -1,6 +1,7 @@
 **Holonovel Wiki**
 
 - [Home](Home)
+- [What Holonovel Is](What-Holonovel-Is)
 
 **For Players**
 - [Getting Started](Getting-Started)

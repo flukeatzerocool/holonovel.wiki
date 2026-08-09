@@ -119,4 +119,4 @@ Source: REQ-079, REQ-132.
 - [Game Mastering](Game-Mastering) — loading and running adventures
 - [Lorebooks](Lorebooks) — lorebook interchange format
 
-Last updated: 2026-08-06.
+Last updated: 2026-08-09.

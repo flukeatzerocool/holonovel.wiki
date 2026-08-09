@@ -11,7 +11,7 @@ at the spec, give it your rulebook, and the AI reads every mechanic, extracts ev
 table, and builds a complete MCP server. The spec is the permanent artifact; the
 server is disposable and rebuilt on demand.
 
-Building takes four workflows, any of which can run independently:
+Building involves these workflows:
 
 | Workflow | What it does | When you need it |
 |----------|-------------|-----------------|
@@ -20,8 +20,8 @@ Building takes four workflows, any of which can run independently:
 | **Enrich** | Search the web for community play advice, lore templates, action patterns. | You want GM aids from real players. |
 | **Update** | Reconcile an existing server with a revised spec. Gap audit, implement, re-verify. | The spec changed and your server needs to follow. |
 
-The Build workflow also supports a **ruleset-free** mode (§6.2) — a B1=none build
-that produces an Inform server (`@holonovel/inform`) with the full narrative scaffold,
+The Build workflow supports a **ruleset-free** mode (§6.2) — a build that
+produces an Inform server (`@holonovel/inform`) with the full narrative scaffold,
 world model, parser commands, and hat gating, but no ruleset-specific mechanics. Use
 this when you want interactive fiction infrastructure without a rulebook.
 
@@ -38,7 +38,7 @@ Source: spec §6.1 (Workflow overview).
    sources via the Convert workflow. No books handy? The spec's permissive catalog
    (Appendix I) lists 10 freely-licensed games the agent can scrape for you.
 
-Source: README.md §6.
+Source: README.md §5.
 
 ## How it works
 
@@ -48,7 +48,7 @@ The Build workflow runs in six phases (§6.2–§6.7):
 
 The AI asks you a batch of questions — which workflows to run, where your rulebook is,
 what to call the server, where to save data, which AI client you use. For ruleset-free
-builds (B1=none), the ruleset questions are skipped. Answers go into `DECISIONS.md`.
+builds, the ruleset questions are skipped. Answers go into `DECISIONS.md`.
 The AI confirms everything back before starting.
 
 ### 2. Verification Workflows G0a and G0b (§8)
@@ -64,10 +64,11 @@ ruleset-specific checks and report "no ruleset — skipped."
 
 ### 3. Discovery (§6.3)
 
-The AI reads your rulebook in chunks of 10 mechanical sections. For each chunk, it
-extracts: concepts (stats, conditions, statuses), entities (character types, monsters,
-NPCs), actions (resolution mechanics, commands, generation tables), tables (lookup and
-generation), the core resolution mechanic, player/GM roles, and guidance text.
+The AI reads your rulebook, chunking dynamically based on structural boundaries
+(headings, tables, section density). For each chunk, it extracts: concepts (stats,
+conditions, statuses), entities (character types, monsters, NPCs), actions (resolution
+mechanics, commands, generation tables), tables (lookup and generation), the core
+resolution mechanic, player/GM roles, and guidance text.
 
 Discovery produces two artifacts:
 - **RULESET_MODEL.md** — the semantic model with citations, confidence labels, and a
@@ -89,7 +90,7 @@ Six dependency-ordered steps, each with an acceptance check:
 6. Client config — writes MCP client configuration, verifies key names against the
    target client's schema
 
-The spec is copied into the server directory during Layer 1, establishing the
+The spec is copied into the server directory during construction, establishing the
 `spec://build` resource (REQ-105).
 
 ### 5. Verification and Convergence (§6.5)
@@ -100,18 +101,19 @@ The convergence loop measures quality metrics in two phases:
   compliance)
 
 If thresholds aren't met, the AI iterates. A second model cross-audits the first when
-available — catching defects a single model would miss.
+available — catching defects a single model would miss. Convergence results are cached
+so incremental updates can skip unchanged phases.
 
 ### 6. The Gauntlet (§6.6)
 
-The Gauntlet runs 29 adversarial sub-workflows — tool surface sweeps, combat endurance,
-hat boundary enforcement, corrupted state recovery, 50-round combat stress testing,
-and narrative lifecycle scenarios. 16 blocking sub-workflows must pass. Failures feed
+The Gauntlet runs adversarial sub-workflows — tool surface sweeps, combat endurance,
+hat boundary enforcement, corrupted state recovery, combat stress testing, and
+narrative lifecycle scenarios. Blocking sub-workflows must pass. Failures feed
 back into the convergence loop per REQ-208. After two stalled Gauntlet iterations,
 residual failures are logged as accepted limitations.
 
-For ruleset-free Inform builds, the 13-sub-workflow Inform Gauntlet (I1–I13) applies
-instead, with 7 blocking sub-workflows (§6.6, §8 G5).
+For ruleset-free Inform builds, a separate Inform Gauntlet applies with its own
+sub-workflow set (§6.6, §8 G5).
 
 ## What you get
 
@@ -138,4 +140,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Spec Contributing](Spec-Contributing) — improving the specification itself
 
-Last updated: 2026-08-08.
+Last updated: 2026-08-09.
