@@ -61,9 +61,9 @@ store that survives every campaign and rebuild:
 
 The sheet isn't a template — it's built from your ruleset. The builder
 reads every stat, save, and derived field the rulebook defines, then
-renders them in the ruleset's own format and order. D&D gets your six
-abilities and proficiency bonus. Mothership gets your four stats and
-Stress.
+renders them in the ruleset's own format and order. D&D gets six abilities
+and proficiency bonus; whatever system you play gets whatever stats it
+defines.
 
 Outputs in Markdown (readable) or ASCII (compact). The sheet is always
 live — every condition, wound, and level-up updates it in place.

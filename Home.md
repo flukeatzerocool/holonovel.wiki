@@ -1,20 +1,20 @@
 # Holonovel
 
-**You talk. The engine handles the rest.**
+Holonovel is an MCP game server that reads tabletop RPG rulebooks and builds a
+running server — dice, combat, character management, rules lookup, narrative
+tools, world model, and campaign persistence. The engine enforces every rule.
+The AI narrates. D&D 5e ships today.
 
-You've played with AI storytellers. You know the arc — the AI invents a spell that
-doesn't exist, forgets your companion's name three messages later, makes the villain
-weirdly cooperative. The problem isn't the AI. It's that there's nothing behind the AI.
+## What ships in this repo
 
-Holonovel puts an engine behind it. You speak in natural language — "Start a new game,"
-"Attack the ogre," "Fireball the goblins." The engine enforces every rule, tracks every
-condition, remembers every fact. The AI does the one thing AI is good at: narration.
-Nothing drifts. Nothing is forgotten. Your books. Your server. Your table.
+| Server | What it is | Tools | Resources | Prompts |
+|--------|-----------|-------|-----------|---------|
+| **dnd5e-holonovel** | Full D&D 5e SRD v5.1 server — 1,021 indexed sections | ~106 | ~29 | 5 |
+| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | ~44 | ~22 | 5 |
 
-[D&D 5e](https://dnd.wizards.com) today. [Mothership](https://www.tuesdayknightgames.com/pages/mothership-rpg)
-tomorrow. [Call of Cthulhu](https://www.chaosium.com/call-of-cthulhu-rpg/) next.
-[Pathfinder](https://paizo.com/pathfinder) whenever. One specification reads any
-rulebook. Zero hand-coding. Your books — running as a server you can play.
+Both servers run from the same specification (`holonovel.md`) — 287 requirements,
+7 verification workflows (G0a, G0b, G2–G6). The spec is the permanent artifact;
+servers are rebuilt on demand.
 
 ## What's here
 
@@ -27,36 +27,63 @@ rulebook. Zero hand-coding. Your books — running as a server you can play.
 | **Server maintainer** — your spec changed and you need to update | [Updating a Server](Updating-a-Server) |
 | **Spec contributor** — you want to improve the specification itself | [Spec Contributing](Spec-Contributing) |
 
-## Why this is different
+## Feature inventory
 
-Every AI roleplaying tool asks you to pick. Rules engines serve one system and stop
-there. AI storytellers improvise mechanics as they go — conditions vanish, hit points
-drift, NPCs forget who they are. Holonovel doesn't pick. The engine enforces every
-mechanic. The AI narrates. The Novel preserves everything.
+### Resolution mechanics
+Dice rolls with full transparency — every die face, modifier source, and outcome
+band. Saving throws, skill checks, weapon attacks, damage rolls. Deterministic
+RNG with seedable reproducibility. Advantage/disadvantage. Pre-narration
+validation rejects mechanically impossible results before you see them.
 
-| What you're used to | How Holonovel differs |
-|--------------------|-----------------------|
-| AI storytellers improvise rules — you hit the orc because the AI "felt like it" | Real dice. Real conditions. Deterministic RNG. The dice show their work. |
-| Hit points and conditions exist only in the chat transcript — the AI can forget them | Engine-first state. Conditions expire on schedule. Characters die at zero HP. The engine is the source of truth. |
-| NPCs flatten over time — everyone converges to the model's default voice | NPCs have independent memories, dispositions that evolve from player actions, and voice examples that persist across sessions. |
-| Your campaign lives in a chat log — lose the log, lose the game | Novels are structured save files. Rebuild the server. Restart your machine. Export, share, clone. Your campaign survives everything. |
-| One game system, locked in forever | One spec reads any rulebook. D&D today. Mothership runs. Your system next. |
+### Characters
+Step-by-step creation (stats → race → class → background → name) or single-call
+quick creation. Complete character sheets in ruleset-baseline format. Permanent
+roster surviving every rebuild. Import/export across campaigns. Voice examples
+and personality profiles control how the AI portrays each character.
 
-## What ships today
+### Hats and roles
+Four hats switched without restart: Player, Game Master, Observer, Editing mode.
+Server-side enforcement — GM secrets vanish from Player surface. AI takes
+the counterpart role by default. Observer mode lets the AI run both sides
+while you spectate. Adjustable autonomy controls AI independence.
 
-The **D&D 5e** server is built and verified: ~106 tools, 1,021 indexed ruleset sections,
-~29 resources, 5 prompts. The Gauntlet — a suite of automated adversarial tests —
-validates every mechanic survives combat stress, state corruption, and hat boundary
-probes.
+### World model
+Rooms, exits, containers, supports, doors — a real containment graph, not
+prose. Parser commands: `go north`, `take lamp`, `open chest`, `lock door`,
+`look`. Exits connect automatically in both directions. Rooms track contents.
+Powered by the Inform programming language.
 
-The **Holonovel** server (`holonovel/`) is the engine core — a ruleset-free world-model
-server with ~44 tools, ~22 resources, and 5 prompts. It serves as the build target for
-ruleset-bearing servers and provides narrative infrastructure for any tabletop system.
+### Narrative tools
+Scene state with description, location, time of day, atmosphere. Scene type
+tagging (combat, social, exploration, neutral). NPCs with stats, disposition,
+personality, voice examples, and independent memory. Lore entries trigger on
+keyword match. Countdowns escalate tension on schedule. Factions with standing
+and agendas. Secrets gated behind discovery. Relationships evolving between
+entities. Vows with milestone tracking. Story journal records decisions.
 
-Both servers run the same engine: the Holonovel specification (`holonovel.md`) —
-one file, 11,287 lines, 287 requirements, 7 verification workflows (G0a, G0b,
-G2–G6). The spec is the permanent artifact; servers are disposable and rebuilt on
-demand.
+### Combat
+Turn order, initiative, condition tracking, automatic danger advancement.
+State survives server restarts. Conditions expire on schedule. Combat
+participant add/remove mid-encounter. Round-level and narrative countdowns.
+
+### Campaign persistence
+Novels are structured save files — typed, validated, checksummed. Survive
+every server restart and rebuild. Export as JSON or Markdown. Import with
+dry-run, merge, or replace. Clone to branch. Checkpoints. Pause/resume
+context. Session recaps. Audit log with compression.
+
+### Enrichment
+Three tiers: ruleset-native (extracted from your books during Build), community
+(web-sourced GM advice, actual-play breakdowns), novel-generated (synthesized
+from your world state). Inert by default — GM activates what matters. Each
+tier independently removable.
+
+### Build and verify
+Convert PDF/HTML/web scrape to clean Markdown. Build reads any rulebook and
+constructs a server. Convergence loop iterates until quality thresholds pass.
+The Gauntlet — 29 adversarial sub-workflows — validates mechanical integrity,
+hat enforcement, state recovery, and combat endurance. Independent verification
+replays all workflows from a cold checkout.
 
 ## Where everything lives
 
@@ -66,13 +93,12 @@ demand.
 | README (project overview) | [`README.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/README.md) |
 | Changelog | [`CHANGELOG.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/CHANGELOG.md) |
 | D&D 5e server | [`dnd5e-holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/dnd5e-holonovel) |
-| Mothership server | [`mothership-holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/mothership-holonovel) |
 | World-model base server | [`holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel) |
 | Issues | [Issues](https://git.gay/flukeatzerocool/Holonovel/issues) |
 
 ## See also
 
-- [What Holonovel Is](What-Holonovel-Is) — the architecture, the failure modes it solves, the Holodeck scale
+- [What Holonovel Is](What-Holonovel-Is) — the architecture, the failure modes it solves
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 

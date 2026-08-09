@@ -37,7 +37,7 @@ npm install
 npm run build
 ```
 
-That's it. The server is built. It indexes 1,817 entries — every spell,
+That's it. The server is built. It indexes 1,021 entries — every spell,
 monster, class, and mechanic from the D&D 5e SRD v5.1.
 
 ## Connect your MCP client
@@ -96,14 +96,9 @@ Source: spec §1 (play model), spec §5.5 (hats and access), README.md §3
 
 ## Also available
 
-This repo ships two more servers:
-
-- **Mothership** (`mothership-holonovel/`) — a full sci-fi horror build with 53 tools,
-  4 indexed adventures, and 25 enrichment items. Same install: `cd mothership-holonovel
-  && npm install && npm run build`.
-
-- **Holonovel base server** (`holonovel/`) — a ruleset-free world-model server with
-  rooms, things, exits, parser commands, and narrative tools. No rulebook needed.
+The **holonovel** base server (`holonovel/`) — a ruleset-free world-model server
+with rooms, things, exits, parser commands, and narrative tools. No rulebook
+needed. Same install: `cd holonovel && npm install && npm run start`.
 
 ## What next
 
