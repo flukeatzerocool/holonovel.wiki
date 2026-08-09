@@ -44,16 +44,17 @@ mechanic. The AI narrates. The Novel preserves everything.
 
 ## What ships today
 
-The **D&D 5e** server is built and verified: 63 tools, 1,817 indexed entries,
-4 resources, 5 prompts. The Gauntlet — a suite of automated adversarial tests —
+The **D&D 5e** server is built and verified: ~106 tools, 1,021 indexed ruleset sections,
+~29 resources, 5 prompts. The Gauntlet — a suite of automated adversarial tests —
 validates every mechanic survives combat stress, state corruption, and hat boundary
 probes.
 
-The **Mothership** server (`mothership-holonovel`) ships with 53 tools, 4 indexed
-adventure modules, and 25 enrichment items. All verification workflows pass.
+The **Holonovel** server (`holonovel/`) is the engine core — a ruleset-free world-model
+server with ~44 tools, ~22 resources, and 5 prompts. It serves as the build target for
+ruleset-bearing servers and provides narrative infrastructure for any tabletop system.
 
 Both servers run the same engine: the Holonovel specification (`holonovel.md`) —
-one file, 11,256 lines, 286 requirements, 7 verification workflows (G0a, G0b,
+one file, 11,287 lines, 287 requirements, 7 verification workflows (G0a, G0b,
 G2–G6). The spec is the permanent artifact; servers are disposable and rebuilt on
 demand.
 
