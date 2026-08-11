@@ -25,7 +25,7 @@ If you find yourself drifting, split the page.
 | **Tutorial** | Get a beginner from zero to working result | Step-by-step, numbered, concrete. Every step produces visible output. | Getting Started — install, configure, first session. |
 | **How-to** | Solve a specific problem | Starts with a goal. Shows the path. No theory. | "How to generate an adventure from a premise." |
 | **Reference** | Technical facts for lookup | Tables, field lists, dry and exhaustive. No narrative. | Adventure module format spec. Lorebook field reference. |
-| **Explanation** | Background, design decisions, "why" | Prose. Context-heavy. Connects dots. | Why Holonovel uses hats instead of logins. State model overview. |
+| **Explanation** | Background, design decisions, "why" | Prose. Context-heavy. Connects dots. | Why Holonovel uses badges instead of logins. State model overview. |
 
 Source: Divio/Diátaxis documentation system (diataxis.fr). The separation exists because
 a reader who wants a tutorial skips reference tables, and a reader who wants a field spec

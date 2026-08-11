@@ -9,67 +9,15 @@ In most AI RPGs, the AI decides if you hit. In Holonovel, the dice decide — an
 their work. The engine enforces every rule. The AI narrates the outcome. You get real
 mechanics with natural-language input. No commands to memorize. No drift. No forgetting.
 
-## Hats
+## Badges and characters
 
-Four hats, switched without restart. The AI takes the opposite role automatically.
+Holonovel has four badges — Player, Game Master, Observer, and editing mode. Badges are
+server-enforced roles that control what tools you see and what the AI narrates. See
+[Badges](Badges) for the full explanation.
 
-> "Put on my Player hat. Let's play."
-> "Switch to the Game Master hat. I need to fix something."
-> "Observer mode. Let the AI run the table."
-
-The **Player hat** sees your character sheet, dice results, shared lore, and action
-suggestions. GM-only content — NPC stats, hidden lore, countdowns, GM directives — is
-invisible. The enforcement is server-side, not a prompt.
-
-The **Game Master hat** gives you full access: NPC management, scene setting, lore
-creation, combat control. Switch to GM when you need to fix state or inject a
-complication.
-
-The **Observer hat** lets the AI run both Player and Game Master while you watch. Set
-your autonomy level to control when the AI pauses for your mechanical decisions.
-
-When no hat is active (editing mode), you have full access to set up Novels, import
-characters, and load adventures.
-
-Source: spec §5.5 (REQ-031, REQ-032, REQ-066, REQ-304, REQ-305, REQ-306). Hats are a
-narrative-integrity feature, not a security boundary — `set_hat` is always callable by
-design for solo play (spec Appendix P).
-
-## Characters
-
-**Creating.** Walk through step by step:
-
-> "Create a character. A half-elf rogue."
-
-The AI asks you about stats, race, class, background, and name. Answer each
-prompt. Or create in a single call:
-
-> "Create a character. Half-elf rogue named Kael. Urchin background.
-> Standard array stats."
-
-Both modes produce a complete character with all ruleset-defined statistics
-and starting equipment.
-
-**Importing.** Characters created previously live in the roster — a permanent
-store that survives every campaign and rebuild:
-
-> "Import my fighter from the roster."
-
-**Sheets.** View your character sheet anytime:
-
-> "Show me my character sheet."
-
-The sheet isn't a template — it's built from your ruleset. The builder
-reads every stat, save, and derived field the rulebook defines, then
-renders them in the ruleset's own format and order. D&D gets six abilities
-and proficiency bonus; whatever system you play gets whatever stats it
-defines.
-
-Outputs in Markdown (readable) or ASCII (compact). The sheet is always
-live — every condition, wound, and level-up updates it in place.
-
-Source: spec §5.1 (REQ-004a — ruleset baseline format, REQ-060 —
-comprehensive output), spec §5.4 (REQ-104 — dual-mode creation).
+You create characters step-by-step or in a single call, store them permanently in the
+roster, and set personality and voice examples that control how the AI portrays you. See
+[Character Creation](Character-Creation) for the full tutorial.
 
 ## Dice
 
@@ -146,11 +94,9 @@ Source: spec §5.6 (REQ-069, REQ-128), README.md §3 (Player Signal).
 
 ## Knowledge gating
 
-Characters only know what they were present for. If your rogue scouts ahead
-alone, the rest of the party doesn't magically learn what they discovered.
-The engine tracks entity presence per scene and gates knowledge accordingly.
-The `register` signal separates in-character communication from
-out-of-character talk.
+Characters only know what they were present for. If your rogue scouts ahead alone, the
+rest of the party doesn't learn what they discovered. The engine tracks entity presence
+per scene. This is enforced by badge gating. See [Badges](Badges) for details.
 
 Source: spec §1 (REQ-307, REQ-308).
 
@@ -167,8 +113,10 @@ Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 ## See also
 
 - [Getting Started](Getting-Started) — setup and first session
+- [Badges](Badges) — the four badges explained
+- [Character Creation](Character-Creation) — building your character
+- [Combat](Combat) — running combat from the player's side
 - [Game Mastering](Game-Mastering) — the other side of the screen
-- [What Holonovel Is](What-Holonovel-Is) — the architecture behind the engine
 - [FAQ](FAQ) — common issues
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-10.

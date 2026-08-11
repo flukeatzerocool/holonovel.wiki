@@ -2,21 +2,34 @@
 
 - [Home](Home)
 - [What Holonovel Is](What-Holonovel-Is)
+- [FAQ](FAQ)
+- [Glossary](Glossary)
 
-**For Players and Game Masters**
+**For Players**
 - [Getting Started](Getting-Started)
-- [Hats and Playing the Game](Hats-and-Playing)
+- [Playing the Game](Playing-the-Game)
+- [Character Creation](Character-Creation)
+- [Badges](Badges)
+
+**For Game Masters**
+- [Game Mastering](Game-Mastering)
+- [Combat](Combat)
 - [World and Narrative Model](World-and-Narrative-Model)
 - [Novels](Novels)
+- [Codex](Codex)
+- [Synthesis](Synthesis)
 - [Adventure Modules](Adventure-Modules)
 - [Lorebooks](Lorebooks)
 
 **For Builders**
+- [Building a Server](Building-a-Server)
+- [Updating a Server](Updating-a-Server)
 - [Jobs](Jobs)
+
+**For Spec Contributors**
 - [Spec Contributing](Spec-Contributing)
 
-**Reference**
-- [FAQ](FAQ)
+**Meta**
 - [Style Guide](Style-Guide)
 
 ---

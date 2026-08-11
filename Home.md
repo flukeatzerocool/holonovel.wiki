@@ -21,11 +21,18 @@ servers are rebuilt on demand.
 | You are a... | Start here |
 |-------------|-----------|
 | **New to Holonovel** — what is this and why should you care? | [What Holonovel Is](What-Holonovel-Is) |
-| **Player** — you want to play with an AI Game Master | [Getting Started](Getting-Started) → [Hats and Playing the Game](Hats-and-Playing) |
-| **Game Master** — you want to run worlds | [World and Narrative Model](World-and-Narrative-Model) → [Novels](Novels) → [Hats and Playing the Game](Hats-and-Playing) |
-| **Builder** — you have rulebooks and want a server | [Jobs](Jobs) |
-| **Server maintainer** — your spec changed, your server needs to follow | [Jobs](Jobs) |
+| **Player** — you want to play with an AI Game Master | [Getting Started](Getting-Started) → [Playing the Game](Playing-the-Game) → [Character Creation](Character-Creation) |
+| **Game Master** — you want to run worlds | [World and Narrative Model](World-and-Narrative-Model) → [Novels](Novels) → [Game Mastering](Game-Mastering) |
+| **Builder** — you have rulebooks and want a server | [Building a Server](Building-a-Server) → [Jobs](Jobs) |
+| **Server maintainer** — your spec changed, your server needs to follow | [Updating a Server](Updating-a-Server) |
 | **Spec contributor** — you want to improve the specification | [Spec Contributing](Spec-Contributing) |
+
+## How this wiki works
+
+Every page declares its type up front — Tutorial, How-to, Reference, or Explanation.
+This is the Diátaxis framework: tutorials teach, how-tos solve problems, references list
+facts, and explanations answer "why." Each page belongs to exactly one type. Look for the
+bold label at the top of every page to know what you're reading and whether it's for you.
 
 ## Feature inventory
 
@@ -41,8 +48,8 @@ quick creation. Complete character sheets in ruleset-baseline format. Permanent
 roster surviving every rebuild. Import/export across campaigns. Voice examples
 and personality profiles control how the AI portrays each character.
 
-### Hats and roles
-Four hats switched without restart: Player, Game Master, Observer, Editing mode.
+### Badges and roles
+Four badges switched without restart: Player, Game Master, Observer, Editing mode.
 Server-side enforcement — GM secrets vanish from Player surface. AI takes
 the counterpart role by default. Observer mode lets the AI run both sides
 while you spectate. Adjustable autonomy controls AI independence.
@@ -72,17 +79,23 @@ every server restart and rebuild. Export as JSON or Markdown. Import with
 dry-run, merge, or replace. Clone to branch. Checkpoints. Pause/resume
 context. Session recaps. Audit log with compression.
 
-### Enrichment
-Three tiers: ruleset-native (extracted from your books during Build), community
-(web-sourced GM advice, actual-play breakdowns), novel-generated (synthesized
-from your world state). Inert by default — GM activates what matters. Each
-tier independently removable.
+### Codex
+Server-level persistent artifact library. Eight entry kinds: NPCs, scenes,
+encounters, lore entries, factions, countdowns, rooms, and things. Capture
+from any Novel, import into any other. Ruleset-annotated to prevent
+cross-system contamination. Your worldbuilding vault.
+
+### Synthesis
+Three tiers of optional enrichment: Ruleset Wisdom (vendor content from
+established TTRPG communities), External Synthesis (web-sourced GM advice),
+Internal Synthesis (generated from your Novel state). Inert by default —
+GM activates what matters. Each tier independently removable.
 
 ### Build and verify
 Convert PDF/HTML/web scrape to clean Markdown. Build reads any rulebook and
 constructs a server. Convergence loop iterates until quality thresholds pass.
 The Gauntlet — 29 adversarial sub-workflows — validates mechanical integrity,
-hat enforcement, state recovery, and combat endurance. Independent verification
+badge enforcement, state recovery, and combat endurance. Independent verification
 replays all workflows from a cold checkout.
 
 ## Where everything lives
@@ -99,7 +112,8 @@ replays all workflows from a cold checkout.
 ## See also
 
 - [What Holonovel Is](What-Holonovel-Is) — the architecture, the failure modes it solves
+- [Glossary](Glossary) — every Holonovel term defined
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-10.
