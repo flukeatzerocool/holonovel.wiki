@@ -1,59 +1,9 @@
 # FAQ
 
-**Reference.** Common problems and their solutions. If your question isn't here,
-open an [issue](https://git.gay/flukeatzerocool/Holonovel/issues).
-
-## Coming from other tools
-
-### I'm coming from AI Dungeon / Character.AI / raw ChatGPT
-
-You already know the appeal: open a website, start typing, the world responds.
-Holonovel does the same thing — you type what you want, the AI narrates. The
-difference is everything behind the narration.
-
-In an AI-only RPG, mechanics exist only as text in the chat window. The AI can
-and will forget hit points, conditions, and what happened 20 messages ago. In
-Holonovel, an engine on your machine enforces every rule. Conditions don't
-vanish. Characters die at zero HP. The dice show their work. Your campaign
-survives server restarts because it's a structured save file, not a chat log.
-
-The setup is slightly more involved — you install Node.js and clone the repo —
-but once it's running, the experience is "you talk, it responds" just like
-you're used to. Start with [Getting Started](Getting-Started).
-
-### I'm coming from SillyTavern
-
-You're used to character cards, WorldInfo entries, and prompt engineering to
-keep the AI in-character. Holonovel replaces prompt engineering with engine
-enforcement.
-
-NPCs have structured memory — dispositions that evolve from player actions,
-knowledge gated by what they were present for. Voice examples teach the AI
-how an NPC speaks without you needing to write "stay in character" instructions.
-Lore entries trigger automatically when keywords match the scene — like
-WorldInfo entries that fire at the right moment without you remembering to
-reference them. Hats enforce narrative roles server-side, not through
-prompts — switch to Player and GM secrets actually vanish.
-
-What you lose: the character card ecosystem, fine-grained prompt controls,
-and the wide character trading community. What you gain: rules that actually
-stick, mechanics enforced by code, and a world that remembers.
-
-### I'm coming from a VTT (Foundry, Roll20, Fantasy Grounds)
-
-VTTs automate mechanics beautifully — click to attack, auto-calc damage,
-dynamic lighting and fog of war. Holonovel automates narrative — the AI
-describes the scene, voices the NPCs, and narrates the outcome of every
-roll.
-
-You don't build maps in Holonovel. You describe them. There are no tokens
-to position. You say "I move to flank the goblin" and the AI narrates the
-result. The engine still enforces every mechanic — initiative, AC, hit
-points, conditions — but the interface is conversation, not a tactical grid.
-
-Holonovel doesn't replace your VTT for tactical combat with a group. It's
-built for solo play with natural-language interaction. Think of it as the
-missing half: your VTT does mechanics, Holonovel does narration.
+**Reference.** For players, Game Masters, and builders. Common problems and their
+solutions. If your question isn't here, open an
+[issue](https://git.gay/flukeatzerocool/Holonovel/issues). See
+[Glossary](Glossary) for unfamiliar terms.
 
 ## Setup
 
@@ -90,9 +40,9 @@ in that Novel. If you started a new Novel, import your character again:
 If you ended the Novel without exporting, the Novel file is in `.trash/` with
 a configurable retention period (default: 30 days). Move it back to restore.
 
-### I can't switch hats
+### I can't switch badges
 
-Hats require an active Novel. If you haven't created one:
+Badges require an active Novel. If you haven't created one:
 
 > "Start a new game called My Campaign."
 
@@ -116,6 +66,22 @@ This shouldn't happen — the pre-narration validation gate intercepts mechanica
 impossible narration before you see it. If you do see one, it's a spec violation.
 Report it as a bug. The engine should have rejected it.
 
+### How do I export my campaign?
+
+> "Export my Novel."
+
+Your Novel exports as JSON or Markdown. Export creates a complete snapshot —
+characters, NPCs, scenes, lore, combat state, world model, story journal. Import
+it on another machine with `import_novel`. See [Novels](Novels) for the full
+lifecycle.
+
+### I'm in observer mode. What can I do?
+
+The observer badge lets the AI play both Player and Game Master while you watch.
+You have read-only access to the Novel. You can step in for mechanical decisions
+at your configured autonomy level. See [Badges](Badges) for the four badges and
+what each enables.
+
 ## Game Mastering
 
 ### My lore entry isn't triggering
@@ -125,7 +91,7 @@ Report it as a bug. The engine should have rejected it.
 2. Check the entry is enabled: `toggle_lore_entry` may have disabled it.
 3. Check the token budget: if lore entries exceed `TTRPG_MAX_LORE_TOKENS`,
    low-priority entries are omitted. `spec_health` reports suppression counts.
-4. Check hat scope: `game_master` entries don't appear in Player hat briefing.
+4. Check badge scope: `game_master` entries don't appear in Player badge briefing.
 
 ### Combat state was lost after restart
 
@@ -169,6 +135,37 @@ Lore gives you "what you want to remember at key moments."
 
 Source: REQ-310, REQ-083.
 
+### I want to reuse an NPC from another campaign
+
+Capture them to the Codex — a server-level library that survives all Novels:
+
+> "Save this NPC to the Codex."
+
+Then import them into any Novel:
+
+> "Import the Thieves Guild from the Codex."
+
+Codex entries carry ruleset tags so a D&D NPC won't accidentally load into the
+wrong system. See [Codex](Codex) for the full reference.
+
+### How do I get GM advice for my campaign?
+
+Synthesis adds community GM advice, lore templates, and action patterns to your
+server. Inert by default — you activate it:
+
+> "Run Synthesis. Focus on dungeon design."
+
+Three tiers: Ruleset Wisdom (vendor content), External Synthesis (web research),
+Internal Synthesis (generated from your Novel state). Each tier independently
+removable. See [Synthesis](Synthesis).
+
+### I want to add an enemy mid-combat
+
+> "A third goblin bursts through the door. Add them to combat."
+
+Participants can join and leave combat without ending the encounter. The turn
+order adjusts automatically. See [Combat](Combat) for running encounters.
+
 ## Building
 
 ### The build keeps failing in the convergence loop
@@ -197,9 +194,9 @@ Source: spec §6.6 (exit criteria).
 ## See also
 
 - [Getting Started](Getting-Started) — setup walkthrough
-- [What Holonovel Is](What-Holonovel-Is) — the architecture and why it works
-- [Game Mastering](Game-Mastering) — GM tools and workflows
-- [Building a Server](Building-a-Server) — build process reference
-- [Updating a Server](Updating-a-Server) — spec-driven updates
+- [Badges](Badges) — the four badges explained
+- [Combat](Combat) — running combat encounters
+- [Glossary](Glossary) — every Holonovel term defined
+- [Character Creation](Character-Creation) — building your character
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-10.
