@@ -258,7 +258,7 @@ Source: spec §5.9 (REQ-093, REQ-097).
 ## See also
 
 - [Adventure Modules](Adventure-Modules) — adventure file format reference
-- [Lorebooks](Lorebooks) — lorebook interchange format
+- [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
 Last updated: 2026-08-09.

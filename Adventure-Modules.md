@@ -117,6 +117,6 @@ Source: REQ-079, REQ-132.
 ## See also
 
 - [Game Mastering](Game-Mastering) — loading and running adventures
-- [Lorebooks](Lorebooks) — lorebook interchange format
+- [Novels](Novels) — lore export and import
 
 Last updated: 2026-08-09.

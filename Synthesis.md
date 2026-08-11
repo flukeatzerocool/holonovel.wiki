@@ -89,6 +89,5 @@ Source: spec §11 (REQ-265).
 - [Building a Server](Building-a-Server) — the full build pipeline
 - [Game Mastering](Game-Mastering) — the GM tool surface
 - [Codex](Codex) — your worldbuilding vault
-- [Lorebooks](Lorebooks) — keyword-triggered lore in interchange format
 
 _Last updated:_ 2026-08-10.

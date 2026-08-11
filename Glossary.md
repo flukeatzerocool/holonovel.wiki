@@ -18,7 +18,7 @@ on first appearance; this page is the consolidated reference.
 | **Hat** | Deprecated term. See Badge. |
 | **Holodeck model** | The north-star architectural vision: a Star Trek holodeck program — interactive narrative where the user steps inside as a character, the cast responds with intent, and rules govern every outcome. |
 | **Holonovel** | The specification document (`holonovel.md`) that defines how to build an MCP game server from a tabletop RPG rulebook. Also the name of the project. |
-| **Lorebook** | A keyword-triggered lore collection in interchange format. Export your Novel's lore as a file; import someone else's. See also: [Lorebooks](Lorebooks). |
+| **Lorebook** | A keyword-triggered lore collection in interchange format. Export your Novel's lore as a file; import someone else's. See also: Novels (lore export/import). |
 | **Lore entry** | A single keyword-triggered fact, description, or secret stored in a Novel. Surfaces in badge briefings when trigger keywords match the scene. |
 | **MCP** | Model Context Protocol — the protocol Holonovel servers use to expose tools, resources, and prompts to AI clients. |
 | **Novel** | A structured, typed, validated, checksummed save file holding the party, NPCs, scenes, lore, combat state, world model, story journal, factions, secrets — an entire campaign in one file. See also: [Novels](Novels). |

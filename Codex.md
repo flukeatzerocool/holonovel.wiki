@@ -84,7 +84,6 @@ Source: spec §5.6 (REQ-321).
 ## See also
 
 - [Novels](Novels) — campaign persistence and the Novel lifecycle
-- [Lorebooks](Lorebooks) — keyword-triggered lore in interchange format
 - [Synthesis](Synthesis) — community GM advice and lore templates
 - [Game Mastering](Game-Mastering) — the full GM tool surface
 

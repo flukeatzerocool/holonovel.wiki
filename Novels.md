@@ -124,7 +124,7 @@ Import auto-detects JSON vs. Markdown format.
 Lorebooks are keyword-triggered lore collections — the worldbuilding you carry
 between campaigns. Export produces a portable file of lore entries without
 mechanical state (no HP, conditions, or combat position). Import with dry-run,
-merge, or replace. See [Lorebooks](Lorebooks) for the full format reference.
+merge, or replace. See spec Appendix L for the full format reference.
 
 ---
 
