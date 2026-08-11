@@ -19,7 +19,6 @@
 - [Codex](Codex)
 - [Synthesis](Synthesis)
 - [Adventure Modules](Adventure-Modules)
-- [Lorebooks](Lorebooks)
 
 **For Builders**
 - [Building a Server](Building-a-Server)
