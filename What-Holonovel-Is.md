@@ -82,28 +82,20 @@ know about the party, what they've witnessed, their current emotional state, the
 goals. Threaten the blacksmith and `disposition` changes to `hostile`. The engine
 records it. Every subsequent interaction reflects it.
 
-## How it compares
+## What Holonovel does differently
 
-The Holodeck — Star Trek's fictional holographic environment — is the ultimate
-roleplaying benchmark. You can't build a Holodeck. But you can measure every
-roleplaying medium against what it promises. Here's how Holonovel stacks up:
+Every AI-only roleplaying tool — AI Dungeon, Raw ChatGPT, SillyTavern, NovelAI —
+trusts a context window to remember what "poisoned" means three rounds later.
+Holonovel doesn't pick. The server enforces every mechanic. The AI narrates. The
+Novel preserves everything. D&D 5e ships today. Starfinder tomorrow. One spec. Any
+game. Zero code. Your books. Your server. Your Holodeck.
 
-| Axis | AI Dungeon | Raw ChatGPT | SillyTavern | Holonovel |
-|------|-----------|-------------|-------------|-----------|
-| **Mechanical integrity** — do rules matter, or can the AI forget them? | 1/10 — nothing is enforced | 1/10 — nothing is enforced | 1/10 — prompts, not code | **9/10** — engine enforces |
-| **Persistence** — does the world survive a restart? | 2/10 — chat history only | 2/10 — chat history only | 3/10 — WorldInfo entries | **9/10** — structured save files |
-| **Agency** — can you attempt anything? | 7/10 — open-ended text | 7/10 — open-ended text | 6/10 — constrained by cards | 7/10 — intent-to-action mapping |
-| **Accessibility** — zero to playing? | 10/10 — open website | 10/10 — open website | 6/10 — requires setup | 8/10 — install once, talk forever |
-| **Immersion** — can you lose yourself? | 4/10 — drift breaks flow | 4/10 — drift breaks flow | 5/10 — manual prompt tweaking | 6/10 — AI freed to narrate |
-
-Holonovel doesn't win every axis. A human Game Master at a physical table gives you
-social presence no software can match. A VTT gives you dynamic lighting and
-battlemaps. An LLM storyteller gives you frictionless start-up.
-
-But Holonovel is the only system that combines real mechanical enforcement with
-natural-language narration — rules that stick, dice that show their work, characters
-who remember, and a world that persists. The engine doesn't guess. The AI doesn't
-invent mechanics. They each do what they're good at.
+A human Game Master at a physical table gives you social presence no software can
+match. A VTT gives you dynamic lighting and battlemaps. An LLM storyteller gives you
+frictionless start-up. Holonovel gives you something none of them do: rules that
+stick, dice that show their work, characters who remember, and a world that persists.
+The engine doesn't guess. The AI doesn't invent mechanics. They each do what they're
+good at.
 
 ## What Holonovel isn't
 
@@ -118,7 +110,7 @@ invent mechanics. They each do what they're good at.
 ## Where to go next
 
 - [Getting Started](Getting-Started) — install and play in under two minutes
-- [Playing the Game](Playing-the-Game) — everything you can do from the Player hat
+- [Playing the Game](Playing-the-Game) — everything you can do from the Player badge
 - [Game Mastering](Game-Mastering) — run worlds, build NPCs, trigger lore, control
 
 ## See also
@@ -127,4 +119,4 @@ invent mechanics. They each do what they're good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-10.
