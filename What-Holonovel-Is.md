@@ -119,4 +119,4 @@ good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

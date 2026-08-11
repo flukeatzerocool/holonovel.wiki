@@ -125,4 +125,4 @@ Source: spec §1 (REQ-307, REQ-308).
 - [What Holonovel Is](What-Holonovel-Is) — why badges exist instead of logins
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

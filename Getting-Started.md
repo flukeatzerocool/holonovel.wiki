@@ -110,4 +110,4 @@ needed. Same install: `cd holonovel && npm install && npm run start`.
 
 - [FAQ](FAQ) — common setup problems and solutions
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-09.

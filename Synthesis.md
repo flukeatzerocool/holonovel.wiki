@@ -90,4 +90,4 @@ Source: spec §11 (REQ-265).
 - [Game Mastering](Game-Mastering) — the GM tool surface
 - [Codex](Codex) — your worldbuilding vault
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

@@ -109,4 +109,4 @@ Source: spec §5.6 (REQ-043).
 - [Playing the Game](Playing-the-Game) — dice rolls, actions, and signals
 - [World and Narrative Model](World-and-Narrative-Model) — the spatial simulation system
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

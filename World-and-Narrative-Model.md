@@ -415,4 +415,4 @@ snapshotted together. Undo restores the world to before the encounter existed.
 
 ---
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-09.

@@ -12,8 +12,8 @@ The AI narrates. D&D 5e ships today.
 | **dnd5e-holonovel** | Full D&D 5e SRD v5.1 server — 1,021 indexed sections | ~106 | ~29 | 5 |
 | **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | ~44 | ~22 | 5 |
 
-Both servers run from the same specification (`holonovel.md`) — 287 requirements,
-7 verification workflows (G0a, G0b, G2–G6). The spec is the permanent artifact;
+Both servers run from the same specification (`holonovel.md`) — 365 requirements,
+10 verification workflows (G0, G0a, G0b, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
 ## What's here
@@ -116,4 +116,4 @@ replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

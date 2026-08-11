@@ -119,4 +119,4 @@ Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-_Last updated:_ 2026-08-10.
+_Last updated:_ 2026-08-09.

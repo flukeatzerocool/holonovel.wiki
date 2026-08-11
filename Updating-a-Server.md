@@ -103,4 +103,4 @@ they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-09.

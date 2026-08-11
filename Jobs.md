@@ -384,4 +384,4 @@ tools, verify they appear in your MCP client's tool list after restart.
 
 ---
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-09.

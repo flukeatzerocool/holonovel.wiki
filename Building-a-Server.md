@@ -140,4 +140,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Spec Contributing](Spec-Contributing) — improving the specification itself
 
-Last updated: 2026-08-09.
+_Last updated:_ 2026-08-09.
