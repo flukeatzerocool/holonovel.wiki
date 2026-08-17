@@ -47,7 +47,7 @@ The AI compares your server against the current specification across six surface
 | Resource map | New resources? URI patterns changed? |
 | Prompt list | New prompts? Prompt content contracts changed? |
 | State model | New state properties? Property group changes? |
-| Hat gating | New GM-only tools? Gating rules changed? |
+| Badge gating | New GM-only tools? Gating rules changed? |
 | Behavioral contracts | Output format contracts changed? Error taxonomy changed? |
 
 Every gap gets a disposition: **implemented** (the fix was applied), **deferred**
@@ -67,8 +67,8 @@ not the full Gauntlet suite. The surface-to-sub-workflow mapping in §6.6 determ
 which sub-workflows to run. S1 (tool surface sweep) is always selected when new tools
 are added.
 
-Example: if only hat gating changed, only S6 (cross-hat boundary enforcement),
-S14h (Player hat `spec_health`), and S20 are selected. Combat, search, and lore
+Example: if only badge gating changed, only S6 (cross-badge boundary enforcement),
+S14h (Player badge `spec_health`), and S20 are selected. Combat, search, and lore
 scenarios are skipped.
 
 After verification, the server process is restarted and `spec_health` confirms the
@@ -103,4 +103,4 @@ they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

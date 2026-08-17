@@ -30,7 +30,7 @@ are isolated — state from one Novel never leaks into another.
 
 > "Start a new game called the Dragon Tomb."
 
-Creates a Novel file on disk. The Novel starts in editing mode — no hat
+Creates a Novel file on disk. The Novel starts in editing mode — no badge
 active, full access to all tools. You can create characters, load an
 adventure, build the world, and set up lore before the story begins.
 
@@ -43,7 +43,7 @@ punctuation stripped). You'll use this slug with `resume_novel` and
 > "Resume the Dragon Tomb game."
 
 Loads a previously created Novel from disk. The Novel resumes in whatever
-state it was in — same hat, same scene, same combat round, same conditions.
+state it was in — same badge, same scene, same combat round, same conditions.
 If a Novel was paused via `save_pause_context`, resume returns exactly the
 pause context:
 
@@ -55,8 +55,8 @@ pause context:
 > "Switch to my Ravenloft campaign."
 
 Changes the active Novel for the current connection. The previous Novel's
-state is saved to disk. The new Novel loads. Hat state carries over — if you
-were in the Player hat, you remain in the Player hat after switching.
+state is saved to disk. The new Novel loads. Badge state carries over — if you
+were in the Player badge, you remain in the Player badge after switching.
 
 > "What game are we in?"
 > "Switch to Dragon Tomb."
@@ -68,7 +68,7 @@ were in the Player hat, you remain in the Player hat after switching.
 
 Creates an identical copy of the Novel under a new slug. Use this to test
 story branches without corrupting the main campaign. The clone starts in
-editing mode — activate a hat when ready.
+editing mode — activate a badge when ready.
 
 ### End
 
@@ -154,8 +154,8 @@ and content. Notes survive restarts and rebuilds.
 > "Show me my notes."
 > "Remove the note about the High Priest."
 
-Notes are hat-scoped per REQ-242: GM-only notes are invisible to the Player
-hat. Server notes (REQ-285) are a separate key-value store that survives
+Notes are badge-scoped per REQ-242: GM-only notes are invisible to the Player
+badge. Server notes (REQ-285) are a separate key-value store that survives
 Novels and rebuilds — use those for cross-campaign information.
 
 ---
@@ -166,7 +166,7 @@ Pause mid-session and return to the exact same state:
 
 > "Save my place for later."
 
-The engine records the current scene, active hat, combat round and turn,
+The engine records the current scene, active badge, combat round and turn,
 active conditions, pending countdowns, and the pause timestamp. The Novel
 sleeps until you return.
 
@@ -184,7 +184,7 @@ sequenced history of every mutation. The audit log is the Novel's forensic
 record.
 
 Entries include:
-- Hat switches (when and to which hat)
+- Badge switches (when and to which badge)
 - Scene changes (description, location, time of day, atmosphere)
 - NPC creation, updates, and removal
 - Lore entry creation, updates, and toggling
@@ -216,7 +216,7 @@ Reports per-Novel metrics:
 | NPC count | Total named NPCs in the Novel |
 | Lore count | Total lore entries (enabled + disabled) |
 | Audit log size | Number of uncompressed audit entries |
-| Snapshot depth | Undo stack levels per hat |
+| Snapshot depth | Undo stack levels per badge |
 | File size | Size of the Novel file on disk |
 | Corruption status | Whether the file passed integrity checks |
 | Healthy flag | `true` if all checks pass |
@@ -247,4 +247,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

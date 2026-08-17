@@ -22,7 +22,7 @@ Building involves these workflows:
 
 The Build workflow supports a **ruleset-free** mode (§6.2) — a build that
 produces an Inform server (`@holonovel/inform`) with the full narrative scaffold,
-world model, parser commands, and hat gating, but no ruleset-specific mechanics. Use
+world model, parser commands, and badge gating, but no ruleset-specific mechanics. Use
 this when you want interactive fiction infrastructure without a rulebook.
 
 Source: spec §6.1 (Workflow overview).
@@ -86,7 +86,7 @@ Six dependency-ordered steps, each with an acceptance check:
 2. Index — anchor tree, search, `search_rules` tool
 3. Extraction pipeline — content-type detection, entity/model extraction
 4. Tools — dice resolution, combat, character management, narrative tools
-5. Prompts — `hat_briefing`, `intro`, `session_zero`, `novel_setup`, `run_workflow`
+5. Prompts — `badge_briefing`, `intro`, `session_zero`, `novel_setup`, `run_workflow`
 6. Client config — writes MCP client configuration, verifies key names against the
    target client's schema
 
@@ -107,7 +107,7 @@ so incremental updates can skip unchanged phases.
 ### 6. The Gauntlet (§6.6)
 
 The Gauntlet runs adversarial sub-workflows — tool surface sweeps, combat endurance,
-hat boundary enforcement, corrupted state recovery, combat stress testing, and
+badge boundary enforcement, corrupted state recovery, combat stress testing, and
 narrative lifecycle scenarios. Blocking sub-workflows must pass. Failures feed
 back into the convergence loop per REQ-208. After two stalled Gauntlet iterations,
 residual failures are logged as accepted limitations.
@@ -140,4 +140,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Spec Contributing](Spec-Contributing) — improving the specification itself
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

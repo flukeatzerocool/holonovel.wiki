@@ -108,7 +108,7 @@ boundaries (headings, tables, section density). Each chunk is processed for:
   tables (random encounters, treasure, names)
 - **Core resolution** — the primary mechanic (d20 + modifier vs. DC, dice
   pool, percentile, etc.) with variant rules
-- **Roles** — player and GM nomenclature, adjudicator term, hat-marker
+- **Roles** — player and GM nomenclature, adjudicator term, adjudicator-marker
   conventions
 - **Guidance** — example-of-play prose, narrative tone samples, GM advice,
   anti-pattern warnings
@@ -150,7 +150,7 @@ Six dependency-ordered steps:
    ruleset uses). Combat (initiative, turns, conditions, advancement).
    Character management (creation, advancement, roster). Narrative tools
    (scene state, NPCs, lore, countdowns, factions, relationships).
-5. **Prompts.** `hat_briefing` (the GM/Player briefing composed from state,
+5. **Prompts.** `badge_briefing` (the GM/Player briefing composed from state,
    lore, and guidance), `intro` (first-time orientation), `session_zero`
    (campaign setup walkthrough), `novel_setup` (Novel-specific orientation),
    `run_workflow` (operational prompt for the AI when executing server
@@ -187,9 +187,9 @@ phases.
 The Gauntlet is an operational verification suite — 29 adversarial
 sub-workflows run against the live server:
 
-- **S1–S5:** Tool surface sweep — every tool called under every hat, verifying
-  output contracts, error taxonomies, and hat gating
-- **S6:** Cross-hat boundary enforcement — adversarial hat switches probing
+- **S1–S5:** Tool surface sweep — every tool called under every badge, verifying
+  output contracts, error taxonomies, and badge gating
+- **S6:** Cross-badge boundary enforcement — adversarial badge switches probing
   for information leaks
 - **S7–S8:** Combat endurance — 30 rounds of combat with conditions,
   countdowns, and turn-order integrity
@@ -340,7 +340,7 @@ specification across six surfaces:
 | Resource map | New resources? URI patterns changed? |
 | Prompt list | New prompts? Prompt content contracts changed? |
 | State model | New state properties? Property group changes? |
-| Hat gating | New GM-only tools? Gating rules changed? |
+| Badge gating | New GM-only tools? Gating rules changed? |
 | Behavioral contracts | Output format contracts changed? Error taxonomy changed? |
 
 Every gap gets a disposition: **implemented** (the fix was applied),
@@ -357,8 +357,8 @@ sub-workflows exercised by the changed surfaces — not the full suite. The
 surface-to-sub-workflow mapping in §6.6 determines which sub-workflows to
 run. S1 (tool surface sweep) is always selected when new tools are added.
 
-Example: if only hat gating changed, only S6 (cross-hat boundary
-enforcement), S14h (Player hat `spec_health`), and S20 are selected. Combat,
+Example: if only badge gating changed, only S6 (cross-badge boundary
+enforcement), S14h (Player badge `spec_health`), and S20 are selected. Combat,
 search, and lore scenarios are skipped.
 
 After verification, the server process is restarted and `spec_health` confirms
@@ -384,4 +384,4 @@ tools, verify they appear in your MCP client's tool list after restart.
 
 ---
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

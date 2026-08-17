@@ -7,7 +7,7 @@ modules as Markdown files.
 
 Adventure modules are supplementary Markdown files loaded during the Build workflow.
 They provide indexed reference content — scenes, NPCs, traps, treasure tables, and
-hooks — surfaced through `search_rules` and `hat_briefing`. They are guidance-category
+hooks — surfaced through `search_rules` and `badge_briefing`. They are guidance-category
 only: no mechanical extraction, no tool generation. The server indexes them alongside
 the ruleset during discovery.
 
@@ -20,16 +20,16 @@ Place your adventure `.md` file in the `TTRPG_ADVENTURE` directory. Then:
 > "Load the Sunken Temple adventure."
 
 The server indexes the file and makes its content searchable. Adventure content
-appears in `search_rules` results filtered by active adventure and hat. GM-only
-sections are invisible to the Player hat.
+appears in `search_rules` results filtered by active adventure and badge. GM-only
+sections are invisible to the Player badge.
 
 > "Search the rules for the Sunken Temple entrance chamber."
 
-Source: spec Appendix K (Indexing and hat gating).
+Source: spec Appendix K (Indexing and badge gating).
 
 ## Format conventions
 
-Adventures follow the same heading, anchor, hat-marker, table, and bold-labeled-field
+Adventures follow the same heading, anchor, adjudicator-marker, table, and bold-labeled-field
 conventions as the ruleset (Appendix A, H).
 
 | Element | Convention | Example |
@@ -39,7 +39,7 @@ conventions as the ruleset (Appendix A, H).
 | Hook | `## Adventure Hook` — player-visible introduction | `## Adventure Hook` |
 | Structural divisions | `## Region:` / `## Level:` | `## Level 1: The Drowned Gate` |
 | Scenes/rooms | `### Location Name` — player-visible by default | `### Entrance Chamber` |
-| Hat gating | `*Keeper only*` — hides section from Player hat. Use the ruleset's own adjudicator term when it differs (e.g., `*Warden only*`, `*DM only*`) | `### Trapped Hallway — *Keeper only*` |
+| Badge gating | `*Keeper only*` — hides section from Player badge. Use the ruleset's own adjudicator term when it differs (e.g., `*Warden only*`, `*DM only*`) | `### Trapped Hallway — *Keeper only*` |
 | NPCs and dangers | **Bold-labeled fields** for stat blocks, tactics | `**Murk-Eye** — Grit +2, Nerve +1` |
 | Treasure and tables | **Tables** in standard Markdown | `| d6 | Item |` |
 | NPC roster | `## NPCs` section at end — lists all named NPCs | `### Elder Myra` |
@@ -100,7 +100,7 @@ Holonovel distinguishes two kinds of adventure content:
 - **Generated adventures** — created at runtime via `generate_adventure`. Transient
   Novel artifacts. Separate from indexed modules. A Novel may hold both simultaneously.
 
-`hat_briefing` surfaces indexed content first; `search_rules` tags generated results.
+`badge_briefing` surfaces indexed content first; `search_rules` tags generated results.
 
 Source: REQ-079, REQ-132.
 
@@ -119,4 +119,4 @@ Source: REQ-079, REQ-132.
 - [Game Mastering](Game-Mastering) — loading and running adventures
 - [Novels](Novels) — lore export and import
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

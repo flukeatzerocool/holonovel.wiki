@@ -53,7 +53,7 @@ You don't need to memorize tool names. Describe what you want to do:
 
 The AI maps your intent to ruleset-legal tools. Suggestions are
 context-sensitive — they know the scene type, your conditions, and your
-hat's visible tools. Your GM briefing also surfaces proactive Available
+badge's visible tools. Your GM briefing also surfaces proactive Available
 Actions: the most contextually relevant moves given the current scene,
 filtered by what your character can actually do.
 
@@ -105,7 +105,7 @@ Source: spec §1 (REQ-307, REQ-308).
 > "Undo that."
 
 Every mutation is a snapshot. Undo reverts the last step — 10 levels minimum
-per hat. Redo puts it back. The undo stack survives server restarts.
+per badge. Redo puts it back. The undo stack survives server restarts.
 Mutations clear the redo stack, matching standard undo/redo semantics.
 
 Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
@@ -119,4 +119,4 @@ Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

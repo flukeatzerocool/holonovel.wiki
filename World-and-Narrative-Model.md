@@ -284,7 +284,7 @@ Entry properties:
 |----------|--------|
 | `priority` | Sort order in briefing — higher numbers surface first |
 | `sticky` | Number of briefings the entry persists after triggers leave the scene |
-| `hat_scope` | `game_master` (GM only) or `shared` (visible to players) |
+| `badge_scope` | `game_master` (GM only) or `shared` (visible to players) |
 | `group` | Named group — faction lore, location lore, plot threads |
 
 > "Put the ossuary secret in the 'locations' group."
@@ -320,7 +320,7 @@ element or player action that reveals them.
 > condition: examining the altar while she's present."
 
 Secrets persist until discovered. Undiscovered secrets remain invisible to the
-Player hat — they can't be leaked by accident.
+Player badge — they can't be leaked by accident.
 
 ### Relationships
 
@@ -332,7 +332,7 @@ every interaction.
 > "Kael the rogue and the Thieves' Guild have a relationship: wanted. They
 > put a bounty on his head."
 
-The relationship graph is part of the Novel. `hat_briefing` surfaces
+The relationship graph is part of the Novel. `badge_briefing` surfaces
 relationships relevant to the current scene.
 
 ### Vows
@@ -368,7 +368,7 @@ Direction: `decrement` counts down to zero (doom clock). `increment` counts up
 > "Advance the countdown: the ritual is closer to completion."
 
 Expired countdowns fire an audit entry and free their name slot. A new
-countdown with the same name creates a fresh timer. Hat scope: GM-only for
+countdown with the same name creates a fresh timer. Badge scope: GM-only for
 hidden threats, shared for player-visible tension.
 
 ### Narrative directives
@@ -395,7 +395,7 @@ record, and the engine remembers it forever.
 > party."
 
 Journal entries survive every rebuild. They are surfaced in session_recap,
-`hat_briefing`, and `export_novel`. The journal is typed — each entry has a
+`badge_briefing`, and `export_novel`. The journal is typed — each entry has a
 category (decision, moment, revelation, bond, consequence) and a timestamp.
 
 ### Adventure generation
@@ -415,4 +415,4 @@ snapshotted together. Undo restores the world to before the encounter existed.
 
 ---
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

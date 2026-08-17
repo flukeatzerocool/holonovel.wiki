@@ -57,8 +57,8 @@ Don't: "The roster stores character data across sessions."
 
 **Competitive proof.** One sentence per feature contrasting against what readers are used to.
 
-> "Every other AI GM trusts a prompt to keep secrets between hats; Holonovel enforces
-> hat boundaries server-side."
+> "Every other AI GM trusts a prompt to keep secrets between badges; Holonovel enforces
+> badge boundaries server-side."
 
 Source: README.md §3 feature blurbs — four-beat cadence (benefit hook, mechanics,
 competitive proof, closer).
@@ -101,7 +101,7 @@ with three or more clauses don't survive scanning.
 
 **Define unfamiliar terms on first use.** "MCP (Model Context Protocol)." Never assume
 the reader knows an acronym or domain term. For a term the reader should already know —
-"hat" or "Novel" — no definition is needed.
+"badge" or "Novel" — no definition is needed.
 
 **Use positive constructions.** Tell the reader what to do, not what not to do. "Keep the
 sidebar under 20 links" is clearer than "Don't exceed 20 links in the sidebar."
@@ -409,4 +409,4 @@ Before publishing a page, verify:
 - [Home](Home) — the page that sets the tone
 - [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

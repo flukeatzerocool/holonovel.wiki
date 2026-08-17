@@ -119,7 +119,7 @@ GM briefing at the right moment — no need to remember what's relevant.
 > pray down here."
 
 Entries have configurable priority (sort order in briefing), stickiness
-(stay visible for N briefings after keywords leave the scene), and hat scope
+(stay visible for N briefings after keywords leave the scene), and badge scope
 (GM-only or shared with players). A token budget caps lore output — when
 entries exceed the budget, low-priority ones are omitted and reported.
 
@@ -137,7 +137,7 @@ Escalate tension on a schedule:
 
 Two types: **round** (decrements per combat round) and **narrative**
 (decrements on scene transitions). Direction: decrement (counts down to zero)
-or increment (progress clocks, counts up). Hat scope: GM-only for hidden
+or increment (progress clocks, counts up). Badge scope: GM-only for hidden
 threats, shared for player-visible tension.
 
 Expired countdowns fire an audit entry and free their name slot. A new
@@ -199,20 +199,20 @@ for the reference.
 
 Source: spec §5.6 (REQ-079, REQ-132), README.md §3 (Adventures & Encounters).
 
-## Hats and roles
+## Badges and roles
 
-You run the show, but you're not forced to stay in one hat:
+You run the show, but you're not forced to stay in one badge:
 
-- **Game Master hat** — your default. Full access. You narrate, the AI plays
+- **Game Master badge** — your default. Full access. You narrate, the AI plays
   the characters.
-- **Player hat** — switch to experience the game from the other side. The AI
+- **Player badge** — switch to experience the game from the other side. The AI
   becomes your GM.
-- **Observer hat** — sit back and watch the AI run the entire table, playing
+- **Observer badge** — sit back and watch the AI run the entire table, playing
   both Player and Game Master while you spectate. Set your autonomy level to
   control how much the AI acts independently vs. defers to you for mechanical
   decisions.
 
-The AI's narrative role is the counterpart of the active hat by default. You
+The AI's narrative role is the counterpart of the active badge by default. You
 can lock it to a fixed role via `TTRPG_AI_ROLE`.
 
 Source: REQ-304, REQ-305, REQ-306.
@@ -261,4 +261,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.
