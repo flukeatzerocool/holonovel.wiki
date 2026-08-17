@@ -3,16 +3,15 @@
 Holonovel is an MCP game server that reads tabletop RPG rulebooks and builds a
 running server — dice, combat, character management, rules lookup, narrative
 tools, world model, and campaign persistence. The engine enforces every rule.
-The AI narrates. D&D 5e ships today.
+The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your own.
 
 ## What ships in this repo
 
 | Server | What it is | Tools | Resources | Prompts |
 |--------|-----------|-------|-----------|---------|
-| **dnd5e-holonovel** | Full D&D 5e SRD v5.1 server — 1,021 indexed sections | ~106 | ~29 | 5 |
 | **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | ~44 | ~22 | 5 |
 
-Both servers run from the same specification (`holonovel.md`) — 365 requirements,
+The server runs from the specification (`holonovel.md`) — 365 requirements,
 10 verification workflows (G0, G0a, G0b, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
@@ -105,7 +104,6 @@ replays all workflows from a cold checkout.
 | Specification | [`holonovel.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel.md) |
 | README (project overview) | [`README.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/README.md) |
 | Changelog | [`CHANGELOG.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/CHANGELOG.md) |
-| D&D 5e server | [`dnd5e-holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/dnd5e-holonovel) |
 | World-model base server | [`holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel) |
 | Issues | [Issues](https://git.gay/flukeatzerocool/Holonovel/issues) |
 

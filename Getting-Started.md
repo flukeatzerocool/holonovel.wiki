@@ -1,14 +1,16 @@
 # Getting Started
 
 **Tutorial.** For new players. You need Node.js 20+ and an MCP client.
-By the end, you'll be playing D&D 5e with an AI Game Master — no commands to memorize.
+By the end, you'll be running your own game server — freeform roleplay, or
+the rulebook of your choice.
 
 ## How it works
 
-You type what you want to do. The AI narrates the result. The engine enforces the rules
-behind the scenes. You never need to know what `roll_weapon_attack` is. You say
-"Attack the ogre with my longsword" and the engine rolls the dice, checks your stats,
-applies damage, and the AI tells you what happened.
+You type what you want to do. The AI narrates the result. The engine enforces the
+rules behind the scenes. You never need to know what a tool is called. You say
+"go north" or "look at the altar" and the world model resolves where you are and
+what you can see. Build a ruleset and you add dice, combat, and character
+mechanics on top.
 
 ## Prerequisites
 
@@ -21,24 +23,28 @@ applies damage, and the AI tells you what happened.
 2. **An MCP client.** Opencode, Claude Desktop, Continue.dev, or Cursor.
    Holonovel is built and tested with DeepSeek on Opencode Go.
 
-3. **This repository.** Clone it or download it — you only need the `dnd5e-holonovel/`
-   directory to play.
+3. **This repository.** Clone it or download it — you need the `holonovel/`
+   directory.
    ```sh
    git clone ssh://git@git.gay/flukeatzerocool/Holonovel.git
    ```
 
 Source: README.md §2, §6 ("Try it now," "Contribute").
 
-## Install the D&D 5e server
+## Install the holonovel server
 
 ```sh
-cd Holonovel/dnd5e-holonovel
+cd Holonovel/holonovel
 npm install
-npm run build
+npm run start
 ```
 
-That's it. The server is built. It indexes 1,021 entries — every spell,
-monster, class, and mechanic from the D&D 5e SRD v5.1.
+That's it. The server is running. It gives you the world model — rooms, things,
+exits, parser commands — plus narrative tools and campaign persistence. No
+rulebook required: you can start freeform roleplay right now.
+
+To play a specific system, run the Build workflow from your rulebook — D&D 5e,
+Starfinder, or any game you own. See [Building a Server](Building-a-Server).
 
 ## Connect your MCP client
 
@@ -46,10 +52,10 @@ Add this to your MCP client's config. For Opencode, that's
 `~/.config/opencode/opencode.json`:
 
 ```json
-"dnd5e-holonovel": {
+"holonovel": {
   "type": "local",
   "command": ["npx", "tsx", "src/index.ts"],
-  "cwd": "/path/to/Holonovel/dnd5e-holonovel",
+  "cwd": "/path/to/Holonovel/holonovel",
   "environment": {
     "TTRPG_NOVEL": "default"
   },
@@ -57,18 +63,18 @@ Add this to your MCP client's config. For Opencode, that's
 }
 ```
 
-Replace `/path/to/Holonovel/dnd5e-holonovel` with the actual path on your machine.
+Replace `/path/to/Holonovel/holonovel` with the actual path on your machine.
 
 Restart your MCP client. The server's tools, resources, and prompts should appear
 in your client's tool list. If you don't see them, check the client's connection
 logs — the server logs handshake details on startup.
 
-Source: README.md §2 (config example verified against live dnd5e server).
+Source: README.md §2 (config example verified against live holonovel server).
 
 ## Your first session
 
-Open a fresh conversation. Your AI now has access to every D&D 5e rule and tool.
-Here's what you say:
+Open a fresh conversation. Your AI now has access to the world model and
+narrative tools. Here's what you say:
 
 > "Start a new game called the Dragon Tomb."
 
@@ -82,23 +88,18 @@ The AI walks you through character creation step by step. Answer the prompts.
 When it's done, your character is permanent — stored in the roster, importable
 into any future game.
 
-> "Put on my Player hat. Let's play."
+> "Put on my Player badge. Let's play."
 
-The Game Master hat is the AI narrator. The Player hat is you. Hats are enforced
-server-side — switch to Player and GM secrets vanish. You can always switch back
-to GM with "Put on the Game Master hat" if you need to fix something. Or switch
-to Observer hat to let the AI run the whole table while you watch.
+The Game Master badge is the AI narrator. The Player badge is you. Badges are
+enforced server-side — switch to Player and GM secrets vanish. You can always
+switch back to GM with "Put on the Game Master badge" if you need to fix
+something. Or switch to Observer badge to let the AI run the whole table while
+you watch.
 
 Your AI Game Master answers. You're playing.
 
-Source: spec §1 (play model), spec §5.5 (hats and access), README.md §3
-(Novel, Character, Hat).
-
-## Also available
-
-The **holonovel** base server (`holonovel/`) — a ruleset-free world-model server
-with rooms, things, exits, parser commands, and narrative tools. No rulebook
-needed. Same install: `cd holonovel && npm install && npm run start`.
+Source: spec §1 (play model), spec §5.5 (badges and access), README.md §3
+(Novel, Character, Badge).
 
 ## What next
 
@@ -110,4 +111,4 @@ needed. Same install: `cd holonovel && npm install && npm run start`.
 
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-17.

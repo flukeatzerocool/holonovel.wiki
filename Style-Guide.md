@@ -208,7 +208,7 @@ reserved for UI labels).
 **Use fenced code blocks with language tags:**
 
     ```sh
-    cd dnd5e && npm install && npm run build
+    cd holonovel && npm install && npm run start
     ```
 
 **Keep example lines under ~60 characters.** Longer lines wrap on mobile and break

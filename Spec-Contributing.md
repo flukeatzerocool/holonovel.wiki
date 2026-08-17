@@ -30,7 +30,7 @@ The process for improving a subsystem is documented in
 `SPEC-QUEUE.md`. It runs in three phases:
 
 **Phase 0 — Discovery.** Read the specification section, the CHANGELOG for its
-revision history, the dnd5e-holonovel implementation as a reference, and the
+revision history, the holonovel implementation as a reference, and the
 `SPEC-QUEUE.md` for prior research. Collect open questions.
 
 **Phase 1 — Research.** Load web research against community best practices,

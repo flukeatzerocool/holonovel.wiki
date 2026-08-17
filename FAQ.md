@@ -10,16 +10,16 @@ solutions. If your question isn't here, open an
 ### My MCP client doesn't see the server tools
 
 1. Check the path in your client config. The `cwd` field must point to the
-   `dnd5e-holonovel/` directory — an absolute path, not relative.
-2. Check that `npm install && npm run build` completed without errors.
+   `holonovel/` directory — an absolute path, not relative.
+2. Check that `npm install` completed without errors.
 3. Restart your MCP client. The server logs handshake details on startup — check
    your client's connection logs.
-4. Verify the server starts: `cd dnd5e-holonovel && npx tsx src/index.ts`. It should
+4. Verify the server starts: `cd holonovel && npx tsx src/index.ts`. It should
    print connection info.
 
 ### "Cannot find module" or import errors
 
-Run `npm install` in the `dnd5e-holonovel/` directory. All dependencies are listed in
+Run `npm install` in the `holonovel/` directory. All dependencies are listed in
 `package.json`.
 
 ### I get "command not found: npx" or "command not found: tsx"
