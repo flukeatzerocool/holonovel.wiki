@@ -46,7 +46,7 @@ delimiters (`<!-- PLAN_BEGIN -->`, `<!-- CHANGE_BEGIN N -->`).
 spec-driven update workflow to sync servers, run the scoped Gauntlet,
 commit everything as one batch.
 
-Source: SPEC-QUEUE.md, scripts/research-protocol.md.
+Source: SPEC-QUEUE.md.
 
 ## The spec queue pipeline
 
@@ -131,14 +131,6 @@ After changing `holonovel.md`, before committing:
 - [ ] Gate/workflow references use `GN` form (not "Gate N") outside §8
 
 Source: AGENTS.md.
-
-## Knowledge base
-
-A local knowledge base at `.holonovel-state/knowledge-base/` caches web research and
-spec summaries across cycles, cutting token usage by roughly 50% for later queue
-items. The knowledge base is in `.gitignore`.
-
-Source: SPEC-QUEUE.md.
 
 ## See also
 
