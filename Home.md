@@ -25,6 +25,7 @@ servers are rebuilt on demand.
 | **Builder** — you have rulebooks and want a server | [Building a Server](Building-a-Server) → [Jobs](Jobs) |
 | **Server maintainer** — your spec changed, your server needs to follow | [Updating a Server](Updating-a-Server) |
 | **Spec contributor** — you want to improve the specification | [Spec Contributing](Spec-Contributing) |
+| **Playing Mothership** — a full campaign, from your PDFs to your first panic check | [Part 1: Setup](Playing-Mothership-Setup) → [Part 2: The Novel](Playing-Mothership-Novel) |
 
 ## How this wiki works
 

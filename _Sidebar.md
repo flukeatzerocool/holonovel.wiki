@@ -5,6 +5,10 @@
 - [FAQ](FAQ)
 - [Glossary](Glossary)
 
+**Tutorials**
+- [Playing Mothership, Part 1: Setup](Playing-Mothership-Setup)
+- [Playing Mothership, Part 2: The Novel](Playing-Mothership-Novel)
+
 **For Players**
 - [Getting Started](Getting-Started)
 - [Playing the Game](Playing-the-Game)
