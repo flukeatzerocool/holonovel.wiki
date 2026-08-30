@@ -1,9 +1,10 @@
-# Playing Mothership, Part 1: Setup
+# Playing a TTRPG, Part 1: Setup
 
 **Tutorial.** For new players and builders. You have Node.js 20+, an Opencode
-client with an Opencode Go subscription, and a legal copy of Mothership. By the
-end, you'll have a running Mothership server — your rulebooks converted to
-Markdown and built into a playable ruleset.
+client with an Opencode Go subscription, and a legal copy of a tabletop RPG. I'll
+use Mothership as our example throughout, but everything here works for any game
+you own. By the end, you'll have a running game server — your rulebooks converted
+to Markdown and built into a playable ruleset.
 
 ## What you're about to do
 
@@ -11,41 +12,46 @@ Holonovel turns tabletop roleplaying game (TTRPG) rulebooks into a running game
 server. The engine enforces every rule. The AI narrates. You talk. The dice
 decide.
 
-Mothership is a sci-fi horror RPG from Tuesday Knight Games. You roll a d100 and
+To show you how it works, I'm going to walk you through one specific game:
+Mothership, a sci-fi horror RPG from Tuesday Knight Games. You roll a d100 and
 try to get under your Stat or Save. Failure costs you Stress, and Stress becomes
-Panic. You'll play the official introductory adventure, *Another Bug Hunt*, in
-[Part 2](Playing-Mothership-Novel).
+Panic. In [Part 2](Playing-a-TTRPG-Novel), I'll play through the official
+introductory adventure, *Another Bug Hunt*, with you.
+
+Don't let the Mothership focus throw you. If your shelf holds D&D 5e, Starfinder,
+or anything else, the steps are identical — swap in your books and your slug and
+keep going. I'm just using Mothership because it's a nice, compact example.
 
 This part covers the first two sessions:
 
-1. **Session 1 — Convert.** Turn your Mothership PDFs into Markdown.
+1. **Session 1 — Convert.** Turn your rulebook PDFs into Markdown.
 2. **Session 2 — Build.** Turn that Markdown into a ruleset server, extract
    Ruleset Wisdom, and optionally add community GM advice.
 
-Each session runs the same two-step rhythm: plan first, then execute. You plan
-in Plan mode with a fast model. You execute in Build mode with a capable model.
+Each session runs the same two-step rhythm: plan first, then execute. I plan in
+Plan mode with a fast model, then execute in Build mode with a capable one.
 
 ## Your AI setup
 
 Holonovel runs inside Opencode, an AI coding client. You type instructions. The
-AI acts on them. Opencode has two parts worth knowing:
+AI acts on them. Two parts of Opencode matter here:
 
 - **Opencode CLI.** The terminal client you type into.
 - **Opencode Go.** A flat-rate subscription that supplies the models. It gives
-  you access to two models used throughout this tutorial: DeepSeek Flash (fast
-  and inexpensive) and DeepSeek Pro (more capable).
+  you the two models I use throughout this walkthrough: DeepSeek Flash (fast and
+  inexpensive) and DeepSeek Pro (more capable).
 
 Opencode has two modes:
 
-- **Plan mode.** Read-only. The AI reads and reasons but changes nothing. Use it
-  to plan a session before you start.
+- **Plan mode.** Read-only. The AI reads and reasons but changes nothing. I use
+  it to plan a session before I start.
 - **Build mode.** Full access. The AI reads, writes files, and runs commands.
-  Use it to execute.
+  I use it to execute.
 
 Models have a thinking setting. **High thinking** means the AI reasons deeply
 before answering. **No thinking** means it answers immediately.
 
-Here is the routing used across both articles:
+Here's the routing I use across both articles:
 
 | Step | Mode | Model | Thinking |
 |------|------|-------|----------|
@@ -68,15 +74,18 @@ page.
 2. **Opencode** with an **Opencode Go** subscription. Holonovel is built and
    tested with DeepSeek on Opencode Go.
 
-3. **A legal copy of Mothership.** The boxed set includes the Player's Survival
-   Guide, the Warden's Operations Manual, the Warden's Screen, and character
-   sheets. You also want the *Another Bug Hunt* module.
+3. **A legal copy of the game you're building.** For our example, that's
+   Mothership. The boxed set includes the Player's Survival Guide, the Warden's
+   Operations Manual, the Warden's Screen, and character sheets — plus the
+   *Another Bug Hunt* module. Whatever you choose, you just need the books you
+   plan to play.
 
 ## A note on your PDFs
 
 You own the books you convert. Converting them to Markdown for your own local
 server is a personal-use task. The converted files stay on your machine. Do not
-redistribute them — the books remain the publisher's work.
+redistribute them — the books remain the publisher's work. This is true for
+Mothership and for every other rulebook I mention here.
 
 ## Install Holonovel
 
@@ -120,37 +129,40 @@ Markdown. Column detection reassembles tables that broke across page breaks.
 OCR (optical character recognition) recovers text trapped inside images. The
 result is structurally sound — every heading resolved, every reference traced.
 
-You run it on the books you'll play with:
+For our Mothership example, I run it on the books I'll play with:
 
 - **Player's Survival Guide** — the core rules and character creation.
 - **Warden's Operations Manual** — the referee's rules.
 - **Another Bug Hunt** — the adventure module.
 
 The Warden's Screen and character sheets are optional. Convert what you plan to
-use.
+use. With any other game, it's the same idea — core rules first, then the
+modules and supplements you actually intend to play.
 
 ### Plan it
 
 **Mode:** Plan. **Model:** DeepSeek Flash. **Thinking:** High.
 
-Before converting, tell the AI what you want to happen. You decide the source
-and the target ruleset. Name them.
+Before converting, I tell the AI what I want to happen. I decide the source and
+the target ruleset, and name them. For our example, I'd say:
 
 > "I own the Mothership boxed set. I want to convert the Player's Survival
 > Guide, the Warden's Operations Manual, and the Another Bug Hunt module into
 > Markdown for a ruleset called Mothership."
 
+Swap in your own books and your own ruleset name — the shape stays the same.
+
 ### Execute it
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-Switch to Build mode, then start the workflow.
+Switch to Build mode, then start the workflow. Continuing our example:
 
 > "Take the Mothership Player's Survival Guide — every chapter, every table,
 > every sidebar — and make it a clean source file the server can build from."
 
 The Convert workflow runs per source. It validates each file's structure before
-handoff. When it finishes, you have Markdown that the Build workflow can read.
+handoff. When it finishes, I have Markdown that the Build workflow can read.
 
 ### Your options
 
@@ -174,28 +186,31 @@ tool or resource. Guidance prose becomes narrative material. What cannot be
 modeled stays searchable. Nothing is invented to fill a gap.
 
 The result is a declarative ruleset package, installed to
+`.holonovel-state/rulesets/<slug>/`. For our example, that's
 `.holonovel-state/rulesets/mothership/`.
 
 ### Plan it
 
 **Mode:** Plan. **Model:** DeepSeek Flash. **Thinking:** High.
 
-Review your converted Markdown before building. Confirm the books are complete
-and the file names are clear. Decide on the ruleset slug — the short name the
-server uses. `mothership` is the natural choice.
+I review my converted Markdown before building. I confirm the books are complete
+and the file names are clear, then decide on the ruleset slug — the short name
+the server uses. For Mothership, `mothership` is the natural choice. For D&D 5e
+it'd be `dnd5e`; for Starfinder, `starfinder`.
 
 ### Execute it
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-Start the build with the entry point. It records your answers and prints the
+Start the build with the entry point. It records my answers and prints the
 workflow to follow.
 
 ```sh
 npm run build-ruleset mothership=YOUR-BOOKS-DIRECTORY
 ```
 
-Replace `YOUR-BOOKS-DIRECTORY` with the folder holding your converted Markdown.
+Replace `YOUR-BOOKS-DIRECTORY` with the folder holding your converted Markdown —
+and replace `mothership` with your own slug.
 
 Or say it in plain language:
 
@@ -216,15 +231,17 @@ The build runs in phases:
 5. **The Gauntlet.** Adversarial checks hammer the server — tool sweeps, combat
    endurance, badge boundaries, corrupted-state recovery.
 
-You get a running Mothership server, plus a model of what was extracted
+I get a running server for my game, plus a model of what was extracted
 (`RULESET_MODEL.md`) and a record of every decision (`DECISIONS.md`).
 
 Source: spec §6 (Build process), README.md §2 (Your rulebooks, running).
 
-### What Build extracts from Mothership
+### What Build extracts — our Mothership example
 
 The discovery phase reads the Player's Survival Guide and lifts the real
-mechanics. You do not type these yourself — the server carries them:
+mechanics. I don't type these myself — the server carries them. This is what it
+pulled for Mothership, and it's the kind of thing Build will pull from any
+rulebook you feed it:
 
 - **Stats.** Strength, Speed, Intellect, Combat — each rolled 2d10 + 25.
 - **Saves.** Sanity, Fear, Body — each rolled 2d10 + 10.
@@ -257,14 +274,14 @@ Source: spec §11.4 (Ruleset Wisdom), README.md §2 (Games that evolve).
 
 ## Synthesis (optional)
 
-Synthesis is the optional tail of the build session. You run it after a clean
+Synthesis is the optional tail of the build session. I run it after a clean
 build, or skip it and run it later without rebuilding.
 
 ### What Synthesis is
 
 Synthesis enriches the server with advice, not rules. It runs after a clean
 build and adds supplementary content to the GM's briefing. Everything it adds
-is inert by default — you activate what you want.
+is inert by default — I activate what I want.
 
 It has three tiers:
 
@@ -278,8 +295,8 @@ It has three tiers:
 
 **Mode:** Plan. **Model:** DeepSeek Flash. **Thinking:** High.
 
-Decide which tier you want. For a first game, skip external research and let
-Ruleset Wisdom carry the genre. You can run Synthesis later without rebuilding.
+I decide which tier I want. For a first game, I skip external research and let
+Ruleset Wisdom carry the genre. I can run Synthesis later without rebuilding.
 
 ### Execute it
 
@@ -297,12 +314,13 @@ Source: spec §11 (Synthesis), [Synthesis](Synthesis).
 
 ## Where you are now
 
-Your Mothership server is running. The rulebooks are converted and built. The
-slug `mothership` is installed and ready.
+Your game server is running. Your rulebooks are converted and built. For our
+example, the slug `mothership` is installed and ready — and if you used a
+different game, your own slug is sitting there instead.
 
-Next, you build the campaign — the Novel. Create it, load *Another Bug Hunt*,
-run session zero, and build the crew. Continue to
-[Playing Mothership, Part 2: The Novel](Playing-Mothership-Novel).
+Next, we build the campaign — the Novel. Create it, load the adventure, run
+session zero, and build the crew. Continue to
+[Playing a TTRPG, Part 2: The Novel](Playing-a-TTRPG-Novel).
 
 ## See also
 

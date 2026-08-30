@@ -1,9 +1,10 @@
-# Playing Mothership, Part 2: The Novel
+# Playing a TTRPG, Part 2: The Novel
 
-**Tutorial.** For new players and Game Masters. You have a running Mothership
-server from [Part 1](Playing-Mothership-Setup). By the end, you'll have a Novel
-prepared for play — *Another Bug Hunt* loaded, session zero run, a five-person
-crew built — and you'll be playing it.
+**Tutorial.** For new players and Game Masters. You have a running game server
+from [Part 1](Playing-a-TTRPG-Setup). For our walkthrough that's Mothership, but
+everything here applies to any game. By the end, you'll have a Novel prepared for
+play — the adventure loaded, session zero run, a crew built — and you'll be
+playing it.
 
 ## What a Novel is
 
@@ -23,7 +24,8 @@ Source: spec §5.9, [Novels](Novels).
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-Creating a Novel is the moment your campaign starts to exist on disk. Name it.
+Creating a Novel is the moment your campaign starts to exist on disk. I name it.
+For our example:
 
 > "Start a new game called Another Bug Hunt."
 
@@ -31,7 +33,8 @@ The Novel starts in editing mode — no badge active, full access to every tool.
 You build the world before the story begins.
 
 The Novel's slug is derived from the name (lowercased, whitespace to hyphens).
-You'll use it to resume and switch. Bind the Novel to your Mothership server:
+You'll use it to resume and switch. Bind the Novel to your ruleset — for us,
+Mothership:
 
 > "Bind this game to the Mothership ruleset."
 
@@ -56,19 +59,20 @@ mechanics. The server indexes them alongside the ruleset.
 
 *Another Bug Hunt* is the official Mothership introductory adventure: four
 connected scenarios. Your crew is sent to re-establish contact with a remote
-terraforming colony that has gone silent. This article stays at the public
-premise — the scenarios are yours to discover at the table.
+terraforming colony that has gone silent. I'll keep this article at the public
+premise — the scenarios are yours to discover at the table. Whatever game you're
+playing, the module you load slots into this same step.
 
 ### What you do
 
-Because you converted *Another Bug Hunt* in Part 1, its Markdown is already in
-your books directory. Point the server at it and load it:
+Because I converted *Another Bug Hunt* in Part 1, its Markdown is already in my
+books directory. I point the server at it and load it:
 
 > "Load the Another Bug Hunt adventure."
 
 Adventure content is badge-gated. Sections marked for the Warden — Mothership's
-name for the Game Master — stay hidden from the Player badge. You will not
-spoil your own first game.
+name for the Game Master — stay hidden from the Player badge. I won't spoil my
+own first game.
 
 ### Your options
 
@@ -89,7 +93,7 @@ The world model is a real spatial layer — rooms, exits, containers, supports,
 doors. Every object knows where it is and what it contains. The server keeps a
 containment graph, not a paragraph of prose it hopes the AI remembers.
 
-You can navigate it with parser commands while playing — "go north," "take the
+I can navigate it with parser commands while playing — "go north," "take the
 medkit," "look around" — and exits connect in both directions. Your map is real.
 
 Source: README.md §2 (A world that's real).
@@ -98,7 +102,7 @@ Source: README.md §2 (A world that's real).
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-Seed the opening location from the adventure's premise — the colony, or the
+I seed the opening location from the adventure's premise — the colony, or the
 approach to it. Set the scene:
 
 > "Set the scene: a landing pad on a terraforming colony, early evening. The
@@ -136,9 +140,9 @@ Source: spec §5.6, §5.8, [Game Mastering](Game-Mastering).
 ### What session zero is
 
 Session zero is where you agree on tone, safety, and the crew before the story
-starts. Mothership is a horror game for mature audiences. *Another Bug Hunt*
+starts. Mothership is a horror game for mature audiences, and *Another Bug Hunt*
 lists its own content warnings — arachnophobia, body horror, mind control,
-violence, and claustrophobia.
+violence, and claustrophobia. Other games bring their own warnings; read them.
 
 Session zero in Holonovel does three things: you set the boundaries, you confirm
 the tone, and you build the characters. Nothing here is mechanical work — it is
@@ -150,8 +154,8 @@ you and the AI agreeing on how the game should feel.
 
 > "Run session zero."
 
-The AI walks through the checklist. Set your boundaries with player signals —
-structured controls that persist in the GM briefing until you change them:
+The AI walks through the checklist. I set my boundaries with player signals —
+structured controls that persist in the GM briefing until I change them:
 
 > "Boundary: no body horror."
 > "Tone: slow-burn dread, not gore."
@@ -164,30 +168,32 @@ warnings, [Playing the Game](Playing-the-Game).
 
 ## The crew
 
-Mothership has four classes: Teamster, Scientist, Android, and Marine. You are
-building five characters — three Marines, one Teamster, one Scientist, no
-Android. Each gets a full sheet and a persona.
+Mothership has four classes: Teamster, Scientist, Android, and Marine. For our
+example I'm building five characters — three Marines, one Teamster, one
+Scientist, no Android. Each gets a full sheet and a persona. If you're playing
+another game, this is where you'd build its classes instead; the flow is the
+same.
 
 ### What character creation is
 
 Holonovel reads every stat, save, skill, and derived field the ruleset defines
-and walks you through creation. Two modes:
+and walks me through creation. Two modes:
 
-- **Step-by-step.** The AI asks, you answer — stats, class, skills, gear, name.
+- **Step-by-step.** The AI asks, I answer — stats, class, skills, gear, name.
 - **Quick creation.** One call with everything, and the AI fills the sheet.
 
 Both modes produce a complete sheet. The engine does the rolling — Mothership
 stats are 2d10 + 25 each, Saves are 2d10 + 10, Health is 1d10 + 10, and Credits
 are 2d10 × 10. Class adjustments, skills, and the Trauma Response are applied
-from the rulebook. You never hand-compute a number.
+from the rulebook. I never hand-compute a number.
 
 Source: Mothership Player's Survival Guide (character creation), spec §5.4
 (REQ-104), [Character Creation](Character-Creation).
 
 ### Ripley, built step by step
 
-You'll build Ellen Ripley manually, watching each decision. She is Ellen Ripley
-at the start of *Alien 3* — Warrant Officer, sole survivor of the escape vehicle
+I'll build Ellen Ripley manually, watching each decision. She is Ellen Ripley at
+the start of *Alien 3* — Warrant Officer, sole survivor of the escape vehicle
 crash on Fiorina "Fury" 161, grieving Newt and Hicks, shaved head, quiet and
 fatalistic. A two-time survivor who has already seen what is out there.
 
@@ -210,7 +216,7 @@ The AI asks, in order:
 8. **Loadout, Trinket, Patch.** The engine rolls each on the class table.
 9. **Credits.** The engine rolls 2d10 × 10.
 
-Then give her a persona and a voice:
+Then I give her a persona and a voice:
 
 > "Describe Ripley: a warrant officer who has survived two xenomorph
 > encounters and is done pretending everything will be fine. She is competent,
@@ -247,8 +253,8 @@ Source: Mothership Player's Survival Guide (class table, sample sheet).
 ### The rest of the crew, automated
 
 The other four characters are built the same way — Holonovel rolls their stats,
-applies their class adjustments, and fills their sheets. You supply the persona
-in one call each.
+applies their class adjustments, and fills their sheets. I supply the persona in
+one call each.
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
@@ -272,10 +278,10 @@ in one call each.
 > is terrified of dying and sure he is the one who dies first. He will surprise
 > everyone, including himself. Marine class."
 
-Each call returns a complete sheet plus the persona you described. The AI fills
+Each call returns a complete sheet plus the persona I described. The AI fills
 the class bonuses, skills, loadout, Trinket, Patch, and Credits from the
-rulebook. You can review any sheet with "Show me Rain's sheet," and adjust a
-voice later with a voice correction.
+rulebook. I can review any sheet with "Show me Rain's sheet," and adjust a voice
+later with a voice correction.
 
 Source: spec §5.4 (dual-mode creation), [Character Creation](Character-Creation).
 
@@ -285,18 +291,18 @@ Source: spec §5.4 (dual-mode creation), [Character Creation](Character-Creation
 
 **Mode:** Build. **Model:** DeepSeek Flash. **Thinking:** None.
 
-Playing is different from building. You want the AI to respond like a Game
-Master at a table — immediately. DeepSeek Flash with no thinking answers fast.
-The reasoning you needed to build a ruleset only drags on a horror beat. Switch
-models, drop thinking, and keep Build mode so the engine can mutate game state.
+Playing is different from building. I want the AI to respond like a Game Master
+at a table — immediately. DeepSeek Flash with no thinking answers fast. The
+reasoning I needed to build a ruleset only drags on a horror beat. Switch models,
+drop thinking, and keep Build mode so the engine can mutate game state.
 
 ### Wear the Player badge
 
 > "Put on my Player badge. Let's play."
 
-Badges are server-enforced roles. Wearing the Player badge narrows your tool
+Badges are server-enforced roles. Wearing the Player badge narrows my tool
 surface to player tools and hides every Warden-only surface. The AI's narrative
-role becomes Game Master by default. Switch back anytime:
+role becomes Game Master by default. I can switch back anytime:
 
 > "Put on the Game Master badge. I need to fix something."
 
@@ -304,30 +310,30 @@ Source: spec §5.5 (REQ-031, REQ-032, REQ-066), [Badges](Badges).
 
 ### Set your point of view
 
-Point of view locks the narration to one character. You inhabit them — you speak
-as them and see through their senses. Other characters' internal states stay
+Point of view locks the narration to one character. I inhabit them — I speak as
+them and see through their senses. Other characters' internal states stay
 inaccessible.
 
 > "Let me play as Ripley."
 
-The server sets Ripley as your active character and locks narration to her
-point of view. The directive that names her and her voice is never truncated,
-no matter how tight the briefing budget.
+The server sets Ripley as my active character and locks narration to her point
+of view. The directive that names her and her voice is never truncated, no
+matter how tight the briefing budget.
 
-Your options:
+My options:
 
-- **Character point of view.** Default. You are Ripley. You only know what she
-  could observe or infer.
+- **Character point of view.** Default. I am Ripley. I only know what she could
+  observe or infer.
 - **Omniscient.** "Switch to omniscient point of view." Narration is
-  unrestricted and you see everyone's state.
+  unrestricted and I see everyone's state.
 
 Source: spec §7 (REQ-220, REQ-223).
 
 ### Set your autonomy
 
-Autonomy controls how much the AI acts on its own. You want your character to
-talk freely, but to ask before any mechanical action — so you, not the engine,
-decide when Ripley shoots, runs, or reaches for a tool.
+Autonomy controls how much the AI acts on its own. I want my character to talk
+freely, but to ask before any mechanical action — so I, not the engine, decide
+when Ripley shoots, runs, or reaches for a tool.
 
 > "Autonomy: mechanical decisions only. My character talks freely, but ask me
 > before any mechanical action."
@@ -349,18 +355,17 @@ Source: spec §5.5 (REQ-305, REQ-306), [Badges](Badges).
 
 ### The first scene
 
-You are playing. The AI narrates, the dice decide, and the engine enforces
+I'm playing. The AI narrates, the dice decide, and the engine enforces
 Mothership's rules — the d100 roll-under, the Stress that climbs toward a Panic
 Check, the Wounds that do not heal quickly.
 
 > "We touch down on the landing pad and the comms tower is dark. What do we
 > see?"
 
-The GM sets the scene from the adventure you loaded. You describe what Ripley
-does. When a roll matters, the AI picks the right Stat or Save and shows its
-work.
+The GM sets the scene from the adventure I loaded. I describe what Ripley does.
+When a roll matters, the AI picks the right Stat or Save and shows its work.
 
-When the story goes somewhere you do not want, use a signal:
+When the story goes somewhere I do not want, I use a signal:
 
 > "Pace: slow down. I want to look around first."
 > "Boundary: keep the body horror out."
@@ -371,9 +376,10 @@ Source: spec §5.6, [Playing the Game](Playing-the-Game).
 
 ## Where you are now
 
-You converted your books, built the server, created the Novel, loaded *Another
-Bug Hunt*, ran session zero, and built a five-person crew. You are wearing the
-Player badge, playing Ripley, and the dice are deciding.
+I converted my books, built the server, created the Novel, loaded the adventure,
+ran session zero, and built a crew. I'm wearing the Player badge, playing Ripley,
+and the dice are deciding. If you followed with a different game, you're at the
+same place — your own books, your own crew, your own first scene.
 
 When the session ends, your Novel is still on disk. Resume it next time:
 
@@ -383,7 +389,7 @@ Source: spec §5.9, [Novels](Novels).
 
 ## See also
 
-- [Playing Mothership, Part 1: Setup](Playing-Mothership-Setup) — convert and build
+- [Playing a TTRPG, Part 1: Setup](Playing-a-TTRPG-Setup) — convert and build
 - [Playing the Game](Playing-the-Game) — dice, signals, and lookup during play
 - [Character Creation](Character-Creation) — building characters in detail
 - [Badges](Badges) — the four badges and autonomy

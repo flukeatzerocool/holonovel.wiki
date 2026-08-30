@@ -6,8 +6,8 @@
 - [Glossary](Glossary)
 
 **Tutorials**
-- [Playing Mothership, Part 1: Setup](Playing-Mothership-Setup)
-- [Playing Mothership, Part 2: The Novel](Playing-Mothership-Novel)
+- [Playing a TTRPG, Part 1: Setup](Playing-a-TTRPG-Setup)
+- [Playing a TTRPG, Part 2: The Novel](Playing-a-TTRPG-Novel)
 
 **For Players**
 - [Getting Started](Getting-Started)
@@ -28,6 +28,7 @@
 - [Building a Server](Building-a-Server)
 - [Updating a Server](Updating-a-Server)
 - [Jobs](Jobs)
+- [Tools](Tools)
 
 **For Spec Contributors**
 - [Spec Contributing](Spec-Contributing)

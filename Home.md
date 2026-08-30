@@ -9,7 +9,7 @@ The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your
 
 | Server | What it is | Tools | Resources | Prompts |
 |--------|-----------|-------|-----------|---------|
-| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | ~44 | ~22 | 5 |
+| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [127](Tools) | 46 | 5 |
 
 The server runs from the specification (`holonovel.md`) — 365 requirements,
 10 verification workflows (G0, G0a, G0b, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
@@ -22,10 +22,10 @@ servers are rebuilt on demand.
 | **New to Holonovel** — what is this and why should you care? | [What Holonovel Is](What-Holonovel-Is) |
 | **Player** — you want to play with an AI Game Master | [Getting Started](Getting-Started) → [Playing the Game](Playing-the-Game) → [Character Creation](Character-Creation) |
 | **Game Master** — you want to run worlds | [World and Narrative Model](World-and-Narrative-Model) → [Novels](Novels) → [Game Mastering](Game-Mastering) |
-| **Builder** — you have rulebooks and want a server | [Building a Server](Building-a-Server) → [Jobs](Jobs) |
+| **Builder** — you have rulebooks and want a server | [Building a Server](Building-a-Server) → [Jobs](Jobs) → [Tools](Tools) |
 | **Server maintainer** — your spec changed, your server needs to follow | [Updating a Server](Updating-a-Server) |
 | **Spec contributor** — you want to improve the specification | [Spec Contributing](Spec-Contributing) |
-| **Playing Mothership** — a full campaign, from your PDFs to your first panic check | [Part 1: Setup](Playing-Mothership-Setup) → [Part 2: The Novel](Playing-Mothership-Novel) |
+| **Playing a TTRPG** — a full campaign, from your PDFs to your first session | [Part 1: Setup](Playing-a-TTRPG-Setup) → [Part 2: The Novel](Playing-a-TTRPG-Novel) |
 
 ## How this wiki works
 
@@ -115,4 +115,4 @@ replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-08-29.
