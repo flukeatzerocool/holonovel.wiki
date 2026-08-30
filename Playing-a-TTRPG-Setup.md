@@ -1,10 +1,15 @@
 # Playing a TTRPG, Part 1: Setup
 
-**Tutorial.** For new players and builders. You have Node.js 20+, an Opencode
-client with an Opencode Go subscription, and a legal copy of a tabletop RPG. I'll
-use Mothership as our example throughout, but everything here works for any game
-you own. By the end, you'll have a running game server — your rulebooks converted
-to Markdown and built into a playable ruleset.
+**Tutorial.** For new players and builders. You have Node.js 20+, an MCP-capable
+AI client, and a legal copy of a tabletop RPG. I'll use Mothership as our example
+throughout, but everything here works for any game you own. By the end, you'll
+have a running game server — your rulebooks converted to Markdown and built into
+a playable ruleset.
+
+> **The easiest way through this tutorial is to let your AI read it.** Have your
+> AI follow along page by page — that's the advantage of agentic AI. You
+> supervise and make the calls; the AI drives the tools and asks you the built-in
+> questions as they come up.
 
 ## What you're about to do
 
@@ -33,15 +38,13 @@ Plan mode with a fast model, then execute in Build mode with a capable one.
 
 ## Your AI setup
 
-Holonovel runs inside Opencode, an AI coding client. You type instructions. The
-AI acts on them. Two parts of Opencode matter here:
+This section is *my* setup, not a requirement. Holonovel MCP works with any
+MCP-capable AI client — Opencode, Zed, Claude Desktop, Continue, Cursor, and
+others. I use Opencode, and sometimes Zed. Opencode Go supplies many models;
+DeepSeek Flash and Pro are just the two I happen to use. Any capable model
+completes this tutorial.
 
-- **Opencode CLI.** The terminal client you type into.
-- **Opencode Go.** A flat-rate subscription that supplies the models. It gives
-  you the two models I use throughout this walkthrough: DeepSeek Flash (fast and
-  inexpensive) and DeepSeek Pro (more capable).
-
-Opencode has two modes:
+Two client features matter, whatever you run:
 
 - **Plan mode.** Read-only. The AI reads and reasons but changes nothing. I use
   it to plan a session before I start.
@@ -51,7 +54,7 @@ Opencode has two modes:
 Models have a thinking setting. **High thinking** means the AI reasons deeply
 before answering. **No thinking** means it answers immediately.
 
-Here's the routing I use across both articles:
+Here's the routing I use across both articles — my preference, not a rule:
 
 | Step | Mode | Model | Thinking |
 |------|------|-------|----------|
@@ -63,16 +66,16 @@ The logic: planning wants cheap reasoning; executing wants capability; playing
 wants speed. Horror pacing suffers if the AI stops to philosophize in the middle
 of a panic check, so play drops thinking to none.
 
-Source: Opencode documentation (modes and thinking), Opencode Go subscription
-page.
+Source: Opencode documentation (modes and thinking).
 
 ## What you need
 
 1. **Node.js 20 or newer.** Run `node --version` to check. Get it at
    [nodejs.org](https://nodejs.org) if needed.
 
-2. **Opencode** with an **Opencode Go** subscription. Holonovel is built and
-   tested with DeepSeek on Opencode Go.
+2. **An MCP-capable AI client** with a capable model. Holonovel MCP works with
+   Opencode, Zed, Claude Desktop, and other MCP clients — any model that can
+   follow instructions and call tools.
 
 3. **A legal copy of the game you're building.** For our example, that's
    Mothership. The boxed set includes the Player's Survival Guide, the Warden's
@@ -114,9 +117,14 @@ Protocol) config — the file is `~/.config/opencode/opencode.json`.
 ```
 
 Replace `/path/to/Holonovel/holonovel` with the actual path on your machine.
-Restart Opencode. Your campaign data and installed rulesets live under
-`.holonovel-state/`, outside the server tree, so updating Holonovel never
-touches them.
+The MCP block goes in your client's config — `~/.config/opencode/opencode.json`
+for Opencode, `~/.config/zed/settings.json` for Zed. Restart your client.
+Your campaign data and installed rulesets live under `.holonovel-state/`,
+outside the server tree, so updating Holonovel never touches them.
+
+Most tuning lives in `TTRPG_*` environment variables on the server command and in
+files under `.holonovel-state/`. You rarely need to touch these by hand — the
+server asks for the rest through its built-in prompts.
 
 Source: README.md §1 (Quick start), spec §2.
 
@@ -146,9 +154,7 @@ modules and supplements you actually intend to play.
 Before converting, I tell the AI what I want to happen. I decide the source and
 the target ruleset, and name them. For our example, I'd say:
 
-> "I own the Mothership boxed set. I want to convert the Player's Survival
-> Guide, the Warden's Operations Manual, and the Another Bug Hunt module into
-> Markdown for a ruleset called Mothership."
+> "Convert my Mothership books to Markdown."
 
 Swap in your own books and your own ruleset name — the shape stays the same.
 
@@ -158,11 +164,12 @@ Swap in your own books and your own ruleset name — the shape stays the same.
 
 Switch to Build mode, then start the workflow. Continuing our example:
 
-> "Take the Mothership Player's Survival Guide — every chapter, every table,
-> every sidebar — and make it a clean source file the server can build from."
+> "Convert these PDFs to Markdown."
 
-The Convert workflow runs per source. It validates each file's structure before
-handoff. When it finishes, I have Markdown that the Build workflow can read.
+The AI asks the Convert intake questions up front — source type, source path(s),
+and the ruleset name — and records your answers before touching anything. The
+workflow runs per source and validates each file's structure before handoff.
+When it finishes, I have Markdown that the Build workflow can read.
 
 ### Your options
 
@@ -218,8 +225,11 @@ Or say it in plain language:
 
 The build runs in phases:
 
-1. **Intake.** The AI asks which workflows to run, where your books are, and
-   what to call the server. Answers are recorded before anything starts.
+1. **Intake.** The AI asks its intake batch up front and records the answers in
+   `DECISIONS.md` before anything starts: which workflows to run, the
+   `slug=path` ruleset pair, your AI client, where to save data, and what to
+   call the server — plus an advanced set (build mode, version, world-surface
+   prominence) you can accept as-is or override.
 2. **Discovery.** The AI reads your books and extracts concepts (stats, saves,
    conditions), entities (classes, monsters, NPCs), actions (checks, attacks,
    tables), and the core resolution mechanic. It labels each with a confidence
@@ -238,21 +248,11 @@ Source: spec §6 (Build process), README.md §2 (Your rulebooks, running).
 
 ### What Build extracts — our Mothership example
 
-The discovery phase reads the Player's Survival Guide and lifts the real
-mechanics. I don't type these myself — the server carries them. This is what it
-pulled for Mothership, and it's the kind of thing Build will pull from any
-rulebook you feed it:
-
-- **Stats.** Strength, Speed, Intellect, Combat — each rolled 2d10 + 25.
-- **Saves.** Sanity, Fear, Body — each rolled 2d10 + 10.
-- **Classes.** Marine, Android, Scientist, Teamster — each with Stat and Save
-  adjustments and a distinct Trauma Response.
-- **Health.** Rolled 1d10 + 10, starting at Maximum with zero Wounds.
-- **Stress.** Current and Minimum both start at 2.
-- **Resolution.** Roll 1d100 under your Stat or Save. A roll of 90–99 always
-  fails. Doubles are critical — a critical failure forces a Panic Check.
-- **Skills.** Trained grants +10, Expert +15, Master +20.
-- **Equipment.** Loadout, Trinket, Patch, and starting Credits of 2d10 × 10.
+The discovery phase reads the Player's Survival Guide and lifts every mechanic
+from the book — stats, saves, classes, health, stress, the d100 roll-under,
+skills, and gear — and builds them into the server. You don't type these
+yourself; the server carries them, and Build pulls the same kind of content from
+any rulebook you feed it.
 
 Source: Mothership Player's Survival Guide (converted Markdown,
 `01_players_survival_guide.md`).
@@ -329,4 +329,13 @@ session zero, and build the crew. Continue to
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Getting Started](Getting-Started) — installing and connecting the base server
 
-_Last updated:_ 2026-08-29.
+## Maintenance notes
+
+Deliberate departures to preserve across future updates:
+
+- **"Your AI setup" is the author's setup, not a requirement.** Do not re-harden
+  it into an Opencode Go or DeepSeek dependency — any MCP client and model works.
+- **Prompt examples are intentionally terse.** Do not expand them back into
+  paragraph-length examples.
+
+_Last updated:_ 2026-08-30.

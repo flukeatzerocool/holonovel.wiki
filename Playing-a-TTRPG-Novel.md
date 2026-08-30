@@ -6,6 +6,11 @@ everything here applies to any game. By the end, you'll have a Novel prepared fo
 play — the adventure loaded, session zero run, a crew built — and you'll be
 playing it.
 
+> **The easiest way through this tutorial is to let your AI read it.** Have your
+> AI follow along page by page — that's the advantage of agentic AI. You
+> supervise and make the calls; the AI drives the tools and asks you the built-in
+> questions as they come up.
+
 ## What a Novel is
 
 A Novel is your entire campaign in one structured save file — party, NPCs,
@@ -29,8 +34,10 @@ For our example:
 
 > "Start a new game called Another Bug Hunt."
 
-The Novel starts in editing mode — no badge active, full access to every tool.
-You build the world before the story begins.
+"Start a new game" invokes the built-in novel-setup prompt, which walks you
+through naming and binding the Novel. The Novel starts in editing mode — no
+badge active, full access to every tool. You build the world before the story
+begins.
 
 The Novel's slug is derived from the name (lowercased, whitespace to hyphens).
 You'll use it to resume and switch. Bind the Novel to your ruleset — for us,
@@ -53,9 +60,10 @@ Source: spec §5.9, [Novels](Novels).
 ### What adventure modules are
 
 Adventure modules are supplementary Markdown files loaded during the Build
-workflow. They provide indexed reference content — scenes, NPCs, hooks — surfaced
-through rules search and the GM briefing. They are guidance only: no new
-mechanics. The server indexes them alongside the ruleset.
+workflow. When you load one into a Novel, the server populates the world model
+from the module's `## World` section and creates its NPCs, lore, and factions —
+plus indexes the module's prose so it is searchable and surfaced in the GM
+briefing. They add content, not new mechanics.
 
 *Another Bug Hunt* is the official Mothership introductory adventure: four
 connected scenarios. Your crew is sent to re-establish contact with a remote
@@ -102,30 +110,29 @@ Source: README.md §2 (A world that's real).
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-I seed the opening location from the adventure's premise — the colony, or the
-approach to it. Set the scene:
+Loading the adventure module is what seeds the world — the AI GM does that as
+part of reading the module, not me. The module's `## World` section fills the
+rooms, exits, and things; its NPC annotations become the Novel's NPCs; its
+locations and factions are extracted into the world; and its premise and
+adventure hook surface in the GM briefing. The crew the party will meet, and the
+opening location, are all already there.
 
-> "Set the scene: a landing pad on a terraforming colony, early evening. The
-> comms tower stands dark. Nothing answers on any channel. The air smells of
-> wet metal and ozone."
-
-Create the NPCs the crew will meet, and plant the first pieces of knowledge:
-
-> "Create an NPC: a colony administrator who has not slept in three days.
-> They greet the crew with relief and suspicion."
-
-> "When anyone mentions the missing survey team, remind me: the last
-> transmission cut off mid-sentence, with something moving behind the speaker."
-
-Add a countdown to give the colony a ticking clock:
+I can add to it if I want a specific ticking clock:
 
 > "The colony's power core is failing. It holds for three more hours."
 
 ### Your options
 
-- **World model depth.** You can lay out rooms and exits now, or let the parser
-  commands reveal the map as you explore. For a first game, a light sketch —
-  the landing pad, the admin office, a few exits — is enough.
+When you load an adventure module, the server does the heavy lifting: it
+populates the world model from the module's `## World` section (rooms, things,
+exits), creates its NPCs, turns its locations into lore, its factions into
+factions, and surfaces its premise and adventure hook in the GM briefing. You
+don't lay any of this out by hand.
+
+If you have no adventure module, you can set it all up yourself:
+
+- **World model.** Set rooms and exits now, or let parser commands reveal the
+  map as you explore.
 - **NPCs.** Give each NPC a disposition, a voice, and a goal. The engine tracks
   their memory and shifts their disposition as events unfold.
 - **Lore.** Keyword-triggered entries surface only when relevant. Set badge
@@ -133,7 +140,7 @@ Add a countdown to give the colony a ticking clock:
 - **Countdowns.** Round countdowns tick per combat round; narrative countdowns
   tick on scene changes.
 
-Source: spec §5.6, §5.8, [Game Mastering](Game-Mastering).
+Source: spec §5.6, §5.8, REQ-079, REQ-247, [Game Mastering](Game-Mastering).
 
 ## Session zero
 
@@ -154,8 +161,10 @@ you and the AI agreeing on how the game should feel.
 
 > "Run session zero."
 
-The AI walks through the checklist. I set my boundaries with player signals —
-structured controls that persist in the GM briefing until I change them:
+"Run session zero" invokes the built-in session-zero prompt, and the AI walks
+through its checklist — tone, safety, and the crew. I set my boundaries with
+player signals — structured controls that persist in the GM briefing until I
+change them:
 
 > "Boundary: no body horror."
 > "Tone: slow-burn dread, not gore."
@@ -193,35 +202,29 @@ Source: Mothership Player's Survival Guide (character creation), spec §5.4
 ### Ripley, built step by step
 
 I'll build Ellen Ripley manually, watching each decision. She is Ellen Ripley at
-the start of *Alien 3* — Warrant Officer, sole survivor of the escape vehicle
-crash on Fiorina "Fury" 161, grieving Newt and Hicks, shaved head, quiet and
-fatalistic. A two-time survivor who has already seen what is out there.
+the start of *Aliens* — Warrant Officer of the Nostromo, just rescued after
+fifty-seven years adrift in hypersleep. Disbelieved by the Company, living in a
+cramped apartment and waking from nightmares, she has survived one encounter
+with the thing that killed her crew, and now they're asking her to go back to
+LV-426 with a squad of Colonial Marines.
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
 > "Create a character."
 
-The AI asks, in order:
-
-1. **Stats.** The engine rolls 2d10 + 25 for Strength, Speed, Intellect, and
-   Combat, then applies the Teamster adjustment — +5 to every Stat.
-2. **Saves.** The engine rolls 2d10 + 10 for Sanity, Fear, and Body, then
-   applies the Teamster adjustment — +10 to every Save.
-3. **Class.** Teamster. You get +5 to all Stats and +10 to all Saves.
-4. **Health.** The engine rolls 1d10 + 10.
-5. **Stress.** Current and Minimum both start at 2.
-6. **Trauma Response.** Teamster — once per session, you may take Advantage on a
-   Panic Check.
-7. **Skills.** The engine assigns the class skills and your bonus skill.
-8. **Loadout, Trinket, Patch.** The engine rolls each on the class table.
-9. **Credits.** The engine rolls 2d10 × 10.
+The server walks me through every field on the sheet. I can follow the rules
+strictly, or override any value to customize the sheet as I like. I don't have
+to do it by hand, either — I can hand the AI a character study and let it
+produce the sheet from that. The AI can also recommend advancement for Ripley
+and each member of the crew: Mothership has two tracks, Shore Leave (converting
+Stress into improved Saves) and learning new Skills over time — or, in a
+level-based game, a starting level.
 
 Then I give her a persona and a voice:
 
-> "Describe Ripley: a warrant officer who has survived two xenomorph
-> encounters and is done pretending everything will be fine. She is competent,
-> terse, and protective of the people she has left. She plans instead of
-> panicking."
+> "Describe Ripley: a warrant officer who survived the Nostromo and is done
+> pretending everything will be fine. She is competent, terse, and protective of
+> the people she has left. She plans instead of panicking."
 
 > "Give Ripley these voice examples."
 > "Context: given bad news. 'Tell me the part you're not saying.'"
@@ -258,30 +261,23 @@ one call each.
 
 **Mode:** Build. **Model:** DeepSeek Pro. **Thinking:** High.
 
-> "Create Carl Jenkins, a Scientist. A psychic intelligence officer who carries
-> the weight of everything he senses. Earnest, intense, and quietly certain the
-> worst is coming. Scientist class: +10 Intellect, +5 to one Stat, +30 Sanity
-> Save. Trauma Response: whenever he fails a Sanity Save, all Close friendly
-> players gain 1 Stress."
+> "Create Carl Jenkins, a Scientist. An earnest, intense psychic officer who is
+> quietly certain the worst is coming."
 
-> "Create Dutch, a Marine. Major Alan 'Dutch' Schaefer, special forces, a
-> survivalist who fights calm and talks little. If it bleeds, he can kill it.
-> Marine class: +10 Combat, +10 Body Save, +20 Fear Save, +1 Max Wounds. Trauma
-> Response: whenever he Panics, every Close friendly player must make a Fear
-> Save."
+> "Create Dutch, a Marine. A special-forces survivalist who fights calm and
+> talks little."
 
-> "Create Rain Ocampo, a Marine. A corporate commando who has seen too many
-> cleanups. Hard-edged, competent, loyal to the squad before any employer.
-> Marine class."
+> "Create Rain Ocampo, a Marine. A hard-edged corporate commando loyal to the
+> squad before any employer."
 
-> "Create Guy Fleegman, a Marine. 'Crewman Number Six' — a security guard who
-> is terrified of dying and sure he is the one who dies first. He will surprise
-> everyone, including himself. Marine class."
+> "Create Guy Fleegman, a Marine. A terrified security guard who is sure he dies
+> first."
 
 Each call returns a complete sheet plus the persona I described. The AI fills
 the class bonuses, skills, loadout, Trinket, Patch, and Credits from the
-rulebook. I can review any sheet with "Show me Rain's sheet," and adjust a voice
-later with a voice correction.
+rulebook, and can recommend advancement for each character. I can review any
+sheet with "Show me Rain's sheet," and adjust a voice later with a voice
+correction.
 
 Source: spec §5.4 (dual-mode creation), [Character Creation](Character-Creation).
 
@@ -335,8 +331,7 @@ Autonomy controls how much the AI acts on its own. I want my character to talk
 freely, but to ask before any mechanical action — so I, not the engine, decide
 when Ripley shoots, runs, or reaches for a tool.
 
-> "Autonomy: mechanical decisions only. My character talks freely, but ask me
-> before any mechanical action."
+> "Autonomy: mechanical decisions only."
 
 Four sliders govern this. The setting above maps to `level` of
 `mechanical_prompt` and `confirmation` of `prompt`:
@@ -395,4 +390,14 @@ Source: spec §5.9, [Novels](Novels).
 - [Badges](Badges) — the four badges and autonomy
 - [Game Mastering](Game-Mastering) — scenes, NPCs, lore, and countdowns
 
-_Last updated:_ 2026-08-29.
+## Maintenance notes
+
+Deliberate departures to preserve across future updates:
+
+- **The AI GM seeds the world and creates the NPCs from the adventure module** —
+  not the user. Do not re-attribute this to manual setup.
+- **Ripley is *Aliens* (1986), not *Alien 3*.** Do not revert her persona.
+- **Prompt examples are intentionally terse.** Do not expand them back into
+  paragraph-length examples.
+
+_Last updated:_ 2026-08-30.
