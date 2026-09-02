@@ -7,9 +7,9 @@ modules as Markdown files.
 
 Adventure modules are supplementary Markdown files loaded during the Build workflow.
 They provide indexed reference content — scenes, NPCs, traps, treasure tables, and
-hooks — surfaced through `search_rules` and `badge_briefing`. They are guidance-category
-only: no mechanical extraction, no tool generation. The server indexes them alongside
-the ruleset during discovery.
+hooks — surfaced through `ruleset (action: search)` and `badge_briefing`. They are
+guidance-category only: no mechanical extraction, no tool generation. The server
+indexes them alongside the ruleset during discovery.
 
 Source: spec Appendix K, REQ-079.
 
@@ -20,8 +20,8 @@ Place your adventure `.md` file in the `TTRPG_ADVENTURE` directory. Then:
 > "Load the Sunken Temple adventure."
 
 The server indexes the file and makes its content searchable. Adventure content
-appears in `search_rules` results filtered by active adventure and badge. GM-only
-sections are invisible to the Player badge.
+appears in `ruleset (action: search)` results filtered by active adventure and badge.
+GM-only sections are invisible to the Player badge.
 
 > "Search the rules for the Sunken Temple entrance chamber."
 
@@ -97,17 +97,19 @@ Holonovel distinguishes two kinds of adventure content:
 
 - **Indexed adventure modules** — Markdown files loaded during Build. Indexed
   alongside the ruleset. Searchable. Survive rebuilds unchanged.
-- **Generated adventures** — created at runtime via `generate_adventure`. Transient
-  Novel artifacts. Separate from indexed modules. A Novel may hold both simultaneously.
+- **Generated adventures** — created at runtime via `adventure (action: generate)`.
+  Transient Novel artifacts. Separate from indexed modules. A Novel may hold both
+  simultaneously.
 
-`badge_briefing` surfaces indexed content first; `search_rules` tags generated results.
+`badge_briefing` surfaces indexed content first; `ruleset (action: search)` tags
+generated results.
 
 Source: REQ-079, REQ-132.
 
 ## Writing your own
 
 1. Create a `.md` file with the conventions above.
-2. Start with `# Title` — this becomes the slug used by `load_adventure`.
+2. Start with `# Title` — this becomes the slug used by `adventure (action: load)`.
 3. Mark every GM-only section with `*Keeper only*` (or your ruleset's term).
 4. Use standard Markdown tables for treasure, encounters, and random events.
 5. Use bold-labeled fields for NPC stat blocks.
@@ -119,4 +121,4 @@ Source: REQ-079, REQ-132.
 - [Game Mastering](Game-Mastering) — loading and running adventures
 - [Novels](Novels) — lore export and import
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

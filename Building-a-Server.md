@@ -17,7 +17,7 @@ Building involves these workflows:
 |----------|-------------|-----------------|
 | **Convert** | Turn PDF/HTML/web scrape into clean Markdown. Validates structure. | Your rulebook isn't Markdown yet. |
 | **Build** | Read the ruleset, discover mechanics, construct MCP server, verify. | You want a running game server. |
-| **Enrich** | Search the web for community play advice, lore templates, action patterns. | You want GM aids from real players. |
+| **Synthesis** | Add community GM advice, lore templates, and action patterns — three independently removable tiers. | You want GM aids beyond the rulebook. |
 | **Update** | Reconcile an existing server with a revised spec. Gap audit, implement, re-verify. | The spec changed and your server needs to follow. |
 
 The Build workflow supports a **ruleset-free** mode (§6.2) — a build that
@@ -83,7 +83,7 @@ proceeding.
 Six dependency-ordered steps, each with an acceptance check:
 
 1. MCP skeleton — `initialize`, `tools/list`, `resources/list`, `prompts/list`
-2. Index — anchor tree, search, `search_rules` tool
+2. Index — anchor tree, search, `ruleset (action: search)` tool
 3. Extraction pipeline — content-type detection, entity/model extraction
 4. Tools — dice resolution, combat, character management, narrative tools
 5. Prompts — `badge_briefing`, `intro`, `session_zero`, `novel_setup`, `run_workflow`
@@ -104,16 +104,16 @@ If thresholds aren't met, the AI iterates. A second model cross-audits the first
 available — catching defects a single model would miss. Convergence results are cached
 so incremental updates can skip unchanged phases.
 
-### 6. The Gauntlet (§6.6)
+### 6. The Pattern Buffer (§6.6)
 
-The Gauntlet runs adversarial sub-workflows — tool surface sweeps, combat endurance,
-badge boundary enforcement, corrupted state recovery, combat stress testing, and
-narrative lifecycle scenarios. Blocking sub-workflows must pass. Failures feed
-back into the convergence loop per REQ-208. After two stalled Gauntlet iterations,
-residual failures are logged as accepted limitations.
+The Pattern Buffer runs adversarial sub-workflows — tool surface sweeps, combat
+endurance, badge boundary enforcement, corrupted state recovery, combat stress
+testing, and narrative lifecycle scenarios. Blocking sub-workflows must pass.
+Failures feed back into the convergence loop per REQ-208. After two stalled
+Pattern Buffer iterations, residual failures are logged as accepted limitations.
 
-For ruleset-free Inform builds, a separate Inform Gauntlet applies with its own
-sub-workflow set (§6.6, §8 G5).
+For ruleset-free Inform builds, a separate Inform Pattern Buffer applies with its
+own sub-workflow set (§6.6, §8 G5).
 
 ## What you get
 
@@ -140,4 +140,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Spec Contributing](Spec-Contributing) — improving the specification itself
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

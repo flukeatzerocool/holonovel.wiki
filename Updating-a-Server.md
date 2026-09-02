@@ -22,6 +22,18 @@ changes, or the spec version changes.
 
 Source: spec §1 (build model), spec §6.7 (REQ-098).
 
+## Fingerprint-scoped updates
+
+The spec records two content fingerprints — one for the ruleset package format
+(REQ-420) and one for the user-data format (REQ-423). On update, the builder compares
+these against the server's current values. A changed ruleset-format fingerprint scopes
+the update to the ruleset packages (via the `update-rulesets` entry point, REQ-422); a
+changed data-format fingerprint scopes it to user-data migration (via the
+`migrate-user-data` entry point, REQ-424). Narrow deltas get narrow updates — the
+builder re-verifies only the surfaces the delta touched.
+
+Source: spec §5.18 (REQ-420 through REQ-424), §6.7.
+
 ## The update workflow
 
 The Spec-driven Update workflow (§6.7, REQ-098) runs four phases:
@@ -62,17 +74,17 @@ updates, state model extensions. Each change cites its REQ.
 
 ### 4. Scoped verification
 
-The AI re-runs only the Gauntlet sub-workflows exercised by the changed surfaces —
-not the full Gauntlet suite. The surface-to-sub-workflow mapping in §6.6 determines
+The AI re-runs only the Pattern Buffer sub-workflows exercised by the changed
+surfaces — not the full suite. The surface-to-sub-workflow mapping in §6.6 determines
 which sub-workflows to run. S1 (tool surface sweep) is always selected when new tools
 are added.
 
 Example: if only badge gating changed, only S6 (cross-badge boundary enforcement),
-S14h (Player badge `spec_health`), and S20 are selected. Combat, search, and lore
-scenarios are skipped.
+S14h (Player badge `session (action: health)`), and S20 are selected. Combat, search,
+and lore scenarios are skipped.
 
-After verification, the server process is restarted and `spec_health` confirms the
-updated specification version.
+After verification, the server process is restarted and `session (action: health)`
+confirms the updated specification version.
 
 Source: spec §6.7, §6.6 (surface-to-scenario mapping).
 
@@ -81,21 +93,21 @@ Source: spec §6.7, §6.6 (surface-to-scenario mapping).
 Your campaigns survive every update. Characters, Novels, worlds — they don't notice
 the server changed underneath them.
 
-- **Same ruleset rebuild**: All Novel state preserved. Enrichment items with matching
+- **Same ruleset rebuild**: All Novel state preserved. Synthesis items with matching
   ruleset hash survive unchanged.
 - **Spec-only update**: Novel state preserved. The update is additive or corrective.
-- **Ruleset changes**: Novel state preserved, but enrichment is replaced when the
-  ruleset hash changes and Enrich re-runs.
+- **Ruleset changes**: Novel state preserved, but synthesis is replaced when the
+  ruleset hash changes and Synthesis re-runs.
 - **Nuclear rebuild** (deleting `.holonovel-state/`): Roster survives (it's in
   `roster/`). Novels must be re-imported from exports.
 
-Source: spec §6.7 (Update and rebuild), spec §11 (enrichment lifecycle).
+Source: spec §6.7 (Update and rebuild), spec §11 (Synthesis lifecycle).
 
 ## After the update
 
-Run `spec_health` to confirm the server reports the new spec version. Check that
-your existing Novels resume without errors. If the update added new tools, verify
-they appear in your MCP client's tool list after restart.
+Run `session (action: health)` to confirm the server reports the new spec version.
+Check that your existing Novels resume without errors. If the update added new tools,
+verify they appear in your MCP client's tool list after restart.
 
 ## See also
 
@@ -103,4 +115,4 @@ they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

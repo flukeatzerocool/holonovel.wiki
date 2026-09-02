@@ -5,7 +5,7 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, 13,494 lines. It's structured in layers:
+`holonovel.md` is one file, 11,288 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
@@ -13,88 +13,64 @@ itself. You can read code. You care about requirements engineering.
 | §2 | Requirements at a glance | You want a map of the REQ namespace |
 | §3 | How this build fails (failure modes, fault trees) | You're hardening against a known failure |
 | §4 | Standing rules and terminology | You're writing new REQs or builder instructions |
-| §5 | Requirements (365 REQs) | You're auditing or modifying a specific REQ |
+| §5 | Requirements (391 REQs) | You're auditing or modifying a specific REQ |
 | §6 | Build process (intake, discovery, construction, verification, updates) | You're changing how builders work |
 | §7 | Runtime conventions (anchors, IDs, output contracts, state model, Narrative Freshness) | You're changing server surface contracts |
-| §8 | Verification workflows (G0a, G0b, G2–G6, Gauntlet) | You're changing how builds are verified |
-| §9 | Artifacts and handoff (4 artifacts, 14 verification steps) | You're changing what builds produce |
+| §8 | Verification workflows (G0a, G0b, G2–G8, Pattern Buffer) | You're changing how builds are verified |
+| §9 | Artifacts and handoff (4 artifacts, H1–H18 verification steps) | You're changing what builds produce |
 | §10 | Independent verification (adversarial round) | You're hardening cross-model verification |
-| §11 | Optional workflows (enrichment) | You're changing community-sourced content |
-| Appendices A–Y | Parsing principles, fixtures, formats, catalogs, threat model | You're implementing or verifying a specific subsystem |
+| §11 | Optional workflows (Synthesis) | You're changing community-sourced content |
+| Appendices A–Z | Parsing principles, fixtures, formats, catalogs, threat model | You're implementing or verifying a specific subsystem |
 
 Source: holonovel.md "How to read this specification."
 
-## The spec engineering loop
+## The improvement loop
 
-The process for improving a subsystem is documented in
-`SPEC-QUEUE.md`. It runs in three phases:
+Spec changes flow through a loop that terminates — it does not spiral. The
+process is governed by the repository's AGENTS.md under "Review-loop governance":
 
-**Phase 0 — Discovery.** Read the specification section, the CHANGELOG for its
-revision history, the holonovel implementation as a reference, and the
-`SPEC-QUEUE.md` for prior research. Collect open questions.
+- **Completion bar.** Every plan states its own done-bar — what must pass and
+  what must close for that plan to be done. The after-action report judges
+  against the declared bar, never an idealized zero-backlog state.
+- **Finding triage (P0–P3).** P0 (demonstrated wrong output or gate failure) is
+  fixed in-session. P1 (a normative REQ unevidenced and unscheduled) is scheduled
+  on `ROADMAP.md`. P2 (an improvement preventing a demonstrated failure) is
+  bounded, else downgraded. P3 (informational) is recorded and closed.
+- **Register hygiene.** Findings live in `spec/audit/review-register.md` with a
+  terminal disposition. The REQ-coverage register (`spec/audit/req-coverage.md`)
+  and `ROADMAP.md` are the tracking surfaces.
 
-**Phase 1 — Research.** Load web research against community best practices,
-competing implementations, and subject-matter norms. Search across community forums,
-API design guidelines, and adjacent tool ecosystems. Calibrate against what real
-users actually need.
+`ROADMAP.md` holds upcoming items (newest first); per-increment plans land in
+`plans/`. When a plan ships, its entry moves from `ROADMAP.md` to `CHANGELOG.md`.
 
-**Phase 2 — Plan.** Produce a concrete implementation plan with exact spec prose
-diffs. Plans land in `.holonovel-state/queue-plans/` with machine-readable
-delimiters (`<!-- PLAN_BEGIN -->`, `<!-- CHANGE_BEGIN N -->`).
-
-**Phase 3 — Execute.** Apply approved changes, run `npm run check`, run the
-spec-driven update workflow to sync servers, run the scoped Gauntlet,
-commit everything as one batch.
-
-Source: SPEC-QUEUE.md.
-
-## The spec queue pipeline
-
-SPEC-QUEUE.md tracks 55 subsystems awaiting review through the spec-engineering
-loop, organized in three priority tiers. Each item carries a score computed from
-six axes: use frequency, criticality, implementation complexity, coupling,
-specification maturity, and existing verification coverage.
-
-The pipeline automates the full cycle:
-
-```sh
-./scripts/spec-queue-cycle.sh research [N]   # research N items in parallel
-./scripts/spec-queue-cycle.sh status          # list all items with state
-./scripts/spec-queue-cycle.sh execute         # review → approve → apply → sync → commit
-```
-
-**research** launches detached opencode sessions that analyze one subsystem each.
-**execute** shows findings, lets you approve or reject each batch, applies
-approved changes to the specification, runs the update workflow, validates,
-and commits.
-
-State markers: `[RESEARCH]` → `[PLAN_READY]` → `[EXECUTING]` → done.
-`[REJECTED]` and `[FAILED]` are terminal states.
-
-Source: SPEC-QUEUE.md, scripts/spec-queue-cycle.sh.
+Source: AGENTS.md "Review-loop governance."
 
 ## Validation toolchain
 
 Before committing any spec change:
 
 ```sh
-npm run check
+npm run assemble && npm run check:fast
 ```
 
-This runs 10 checks:
+`assemble` regenerates `holonovel.md` from the `spec/` source files. The gate
+commands are:
 
 | Command | What it checks |
 |---------|---------------|
-| `npm run lint` | markdownlint style rules |
-| `npm run validate:sdd` | REQ integrity, shape, ambiguity, cross-refs, assumptions, proofreading (one pass) |
-| `npm run validate:traceability` | Full REQ↔test↔workflow traceability |
+| `npm run lint` | markdownlint style rules (`.markdownlint.json`) |
+| `npm run validate:fast` | REQ integrity, shape, violations, ambiguity, cross-refs, assumptions, implementation-coverage audit — proofreading skipped |
 | `npm run validate-readme` | README guardrail (design comment, headings, tool names, voice, links, comparison table) |
-| `npm run fmea` | REQ-level failure mode and effects |
-| `npm run graph-deps` | REQ dependency graph (DOT/Graphviz) |
-| `npm run spec-health-trends` | REQ count, test count, cross-ref density |
-| `npm run detect-dupes` | Near-duplicate paragraphs within 40-sentence window |
-| `npm run typecheck` | TypeScript type checking |
+| `npm run check-traceability` | DECISIONS.md traceability drift |
+| `npm run check-script-discipline` | Script standards across `scripts/` and `holonovel/scripts/` |
+| `npm run typecheck` | TypeScript type checking (`tsc --noEmit`) |
+| `npm run check` | Full gate including the proofreading pass — use for CI and pre-push |
 | `npm run check:full` | Full gate including near-duplicate detection |
+| `npm run validate:sdd` | Full validation including proofreading |
+| `npm run build-order` | Assemble + check + propagate + typecheck + version sync (the holonovel→dnd5e pipeline) |
+
+All must pass with 0 errors. Warnings (proofreading quality, stale appendix
+ranges, hardcoded cross-section counts) are informational.
 
 Source: README.md §5, AGENTS.md.
 
@@ -123,7 +99,7 @@ After changing `holonovel.md`, before committing:
 - [ ] `npm run check` passes with 0 errors
 - [ ] All cross-section counts match their targets (e.g., §6.5 metric count matches
   REQ-025 text)
-- [ ] Appendix ranges like "Appendices A–Y" match actual appendix count
+- [ ] Appendix ranges like "Appendices A–Z" match actual appendix count
 - [ ] No REQ body contains parameter types, `Default:` clauses, or enumerated
   catalogs — `npm run validate` flags these
 - [ ] Renamed headings or appendices are followed by a spec-wide grep for stale
@@ -137,4 +113,4 @@ Source: AGENTS.md.
 - [Building a Server](Building-a-Server) — how spec changes become running servers
 - [Updating a Server](Updating-a-Server) — applying spec changes to existing servers
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-09-02.

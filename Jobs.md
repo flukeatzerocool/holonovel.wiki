@@ -1,7 +1,7 @@
 # Jobs
 
 **Reference.** For builders and server maintainers. Holonovel has four jobs —
-Convert, Build, Enrich, and Update. Each reads source material and produces or
+Convert, Build, Synthesis, and Update. Each reads source material and produces or
 modifies a server. This page covers every job in detail.
 
 ---
@@ -73,7 +73,7 @@ play. Build runs in six phases, each with acceptance checks.
 
 The builder asks you a batch of questions:
 
-- Which workflows to run? (Build-only, Build + Enrich, or ruleset-free)
+- Which workflows to run? (Build-only, Build + Synthesis, or ruleset-free)
 - Where is your rulebook? (path to Markdown file or directory)
 - What do you want to call the server? (becomes the directory name)
 - Where should server data live? (default: `.holonovel-state/` in the server
@@ -142,8 +142,8 @@ Six dependency-ordered steps:
 
 1. **MCP skeleton.** `initialize`, `tools/list`, `resources/list`,
    `prompts/list`. The server handshakes correctly. G0b gates here.
-2. **Index.** Anchor tree from heading hierarchy. `search_rules` tool with
-   ranked results and source anchors.
+2. **Index.** Anchor tree from heading hierarchy. `ruleset (action: search)`
+   tool with ranked results and source anchors.
 3. **Extraction pipeline.** Content-type detection (spell, monster, class,
    equipment). Entity and model extraction. Canonical lookups registered.
 4. **Tools.** Dice resolution (d20, dice pool, percentile — whatever the
@@ -182,10 +182,10 @@ cross-audits the first when available, catching defects a single model would
 miss. Convergence results are cached so incremental updates can skip unchanged
 phases.
 
-### Phase 6: The Gauntlet (§6.6)
+### Phase 6: The Pattern Buffer (§6.6)
 
-The Gauntlet is an operational verification suite — 29 adversarial
-sub-workflows run against the live server:
+The Pattern Buffer is an operational verification suite — 33 adversarial
+sub-workflows (29 ruleset-facing) run against the live server:
 
 - **S1–S5:** Tool surface sweep — every tool called under every badge, verifying
   output contracts, error taxonomies, and badge gating
@@ -203,7 +203,7 @@ sub-workflows run against the live server:
   golden transcript replay, fixture validation
 
 Blocking sub-workflows must pass. Failures feed back into the convergence loop.
-After two stalled Gauntlet iterations (no blocking scenarios downgraded,
+After two stalled Pattern Buffer iterations (no blocking scenarios downgraded,
 total failures not decreasing), residual failures are logged as accepted
 limitations.
 
@@ -220,32 +220,33 @@ A running MCP server. Plus four handoff artifacts (plus LICENSE.md):
 
 ---
 
-## Enrich
+## Synthesis
 
-Enrich augments a server with supplementary guidance across three tiers. It
+Synthesis augments a server with supplementary guidance across three tiers. It
 runs after Build — you can re-run it at any time without rebuilding.
 
-### Tier 1: Ruleset-native enrichment
+### Tier 1: Ruleset Wisdom (vendor content)
 
-Extracted from your rulebooks during Build. This tier covers seven modules:
+Extracted from your rulebooks and curated vendor content during Build. This
+tier covers seven output modules:
 
 | Module | Source | Example content |
 |--------|--------|----------------|
 | `voice_examples` | Example-of-play dialogue in the ruleset | How a goblin speaks, how a dragon taunts |
+| `briefing_order` | The ruleset's own session structure | Recommended ordering for the badge briefing |
 | `lore_templates` | Setting descriptions, location text | Lore entry templates for forests, dungeons, cities |
 | `action_patterns` | Resolution sequences, combat examples | Combat action patterns, social encounter patterns |
-| `narrative_voices` | Inspirational media citations, designer notes | Tone guidance from Appendix N, suggested viewing |
-| `adventure_advice` | GM advice sections, encounter design guidance | Genre-specific advice for horror, mystery, action |
-| `challenge_patterns` | Trap descriptions, hazard tables, puzzle examples | Skill challenge templates, environmental hazard patterns |
-| `faction_patterns` | Faction descriptions, organization rules | Faction standing templates, agenda structures |
+| `supplementary_guidance` | GM advice, designer notes | General play advice and anti-pattern warnings |
+| `adventure_advice` | Encounter design guidance | Genre-specific advice for horror, mystery, action |
+| `narrative_voices` | Inspirational media citations | Tone guidance from Appendix N, suggested viewing |
 
-Enrichment needs at least 4 of the 7 modules populated to reach the
+Ruleset Wisdom needs at least 4 of the 7 modules populated to reach the
 activation threshold. The remaining modules are populated by Tier 2.
 
-Ruleset-native items survive `revert_enrichment` — they're extracted from
-your books, same as spells and monsters.
+Ruleset Wisdom items survive `synthesis (action: revert)` — they're extracted
+from your books, same as spells and monsters.
 
-### Tier 2: Community enrichment
+### Tier 2: External Synthesis (web research)
 
 Web-sourced GM advice, actual-play breakdowns, designer interviews, and
 community best practices. Tagged with source URLs, confidence scores, and
@@ -254,11 +255,11 @@ freshness timestamps. Refreshed on re-run — stale items are replaced.
 > "Find me GM advice and actual-play examples for running horror one-shots."
 
 Tier 2 fills modules that Tier 1 couldn't populate from the ruleset alone.
-If your book has no inspirational media section, community enrichment provides
-`narrative_voices`. If your book's GM advice is thin, community enrichment
+If your book has no inspirational media section, external synthesis provides
+`narrative_voices`. If your book's GM advice is thin, external synthesis
 fills `adventure_advice`.
 
-### Tier 3: Novel-generated enrichment
+### Tier 3: Internal Synthesis (Novel-generated)
 
 Synthesized from your own world state as you play. Re-run periodically during
 a campaign:
@@ -274,7 +275,7 @@ What it generates:
 
 ### Activation model
 
-Every enrichment item is inert by default. The GM activates what matters:
+Every synthesis item is inert by default. The GM activates what matters:
 
 > "Activate the goblin voice examples for the Sunken Temple."
 > "Deactivate the horror genre advice — this session is investigation."
@@ -286,14 +287,14 @@ runtime. Player-authored items live alongside ruleset and community content.
 
 Each tier has an independent removal boundary:
 
-> "Revert community enrichment — keep the ruleset material."
+> "Revert community synthesis — keep the ruleset material."
 
 - Reverting Tier 2 removes all community-sourced items; Tier 1 and 3 survive.
 - Removing Tier 3 removes novel-synthesized items; Tier 1 and 2 survive.
-- `revert_enrichment` removes Tier 2 and Tier 3; Tier 1 (ruleset-native)
-  survives because it came from your books.
+- `synthesis (action: revert)` removes Tier 2 and Tier 3; Tier 1 (Ruleset
+  Wisdom) survives because it came from your books.
 
-Re-running enrichment replaces inactive items while preserving everything the
+Re-running synthesis replaces inactive items while preserving everything the
 GM has activated.
 
 ---
@@ -352,17 +353,17 @@ Changes are applied incrementally — tool additions, signature updates,
 resource registration, prompt updates, state model extensions. Each change
 cites its REQ.
 
-**4. Scoped verification.** The builder re-runs only the Gauntlet
+**4. Scoped verification.** The builder re-runs only the Pattern Buffer
 sub-workflows exercised by the changed surfaces — not the full suite. The
 surface-to-sub-workflow mapping in §6.6 determines which sub-workflows to
 run. S1 (tool surface sweep) is always selected when new tools are added.
 
 Example: if only badge gating changed, only S6 (cross-badge boundary
-enforcement), S14h (Player badge `spec_health`), and S20 are selected. Combat,
-search, and lore scenarios are skipped.
+enforcement), S14h (Player badge `session (action: health)`), and S20 are
+selected. Combat, search, and lore scenarios are skipped.
 
-After verification, the server process is restarted and `spec_health` confirms
-the updated specification version.
+After verification, the server process is restarted and `session (action: health)`
+confirms the updated specification version.
 
 ### What survives
 
@@ -371,17 +372,17 @@ notice the server changed underneath them.
 
 | Scenario | What happens |
 |----------|-------------|
-| Same ruleset rebuild | All Novel state preserved. Enrichment items with matching ruleset hash survive unchanged. |
+| Same ruleset rebuild | All Novel state preserved. Synthesis items with matching ruleset hash survive unchanged. |
 | Spec-only update | Novel state preserved. The update is additive or corrective. |
-| Ruleset changes | Novel state preserved, but enrichment is replaced when the ruleset hash changes and Enrich re-runs. |
+| Ruleset changes | Novel state preserved, but synthesis is replaced when the ruleset hash changes and Synthesis re-runs. |
 | Nuclear rebuild (deleting `.holonovel-state/`) | Roster survives (it's in `roster/`). Novels must be re-imported from exports. |
 
 ### After the update
 
-Run `spec_health` to confirm the server reports the new spec version. Check
-that your existing Novels resume without errors. If the update added new
-tools, verify they appear in your MCP client's tool list after restart.
+Run `session (action: health)` to confirm the server reports the new spec
+version. Check that your existing Novels resume without errors. If the update
+added new tools, verify they appear in your MCP client's tool list after restart.
 
 ---
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

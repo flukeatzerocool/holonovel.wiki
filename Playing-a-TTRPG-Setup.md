@@ -238,8 +238,8 @@ The build runs in phases:
    tools, the dice and combat tools, the character tools, and the prompts.
 4. **Verification.** The convergence loop measures extraction and construction
    quality and iterates until thresholds pass.
-5. **The Gauntlet.** Adversarial checks hammer the server — tool sweeps, combat
-   endurance, badge boundaries, corrupted-state recovery.
+5. **The Pattern Buffer.** Adversarial checks hammer the server — tool sweeps,
+   combat endurance, badge boundaries, corrupted-state recovery.
 
 I get a running server for my game, plus a model of what was extracted
 (`RULESET_MODEL.md`) and a record of every decision (`DECISIONS.md`).
@@ -288,7 +288,7 @@ It has three tiers:
 | Tier | Source | Removable |
 |------|--------|-----------|
 | Ruleset Wisdom | Your rulebooks and vendor craft content | No — build output |
-| External Synthesis | Web research — GM advice, actual-play notes | Yes — `revert_synthesis` |
+| External Synthesis | Web research — GM advice, actual-play notes | Yes — `synthesis (action: revert)` |
 | Internal Synthesis | Your own Novel state — NPCs, lore, journal | Yes — independently |
 
 ### Plan it
@@ -338,4 +338,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ 2026-08-30.
+_Last updated:_ 2026-09-02.

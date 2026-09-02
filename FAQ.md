@@ -72,8 +72,8 @@ Report it as a bug. The engine should have rejected it.
 
 Your Novel exports as JSON or Markdown. Export creates a complete snapshot —
 characters, NPCs, scenes, lore, combat state, world model, story journal. Import
-it on another machine with `import_novel`. See [Novels](Novels) for the full
-lifecycle.
+it on another machine with `novel (action: import)`. See [Novels](Novels) for the
+full lifecycle.
 
 ### I'm in observer mode. What can I do?
 
@@ -88,9 +88,10 @@ what each enables.
 
 1. Check the triggers match the scene text exactly (case-insensitive, word
    boundaries respected).
-2. Check the entry is enabled: `toggle_lore_entry` may have disabled it.
+2. Check the entry is enabled: `lore (action: toggle)` may have disabled it.
 3. Check the token budget: if lore entries exceed `TTRPG_MAX_LORE_TOKENS`,
-   low-priority entries are omitted. `spec_health` reports suppression counts.
+   low-priority entries are omitted. `session (action: health)` reports
+   suppression counts.
 4. Check badge scope: `game_master` entries don't appear in Player badge briefing.
 
 ### Combat state was lost after restart
@@ -98,8 +99,8 @@ what each enables.
 Combat state should survive restarts. If it didn't:
 
 1. Check that `TTRPG_NOVEL` is set to the correct Novel slug.
-2. Check `spec_health` for corruption warnings — a corrupt state file triggers
-   structured recovery (auto-restore from `.bak`).
+2. Check `session (action: health)` for corruption warnings — a corrupt state file
+   triggers structured recovery (auto-restore from `.bak`).
 3. If both primary and backup are corrupt, the server reports which keys could
    not be parsed. Export what you can, start a fresh Novel, and re-import.
 
@@ -108,8 +109,8 @@ Source: REQ-065, REQ-092.
 ### My countdown didn't fire
 
 Check the countdown direction and tick type. Round countdowns only decrement
-on `advance_combat()`. Narrative countdowns decrement on scene transitions
-(if `on_scene_transition` is set) or on `advance_countdown()`.
+on `combat (action: advance)`. Narrative countdowns decrement on scene
+transitions (if `on_scene_transition` is set) or on `countdown (action: advance)`.
 
 Expired countdowns are removed from the active set — they don't tick again.
 Create a fresh countdown with the same name.
@@ -175,19 +176,20 @@ order adjusts automatically. See [Combat](Combat) for running encounters.
 2. The viability pre-check may have warned about low mechanical density (below
    30% of sections). Try a different source or a more structured ruleset.
 3. Check DECISIONS.md for the specific convergence metrics that failed.
-   Each failure maps to a metric — the Gauntlet handshake sends failures back
-   into Phase 2 for targeted correction.
+   Each failure maps to a metric — the Pattern Buffer handshake sends failures
+   back into Phase 2 for targeted correction.
 4. If `production` mode is struggling, try `quick` mode for inner-loop iteration.
-   It skips assumption audits and cross-model audits but still gates on the Gauntlet.
+   It skips assumption audits and cross-model audits but still gates on the
+   Pattern Buffer.
 
 Source: spec §6.3, §6.5, §6.6.
 
-### The Gauntlet fails with "no improvement"
+### The Pattern Buffer fails with "no improvement"
 
-After two stalled Gauntlet iterations (total failures not decreasing, no blocking
-scenario downgraded), the builder stops. Residual failures are logged in
-DECISIONS.md. Blocking failures must be resolved — the build is incomplete until
-they pass. Non-blocking failures are accepted limitations.
+After two stalled Pattern Buffer iterations (total failures not decreasing, no
+blocking scenario downgraded), the builder stops. Residual failures are logged
+in DECISIONS.md. Blocking failures must be resolved — the build is incomplete
+until they pass. Non-blocking failures are accepted limitations.
 
 Source: spec §6.6 (exit criteria).
 
@@ -199,4 +201,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-09-02.

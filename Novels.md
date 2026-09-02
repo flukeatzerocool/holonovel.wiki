@@ -30,13 +30,13 @@ are isolated — state from one Novel never leaks into another.
 
 > "Start a new game called the Dragon Tomb."
 
-Creates a Novel file on disk. The Novel starts in editing mode — no badge
-active, full access to all tools. You can create characters, load an
-adventure, build the world, and set up lore before the story begins.
+Creates a Novel file on disk. The Novel starts in the Editor badge — full
+access to all tools. You can create characters, load an adventure, build the
+world, and set up lore before the story begins.
 
 The Novel slug is derived from the name (lowercased, whitespace to hyphens,
-punctuation stripped). You'll use this slug with `resume_novel` and
-`switch_novel`.
+punctuation stripped). You'll use this slug with `novel (action: resume)` and
+`novel (action: switch)`.
 
 ### Resume
 
@@ -44,8 +44,8 @@ punctuation stripped). You'll use this slug with `resume_novel` and
 
 Loads a previously created Novel from disk. The Novel resumes in whatever
 state it was in — same badge, same scene, same combat round, same conditions.
-If a Novel was paused via `save_pause_context`, resume returns exactly the
-pause context:
+If a Novel was paused via `novel (action: save_context)`, resume returns exactly
+the pause context:
 
 > "You were in round 4 of combat with the goblins. Sister Mora was about to
 > reveal the High Priest's betrayal."
@@ -67,8 +67,8 @@ were in the Player badge, you remain in the Player badge after switching.
 > "Clone the Dragon Tomb as 'Dragon Tomb — Branch'."
 
 Creates an identical copy of the Novel under a new slug. Use this to test
-story branches without corrupting the main campaign. The clone starts in
-editing mode — activate a badge when ready.
+story branches without corrupting the main campaign. The clone starts in the
+Editor badge — activate a badge when ready.
 
 ### End
 
@@ -99,7 +99,7 @@ entry, countdown, faction, relationship, and combat state. Two formats:
 - **Markdown** — human-readable, round-trippable. Metadata embedded in HTML
   comments. Suitable for reading, sharing, and re-importing.
 
-Round-trip fidelity is guaranteed: `export_novel(markdown) → import_novel`
+Round-trip fidelity is guaranteed: `novel (action: export)` → `novel (action: import)`
 produces a Novel indistinguishable from the source.
 
 ### Import
@@ -221,8 +221,8 @@ Reports per-Novel metrics:
 | Corruption status | Whether the file passed integrity checks |
 | Healthy flag | `true` if all checks pass |
 
-If corruption is detected, `spec_health` reports which property groups failed
-validation and whether auto-recovery from `.bak` succeeded.
+If corruption is detected, `session (action: health)` reports which property
+groups failed validation and whether auto-recovery from `.bak` succeeded.
 
 ---
 
@@ -247,4 +247,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

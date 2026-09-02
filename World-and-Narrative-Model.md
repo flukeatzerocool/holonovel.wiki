@@ -112,7 +112,7 @@ A door is openable and lockable by default. A container is openable. A
 > "Create a door called the Iron Gate. It starts locked."
 > "Create a chest. It's a locked container."
 
-### The convert_source tool
+### The convert tool
 
 Instead of building rooms and things by hand, you can write hybrid source
 text — prose descriptions annotated with RPG content tags — and parse it into
@@ -138,16 +138,16 @@ walls. A wooden door leads east.
 Weapon: Rusty Blade (1d6 slashing).
 ```
 
-`convert_source` produces rooms, things, exits, and annotations — all linked
-into the containment graph. The `@treasure`, `@danger`, and `@npc` tags become
-enrichment items. The world model is ready immediately.
+`world (action: convert)` produces rooms, things, exits, and annotations — all
+linked into the containment graph. The `@treasure`, `@danger`, and `@npc` tags
+become enrichment items. The world model is ready immediately.
 
 ### Building rooms from adventure sources
 
 Adventure modules ship `## World` sections — structured room descriptions
-following the same conventions as `convert_source`. During Build, these
-sections are parsed into the world model automatically. After Build, the rooms
-exist — no hand-creation needed.
+following the same conventions as `world (action: convert)`. During Build,
+these sections are parsed into the world model automatically. After Build, the
+rooms exist — no hand-creation needed.
 
 You can also build rooms by hand during play:
 
@@ -291,7 +291,7 @@ Entry properties:
 > "Show me all lore entries in the 'factions' group."
 
 A token budget caps lore output. When entries exceed the budget, low-priority
-ones are omitted and reported. `toggle_lore_entry` enables or disables
+ones are omitted and reported. `lore (action: toggle)` enables or disables
 individual entries without deleting them:
 
 > "Disable the ossuary secret for now. The party left the temple."
@@ -359,8 +359,8 @@ Two types:
 
 | Type | When it ticks |
 |------|--------------|
-| `round` | Every combat round via `advance_combat` |
-| `narrative` | On scene transitions (if `on_scene_transition` is set) or on `advance_countdown` |
+| `round` | Every combat round via `combat (action: advance)` |
+| `narrative` | On scene transitions (if `on_scene_transition` is set) or on `countdown (action: advance)` |
 
 Direction: `decrement` counts down to zero (doom clock). `increment` counts up
 (progress clock — 4 of 6 clues found, 3 of 5 locks picked).
@@ -394,8 +394,8 @@ record, and the engine remembers it forever.
 > "Record: Sister Mora revealed the High Priest's betrayal. She joined the
 > party."
 
-Journal entries survive every rebuild. They are surfaced in session_recap,
-`badge_briefing`, and `export_novel`. The journal is typed — each entry has a
+Journal entries survive every rebuild. They are surfaced in `session (action: recap)`,
+`badge_briefing`, and `novel (action: export)`. The journal is typed — each entry has a
 category (decision, moment, revelation, bond, consequence) and a timestamp.
 
 ### Adventure generation
@@ -415,4 +415,4 @@ snapshotted together. Undo restores the world to before the encounter existed.
 
 ---
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

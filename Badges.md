@@ -17,10 +17,10 @@ Source: spec §5.5 (REQ-031, REQ-032, REQ-066), Appendix P.
 
 ## The four badges
 
-### No badge (editing mode)
+### Editor badge
 
-When no badge is active, you have full access to every tool. This is where you set up the
-campaign:
+When the Editor badge (the `none` role) is active, you have full access to every tool.
+This is where you set up the campaign:
 
 > "Start a new Novel called the Dragon Tomb."
 > "Load the Sunken Temple adventure."
@@ -29,9 +29,9 @@ campaign:
 > "Create an NPC: Elder Myra, the village elder. She knows the marsh."
 
 Build the world, create characters, load adventures, import lorebooks. When everything is
-ready, activate a badge to begin the story. Your Novel enters editing mode after every
-`end_novel` call and when you resume an existing Novel — you're at the table with the
-mat, the minis, and the rulebook open, deciding what comes next.
+ready, activate a badge to begin the story. Your Novel returns to the Editor badge after
+every `novel (action: end)` call and when you resume an existing Novel — you're at the table
+with the mat, the minis, and the rulebook open, deciding what comes next.
 
 ### Player badge
 
@@ -125,4 +125,4 @@ Source: spec §1 (REQ-307, REQ-308).
 - [What Holonovel Is](What-Holonovel-Is) — why badges exist instead of logins
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ 2026-08-09.
+_Last updated:_ 2026-09-02.

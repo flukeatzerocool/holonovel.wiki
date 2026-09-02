@@ -35,9 +35,8 @@ For our example:
 > "Start a new game called Another Bug Hunt."
 
 "Start a new game" invokes the built-in novel-setup prompt, which walks you
-through naming and binding the Novel. The Novel starts in editing mode — no
-badge active, full access to every tool. You build the world before the story
-begins.
+through naming and binding the Novel. The Novel starts in the Editor badge —
+full access to every tool. You build the world before the story begins.
 
 The Novel's slug is derived from the name (lowercased, whitespace to hyphens).
 You'll use it to resume and switch. Bind the Novel to your ruleset — for us,
@@ -400,4 +399,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ 2026-08-30.
+_Last updated:_ 2026-09-02.

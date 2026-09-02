@@ -124,7 +124,7 @@ Entries have configurable priority (sort order in briefing), stickiness
 entries exceed the budget, low-priority ones are omitted and reported.
 
 Groups organize entries by theme — faction lore, location lore, plot threads.
-`toggle_lore_entry` enables or disables individual entries without deleting them.
+`lore (action: toggle)` enables or disables individual entries without deleting them.
 
 Source: spec §5.8 (REQ-083), README.md §3 (Narrative Management).
 
@@ -249,9 +249,9 @@ Source: spec §5.9 (REQ-096), Appendix Q (Novel Interchange Format).
 > "Recap the session."
 > "How's the game looking?"
 
-Session recaps summarize recent activity. `spec_health` reports per-Novel
-metrics — NPC count, lore count, audit log size, snapshot depth, file size,
-and a `healthy` flag.
+Session recaps summarize recent activity. `session (action: health)` reports the
+`spec_health` summary — per-Novel metrics: NPC count, lore count, audit log size,
+snapshot depth, file size, and a `healthy` flag.
 
 Source: spec §5.9 (REQ-093, REQ-097).
 
@@ -261,4 +261,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

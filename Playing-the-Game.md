@@ -11,7 +11,7 @@ mechanics with natural-language input. No commands to memorize. No drift. No for
 
 ## Badges and characters
 
-Holonovel has four badges — Player, Game Master, Observer, and editing mode. Badges are
+Holonovel has four badges — Player, Game Master, Observer, and Editor. Badges are
 server-enforced roles that control what tools you see and what the AI narrates. See
 [Badges](Badges) for the full explanation.
 
@@ -119,4 +119,4 @@ Source: spec §5.6 (REQ-041, REQ-116). README.md §3 (State & Recovery).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-_Last updated:_ 2026-08-17.
+_Last updated:_ 2026-09-02.

@@ -9,9 +9,9 @@ The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your
 
 | Server | What it is | Tools | Resources | Prompts |
 |--------|-----------|-------|-----------|---------|
-| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [127](Tools) | 46 | 5 |
+| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [25](Tools) | 50 | 5 |
 
-The server runs from the specification (`holonovel.md`) — 365 requirements,
+The server runs from the specification (`holonovel.md`) — 391 requirements,
 10 verification workflows (G0, G0a, G0b, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
@@ -49,7 +49,7 @@ roster surviving every rebuild. Import/export across campaigns. Voice examples
 and personality profiles control how the AI portrays each character.
 
 ### Badges and roles
-Four badges switched without restart: Player, Game Master, Observer, Editing mode.
+Four badges switched without restart: Player, Game Master, Observer, Editor.
 Server-side enforcement — GM secrets vanish from Player surface. AI takes
 the counterpart role by default. Observer mode lets the AI run both sides
 while you spectate. Adjustable autonomy controls AI independence.
@@ -80,10 +80,11 @@ dry-run, merge, or replace. Clone to branch. Checkpoints. Pause/resume
 context. Session recaps. Audit log with compression.
 
 ### Codex
-Server-level persistent artifact library. Eight entry kinds: NPCs, scenes,
-encounters, lore entries, factions, countdowns, rooms, and things. Capture
-from any Novel, import into any other. Ruleset-annotated to prevent
-cross-system contamination. Your worldbuilding vault.
+Server-level persistent artifact library. Fourteen entry kinds: NPCs, characters,
+scenes, encounters, lore, factions, countdowns, rooms, things, equipment, spells,
+relationships, voice profiles, and adventures. Capture from any Novel, import
+into any other. Ruleset-annotated to prevent cross-system contamination. Your
+worldbuilding vault.
 
 ### Synthesis
 Three tiers of optional enrichment: Ruleset Wisdom (vendor content from
@@ -94,9 +95,9 @@ GM activates what matters. Each tier independently removable.
 ### Build and verify
 Convert PDF/HTML/web scrape to clean Markdown. Build reads any rulebook and
 constructs a server. Convergence loop iterates until quality thresholds pass.
-The Gauntlet — 29 adversarial sub-workflows — validates mechanical integrity,
-badge enforcement, state recovery, and combat endurance. Independent verification
-replays all workflows from a cold checkout.
+The Pattern Buffer — 33 adversarial sub-workflows (29 ruleset-facing) — validates
+mechanical integrity, badge enforcement, state recovery, and combat endurance.
+Independent verification replays all workflows from a cold checkout.
 
 ## Where everything lives
 
@@ -115,4 +116,4 @@ replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ 2026-08-29.
+_Last updated:_ 2026-09-02.
