@@ -5,7 +5,7 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, 11,288 lines. It's structured in layers:
+`holonovel.md` is one file, <!-- @spec:line_count -->11,457 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
@@ -13,10 +13,10 @@ itself. You can read code. You care about requirements engineering.
 | §2 | Requirements at a glance | You want a map of the REQ namespace |
 | §3 | How this build fails (failure modes, fault trees) | You're hardening against a known failure |
 | §4 | Standing rules and terminology | You're writing new REQs or builder instructions |
-| §5 | Requirements (391 REQs) | You're auditing or modifying a specific REQ |
+| §5 | Requirements (<!-- @spec:req_count -->405 REQs) | You're auditing or modifying a specific REQ |
 | §6 | Build process (intake, discovery, construction, verification, updates) | You're changing how builders work |
 | §7 | Runtime conventions (anchors, IDs, output contracts, state model, Narrative Freshness) | You're changing server surface contracts |
-| §8 | Verification workflows (G0a, G0b, G2–G8, Pattern Buffer) | You're changing how builds are verified |
+| §8 | Verification workflows (<!-- @spec:gate_list -->G0, G0a, G0b, G1, G2, G3, G4, G5, G6, G7, G8, Pattern Buffer) | You're changing how builds are verified |
 | §9 | Artifacts and handoff (4 artifacts, H1–H18 verification steps) | You're changing what builds produce |
 | §10 | Independent verification (adversarial round) | You're hardening cross-model verification |
 | §11 | Optional workflows (Synthesis) | You're changing community-sourced content |
@@ -113,4 +113,4 @@ Source: AGENTS.md.
 - [Building a Server](Building-a-Server) — how spec changes become running servers
 - [Updating a Server](Updating-a-Server) — applying spec changes to existing servers
 
-_Last updated:_ 2026-09-02.
+_Last updated:_ <!-- @spec:date -->2026-09-04.

@@ -5,7 +5,7 @@ to know what the server can do. No prerequisites — this page describes the too
 don't need a running server to read it. You'll walk away with a complete catalog of
 every tool the base holonovel server registers, grouped by function.
 
-The holonovel server registers **25 tools**, **50 resources**, and **5 prompts**.
+The holonovel server registers **<!-- @spec:tool_count -->28 tools**, **<!-- @spec:resource_count -->22 resources**, and **<!-- @spec:prompt_count -->5 prompts**.
 Each tool is an *action-discriminator*: one tool name, with an `action` parameter that
 selects what it does. So where the old surface exposed `create_character`, `set_lore_entry`,
 and `spec_health` as separate tools, today those are `character (action: create)`,
@@ -44,7 +44,7 @@ full access matrix.
 
 | Tool | Actions | What it does |
 |------|---------|--------------|
-| `world` | create_room, update_room, remove_room, create_thing, update_thing, remove_thing, create_exit, remove_exit, convert | Build and edit the world model's rooms, things, and exits, or populate an empty world from hybrid text assertions (Game Master only). |
+| `world` | create_room, update_room, remove_room, create_thing, update_thing, remove_thing, create_exit, remove_exit, convert, generate | Build and edit the world model's rooms, things, and exits, populate an empty world from hybrid text assertions, or generate a deterministic world scaffold (Game Master only). |
 | `command` | execute, resolve, suggest | Run a parser command — go, look, take, open, and more — resolve spatial intent without mutating state, or map intent to actions. |
 
 ## Combat
@@ -121,7 +121,15 @@ full access matrix.
 
 | Tool | Actions | What it does |
 |------|---------|--------------|
-| `session` | recap, verbosity, briefing_order, compress, health | Summarize the session, set output verbosity, reorder the badge briefing, compress the audit log, and report `spec_health`. |
+| `session` | recap, verbosity, briefing_order, compress, health, subscribe | Summarize the session, set output verbosity, reorder the badge briefing, compress the audit log, report `spec_health`, and subscribe to event notifications. |
+
+## Base capabilities
+
+| Tool | Actions | What it does |
+|------|---------|--------------|
+| `fate` | roll, aspect, fate_point, stress | Roll Fudge dice (4dF), manage aspects, spend and refresh Fate points, and track stress and consequences. |
+| `ironsworn` | momentum, move, progress | Track Ironsworn momentum, resolve moves against two challenge dice, and manage progress tracks. |
+| `forged` | action_roll, stress, downtime | Resolve Forged in the Dark action rolls with position and effect, mark stress and trauma, and run downtime recovery and indulgence. |
 
 ## Prompts
 
@@ -135,7 +143,7 @@ The server ships five prompts, surfaced in your client's prompt list:
 
 ## Resources
 
-The server registers 50 resource surfaces for direct lookup — from `novel://current` and
+The server registers <!-- @spec:resource_count -->22 resource surfaces for direct lookup — from `novel://current` and
 `entity://{id}` through `room://{id}`, `npc://{id}`, `lore://{key}`, `world://map`,
 `audit://novel`, `codex://{id}`, the `guidance://` and `synthesis://` surfaces, and the
 four MCP Apps UI surfaces (`ui://character-sheet`, `ui://codex`, `ui://lore`,
@@ -150,4 +158,4 @@ Source: holonovel server source (`holonovel/src/index.ts`), spec §5 (server sur
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Badges](Badges) — the four badges and what each can do
 
-_Last updated:_ 2026-09-02.
+_Last updated:_ <!-- @spec:date -->2026-09-04.
