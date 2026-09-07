@@ -115,4 +115,4 @@ verify they appear in your MCP client's tool list after restart.
 - [Spec Contributing](Spec-Contributing) — contributing spec changes
 - [FAQ](FAQ) — common update issues
 
-_Last updated:_ <!-- @spec:date -->2026-09-04.
+_Last updated:_ <!-- @spec:date -->2026-09-07.
