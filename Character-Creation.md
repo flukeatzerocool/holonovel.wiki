@@ -91,4 +91,4 @@ Source: spec §5.8 (REQ-077 — personality fields, REQ-344 — voice feedback).
 - [Getting Started](Getting-Started) — setup and first session
 - [Game Mastering](Game-Mastering) — the other side of the screen
 
-_Last updated:_ <!-- @spec:date -->2026-09-07.
+_Last updated:_ <!-- @spec:date -->2026-09-10.

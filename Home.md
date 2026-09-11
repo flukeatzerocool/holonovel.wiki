@@ -11,7 +11,7 @@ The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your
 |--------|-----------|-------|-----------|---------|
 | **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [<!-- @spec:tool_count -->28](Tools) | <!-- @spec:resource_count -->22 | <!-- @spec:prompt_count -->5 |
 
-The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->415 requirements,
+The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->416 requirements,
 <!-- @spec:verification_workflow_count -->11 verification workflows (<!-- @spec:gate_list -->G0, G0a, G0b, G1, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
@@ -116,4 +116,4 @@ Independent verification replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ <!-- @spec:date -->2026-09-07.
+_Last updated:_ <!-- @spec:date -->2026-09-10.

@@ -5,7 +5,7 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, <!-- @spec:line_count -->11,720 lines. It's structured in layers:
+`holonovel.md` is one file, <!-- @spec:line_count -->11,740 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
@@ -13,7 +13,7 @@ itself. You can read code. You care about requirements engineering.
 | §2 | Requirements at a glance | You want a map of the REQ namespace |
 | §3 | How this build fails (failure modes, fault trees) | You're hardening against a known failure |
 | §4 | Standing rules and terminology | You're writing new REQs or builder instructions |
-| §5 | Requirements (<!-- @spec:req_count -->415 REQs) | You're auditing or modifying a specific REQ |
+| §5 | Requirements (<!-- @spec:req_count -->416 REQs) | You're auditing or modifying a specific REQ |
 | §6 | Build process (intake, discovery, construction, verification, updates) | You're changing how builders work |
 | §7 | Runtime conventions (anchors, IDs, output contracts, state model, Narrative Freshness) | You're changing server surface contracts |
 | §8 | Verification workflows (<!-- @spec:gate_list -->G0, G0a, G0b, G1, G2, G3, G4, G5, G6, G7, G8, Pattern Buffer) | You're changing how builds are verified |
@@ -113,4 +113,4 @@ Source: AGENTS.md.
 - [Building a Server](Building-a-Server) — how spec changes become running servers
 - [Updating a Server](Updating-a-Server) — applying spec changes to existing servers
 
-_Last updated:_ <!-- @spec:date -->2026-09-07.
+_Last updated:_ <!-- @spec:date -->2026-09-10.
