@@ -5,7 +5,7 @@ to know what the server can do. No prerequisites — this page describes the too
 don't need a running server to read it. You'll walk away with a complete catalog of
 every tool the base holonovel server registers, grouped by function.
 
-The holonovel server registers **<!-- @spec:tool_count -->28 tools**, **<!-- @spec:resource_count -->22 resources**, and **<!-- @spec:prompt_count -->5 prompts**.
+The holonovel server registers **<!-- @spec:tool_count -->26 tools**, **<!-- @spec:resource_count -->22 resources**, and **<!-- @spec:prompt_count -->5 prompts**.
 Each tool is an *action-discriminator*: one tool name, with an `action` parameter that
 selects what it does. So where the old surface exposed `create_character`, `set_lore_entry`,
 and `spec_health` as separate tools, today those are `character (action: create)`,

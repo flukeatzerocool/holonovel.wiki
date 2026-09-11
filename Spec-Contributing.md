@@ -5,7 +5,7 @@ itself. You can read code. You care about requirements engineering.
 
 ## How the spec is organized
 
-`holonovel.md` is one file, <!-- @spec:line_count -->11,740 lines. It's structured in layers:
+`holonovel.md` is one file, <!-- @spec:line_count -->11,742 lines. It's structured in layers:
 
 | Section | What it covers | Read when... |
 |---------|---------------|-------------|
