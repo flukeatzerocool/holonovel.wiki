@@ -73,7 +73,7 @@ Source: spec §5.6.
 ## Countdowns in combat
 
 Round-type countdowns decrement automatically at the start of each round. Narrative
-countdowns advance when the GM calls `countdown (action: advance)`. Use them for:
+countdowns advance when the GM calls `manage_countdown (action: advance)`. Use them for:
 
 - Environmental threats (collapsing ceiling in 4 rounds)
 - Reinforcements (goblin patrol arrives in 3 rounds)
@@ -109,4 +109,4 @@ Source: spec §5.6 (REQ-043).
 - [Playing the Game](Playing-the-Game) — dice rolls, actions, and signals
 - [World and Narrative Model](World-and-Narrative-Model) — the spatial simulation system
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

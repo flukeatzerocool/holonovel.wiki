@@ -7,8 +7,8 @@ hand-coding required.
 ## What building means
 
 Holonovel's specification (`holonovel.md`) is a build prompt for an AI. Point an AI
-at the spec, give it your rulebook, and the AI reads every mechanic, extracts every
-table, and builds a complete MCP server. The spec is the permanent artifact; the
+at the spec, give it your rulebook, and the AI reads the mechanics, extracts the
+tables, and builds a complete MCP server. The spec is the permanent artifact; the
 server is disposable and rebuilt on demand.
 
 Building involves these workflows:
@@ -21,7 +21,7 @@ Building involves these workflows:
 | **Update** | Reconcile an existing server with a revised spec. Gap audit, implement, re-verify. | The spec changed and your server needs to follow. |
 
 The Build workflow supports a **ruleset-free** mode (§6.2) — a build that
-produces an Inform server (`@holonovel/inform`) with the full narrative scaffold,
+produces a world-model server with the full narrative scaffold,
 world model, parser commands, and badge gating, but no ruleset-specific mechanics. Use
 this when you want interactive fiction infrastructure without a rulebook.
 
@@ -38,7 +38,7 @@ Source: spec §6.1 (Workflow overview).
    sources via the Convert workflow. No books handy? The spec's permissive catalog
    (Appendix I) lists 10 freely-licensed games the agent can scrape for you.
 
-Source: README.md §5.
+Source: README.md §1.
 
 ## How it works
 
@@ -83,7 +83,7 @@ proceeding.
 Six dependency-ordered steps, each with an acceptance check:
 
 1. MCP skeleton — `initialize`, `tools/list`, `resources/list`, `prompts/list`
-2. Index — anchor tree, search, `ruleset (action: search)` tool
+2. Index — anchor tree, search, `manage_ruleset (action: search)` tool
 3. Extraction pipeline — content-type detection, entity/model extraction
 4. Tools — dice resolution, combat, character management, narrative tools
 5. Prompts — `badge_briefing`, `intro`, `session_zero`, `novel_setup`, `run_workflow`
@@ -112,7 +112,7 @@ testing, and narrative lifecycle scenarios. Blocking sub-workflows must pass.
 Failures feed back into the convergence loop per REQ-208. After two stalled
 Pattern Buffer iterations, residual failures are logged as accepted limitations.
 
-For ruleset-free Inform builds, a separate Inform Pattern Buffer applies with its
+For ruleset-free builds, a separate Holonovel Pattern Buffer applies with its
 own sub-workflow set (§6.6, §8 G5).
 
 ## What you get
@@ -138,6 +138,6 @@ Independent Verification workflow (spec §10).
 ## See also
 
 - [Updating a Server](Updating-a-Server) — when the spec changes
-- [Spec Contributing](Spec-Contributing) — improving the specification itself
+- [Tools](Tools) — the tools your built server registers
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

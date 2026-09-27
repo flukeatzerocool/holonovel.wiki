@@ -9,9 +9,9 @@ The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your
 
 | Server | What it is | Tools | Resources | Prompts |
 |--------|-----------|-------|-----------|---------|
-| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [<!-- @spec:tool_count -->26](Tools) | <!-- @spec:resource_count -->22 | <!-- @spec:prompt_count -->5 |
+| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [<!-- @spec:tool_count -->34](Tools) | <!-- @spec:resource_count -->38 | <!-- @spec:prompt_count -->5 |
 
-The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->416 requirements,
+The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->502 requirements,
 <!-- @spec:verification_workflow_count -->11 verification workflows (<!-- @spec:gate_list -->G0, G0a, G0b, G1, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
@@ -24,7 +24,6 @@ servers are rebuilt on demand.
 | **Game Master** — you want to run worlds | [World and Narrative Model](World-and-Narrative-Model) → [Novels](Novels) → [Game Mastering](Game-Mastering) |
 | **Builder** — you have rulebooks and want a server | [Building a Server](Building-a-Server) → [Jobs](Jobs) → [Tools](Tools) |
 | **Server maintainer** — your spec changed, your server needs to follow | [Updating a Server](Updating-a-Server) |
-| **Spec contributor** — you want to improve the specification | [Spec Contributing](Spec-Contributing) |
 | **Playing a TTRPG** — a full campaign, from your PDFs to your first session | [Part 1: Setup](Playing-a-TTRPG-Setup) → [Part 2: The Novel](Playing-a-TTRPG-Novel) |
 
 ## How this wiki works
@@ -58,7 +57,7 @@ while you spectate. Adjustable autonomy controls AI independence.
 Rooms, exits, containers, supports, doors — a real containment graph, not
 prose. Parser commands: go north, take lamp, open chest, lock door, look.
 Exits connect automatically in both directions. Rooms track contents.
-Powered by the Inform programming language.
+Conventions drawn from the Inform interactive-fiction language.
 
 ### Narrative tools
 Scene state with description, location, time of day, atmosphere. Scene type
@@ -94,7 +93,8 @@ GM activates what matters. Each tier independently removable.
 
 ### Build and verify
 Convert PDF/HTML/web scrape to clean Markdown. Build reads any rulebook and
-constructs a server. Convergence loop iterates until quality thresholds pass.
+constructs a server. Convergence loop iterates up to three attempts per metric
+until quality thresholds pass.
 The Pattern Buffer — 33 adversarial sub-workflows (29 ruleset-facing) — validates
 mechanical integrity, badge enforcement, state recovery, and combat endurance.
 Independent verification replays all workflows from a cold checkout.
@@ -116,4 +116,4 @@ Independent verification replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

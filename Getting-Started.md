@@ -29,7 +29,7 @@ mechanics on top.
    git clone ssh://git@git.gay/flukeatzerocool/Holonovel.git
    ```
 
-Source: README.md §2, §6 ("Try it now," "Contribute").
+Source: README.md §1, §2 (install and how it works).
 
 ## Install the holonovel server
 
@@ -69,7 +69,7 @@ Restart your MCP client. The server's tools, resources, and prompts should appea
 in your client's tool list. If you don't see them, check the client's connection
 logs — the server logs handshake details on startup.
 
-Source: README.md §2 (config example verified against live holonovel server).
+Source: README.md §1 (config example verified against live holonovel server).
 
 ## Your first session
 
@@ -98,7 +98,7 @@ you watch.
 
 Your AI Game Master answers. You're playing.
 
-Source: spec §1 (play model), spec §5.5 (badges and access), README.md §3
+Source: spec §1 (play model), spec §5.5 (badges and access), README.md §2
 (Novel, Character, Badge).
 
 ## What next
@@ -111,4 +111,4 @@ Source: spec §1 (play model), spec §5.5 (badges and access), README.md §3
 
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

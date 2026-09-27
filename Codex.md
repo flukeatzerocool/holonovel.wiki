@@ -51,7 +51,7 @@ Pull any Novel artifact into the Codex:
 > "Capture this scene to the Codex."
 > "Store the Thieves Guild faction in the Codex."
 
-`codex (action: capture)` tags the entry with the source Novel's ruleset. Voice
+`manage_codex (action: capture)` tags the entry with the source Novel's ruleset. Voice
 feedback corrections — dialogue lines you've corrected during play — can also be
 captured back to the Codex, preserving the correction for future Novels.
 
@@ -64,7 +64,7 @@ Materialize a Codex entry into your active Novel:
 > "Import the Thieves Guild from the Codex."
 > "Bring in the haunted chapel scene."
 
-`codex (action: import)` creates a Novel copy — the Codex entry is unchanged.
+`manage_codex (action: import)` creates a Novel copy — the Codex entry is unchanged.
 Ruleset-tagged entries can only be imported into Novels of the matching ruleset.
 Ruleset-agnostic entries (no tag) can be imported anywhere.
 
@@ -72,20 +72,20 @@ Source: spec §5.6 (REQ-321, REQ-387).
 
 ## Managing the Codex
 
-**List entries:** `codex (action: list)` with optional kind and tag filters.
+**List entries:** `manage_codex (action: list)` with optional kind and tag filters.
 
 > "Show me all my Codex NPCs."
 > "List Codex encounters tagged 'horror'."
 
-**Inspect an entry:** `codex (action: get)` shows the full detail — every field,
+**Inspect an entry:** `manage_codex (action: get)` shows the full detail — every field,
 stat, and annotation.
 
 > "Show me the Codex entry for the Thieves Guild."
 
-**Update an entry:** `codex (action: set)` with the same parameters as creation.
+**Update an entry:** `manage_codex (action: set)` with the same parameters as creation.
 Overwrites in place.
 
-**Delete an entry:** `codex (action: delete)` removes it. Undo restores within the
+**Delete an entry:** `manage_codex (action: delete)` removes it. Undo restores within the
 same connection.
 
 Source: spec §5.6 (REQ-321).
@@ -96,4 +96,4 @@ Source: spec §5.6 (REQ-321).
 - [Synthesis](Synthesis) — community GM advice and lore templates
 - [Game Mastering](Game-Mastering) — the full GM tool surface
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

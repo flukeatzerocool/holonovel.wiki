@@ -35,8 +35,8 @@ access to all tools. You can create characters, load an adventure, build the
 world, and set up lore before the story begins.
 
 The Novel slug is derived from the name (lowercased, whitespace to hyphens,
-punctuation stripped). You'll use this slug with `novel (action: resume)` and
-`novel (action: switch)`.
+punctuation stripped). You'll use this slug with `manage_novel (action: resume)` and
+`manage_novel (action: switch)`.
 
 ### Resume
 
@@ -44,7 +44,7 @@ punctuation stripped). You'll use this slug with `novel (action: resume)` and
 
 Loads a previously created Novel from disk. The Novel resumes in whatever
 state it was in — same badge, same scene, same combat round, same conditions.
-If a Novel was paused via `novel (action: save_context)`, resume returns exactly
+If a Novel was paused via `manage_novel (action: save_context)`, resume returns exactly
 the pause context:
 
 > "You were in round 4 of combat with the goblins. Sister Mora was about to
@@ -99,7 +99,7 @@ entry, countdown, faction, relationship, and combat state. Two formats:
 - **Markdown** — human-readable, round-trippable. Metadata embedded in HTML
   comments. Suitable for reading, sharing, and re-importing.
 
-Round-trip fidelity is guaranteed: `novel (action: export)` → `novel (action: import)`
+Round-trip fidelity is guaranteed: `manage_novel (action: export)` → `manage_novel (action: import)`
 produces a Novel indistinguishable from the source.
 
 ### Import
@@ -221,7 +221,7 @@ Reports per-Novel metrics:
 | Corruption status | Whether the file passed integrity checks |
 | Healthy flag | `true` if all checks pass |
 
-If corruption is detected, `session (action: health)` reports which property
+If corruption is detected, `manage_session (action: health)` reports which property
 groups failed validation and whether auto-recovery from `.bak` succeeded.
 
 ---
@@ -247,4 +247,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

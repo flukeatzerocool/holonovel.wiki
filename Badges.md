@@ -30,7 +30,7 @@ This is where you set up the campaign:
 
 Build the world, create characters, load adventures, import lorebooks. When everything is
 ready, activate a badge to begin the story. Your Novel returns to the Editor badge after
-every `novel (action: end)` call and when you resume an existing Novel — you're at the table
+every `manage_novel (action: end)` call and when you resume an existing Novel — you're at the table
 with the mat, the minis, and the rulebook open, deciding what comes next.
 
 ### Player badge
@@ -125,4 +125,4 @@ Source: spec §1 (REQ-307, REQ-308).
 - [What Holonovel Is](What-Holonovel-Is) — why badges exist instead of logins
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

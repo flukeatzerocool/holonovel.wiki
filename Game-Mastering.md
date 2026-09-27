@@ -26,7 +26,7 @@ import back with merge, replace, or dry-run. End a Novel and it moves to
 `.trash/` with a configurable retention period — nothing is permanently deleted
 unless you want it to be.
 
-Source: spec §5.9 (REQ-088, REQ-095, REQ-096, REQ-117), README.md §3 (Novel,
+Source: spec §5.9 (REQ-088, REQ-095, REQ-096, REQ-117), README.md §2 (Novel,
 State & Recovery).
 
 ## Setting the scene
@@ -44,7 +44,7 @@ Every scene change records a transition hook in the audit log. Narrative
 countdowns tick automatically on scene transitions. Suppress the hook for
 detail updates within the same scene.
 
-Source: spec §5.6 (REQ-076, REQ-076a), §5.8 (REQ-087, REQ-125), README.md §3
+Source: spec §5.6 (REQ-076, REQ-076a), §5.8 (REQ-087, REQ-125), README.md §2
 (Narrative Management).
 
 ## NPCs
@@ -69,7 +69,7 @@ It's structured state that persists across scenes and sessions. Every
 subsequent interaction reflects these changes without you needing to manually
 update anything.
 
-Source: spec §5.6 (REQ-077, REQ-126, REQ-127, REQ-311), README.md §3
+Source: spec §5.6 (REQ-077, REQ-126, REQ-127, REQ-311), README.md §2
 (Narrative Management).
 
 ## Campaign Memory
@@ -124,9 +124,9 @@ Entries have configurable priority (sort order in briefing), stickiness
 entries exceed the budget, low-priority ones are omitted and reported.
 
 Groups organize entries by theme — faction lore, location lore, plot threads.
-`lore (action: toggle)` enables or disables individual entries without deleting them.
+`manage_lore (action: toggle)` enables or disables individual entries without deleting them.
 
-Source: spec §5.8 (REQ-083), README.md §3 (Narrative Management).
+Source: spec §5.8 (REQ-083), README.md §2 (Narrative Management).
 
 ## Countdowns
 
@@ -143,7 +143,7 @@ threats, shared for player-visible tension.
 Expired countdowns fire an audit entry and free their name slot. A new
 countdown with the same name creates a fresh timer — not a reactivation.
 
-Source: spec §5.6 (REQ-073), §5.8 (REQ-125), README.md §3 (Narrative Management).
+Source: spec §5.6 (REQ-073), §5.8 (REQ-125), README.md §2 (Narrative Management).
 
 ## Narrative directives
 
@@ -155,7 +155,7 @@ Standing instructions that shape every GM response:
 Directives are stacked arrays — each has a label and instruction. Duplicate
 labels replace the prior entry. They're GM-only; players never see them.
 
-Source: spec §5.8 (REQ-081), README.md §3 (Narrative Management).
+Source: spec §5.8 (REQ-081), README.md §2 (Narrative Management).
 
 ## Combat
 
@@ -170,7 +170,7 @@ schedule. You focus on tactics.
 End combat with an outcome — the AI records it and increments the total
 rounds counter for session metadata.
 
-Source: spec §5.6 (REQ-043), README.md §3 (Combat).
+Source: spec §5.6 (REQ-043), README.md §2 (Combat).
 
 ## Adventures and encounters
 
@@ -197,7 +197,7 @@ Adventure modules are Markdown files in the `TTRPG_ADVENTURE` directory.
 They follow the Adventure Module Format — see [Adventure Modules](Adventure-Modules)
 for the reference.
 
-Source: spec §5.6 (REQ-079, REQ-132), README.md §3 (Adventures & Encounters).
+Source: spec §5.6 (REQ-079, REQ-132), README.md §2 (Adventures & Encounters).
 
 ## Badges and roles
 
@@ -249,7 +249,7 @@ Source: spec §5.9 (REQ-096), Appendix Q (Novel Interchange Format).
 > "Recap the session."
 > "How's the game looking?"
 
-Session recaps summarize recent activity. `session (action: health)` reports the
+Session recaps summarize recent activity. `manage_session (action: health)` reports the
 `spec_health` summary — per-Novel metrics: NPC count, lore count, audit log size,
 snapshot depth, file size, and a `healthy` flag.
 
@@ -261,4 +261,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

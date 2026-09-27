@@ -72,7 +72,7 @@ Report it as a bug. The engine should have rejected it.
 
 Your Novel exports as JSON or Markdown. Export creates a complete snapshot —
 characters, NPCs, scenes, lore, combat state, world model, story journal. Import
-it on another machine with `novel (action: import)`. See [Novels](Novels) for the
+it on another machine with `manage_novel (action: import)`. See [Novels](Novels) for the
 full lifecycle.
 
 ### I'm in observer mode. What can I do?
@@ -88,9 +88,9 @@ what each enables.
 
 1. Check the triggers match the scene text exactly (case-insensitive, word
    boundaries respected).
-2. Check the entry is enabled: `lore (action: toggle)` may have disabled it.
+2. Check the entry is enabled: `manage_lore (action: toggle)` may have disabled it.
 3. Check the token budget: if lore entries exceed `TTRPG_MAX_LORE_TOKENS`,
-   low-priority entries are omitted. `session (action: health)` reports
+   low-priority entries are omitted. `manage_session (action: health)` reports
    suppression counts.
 4. Check badge scope: `game_master` entries don't appear in Player badge briefing.
 
@@ -99,7 +99,7 @@ what each enables.
 Combat state should survive restarts. If it didn't:
 
 1. Check that `TTRPG_NOVEL` is set to the correct Novel slug.
-2. Check `session (action: health)` for corruption warnings — a corrupt state file
+2. Check `manage_session (action: health)` for corruption warnings — a corrupt state file
    triggers structured recovery (auto-restore from `.bak`).
 3. If both primary and backup are corrupt, the server reports which keys could
    not be parsed. Export what you can, start a fresh Novel, and re-import.
@@ -109,8 +109,8 @@ Source: REQ-065, REQ-092.
 ### My countdown didn't fire
 
 Check the countdown direction and tick type. Round countdowns only decrement
-on `combat (action: advance)`. Narrative countdowns decrement on scene
-transitions (if `on_scene_transition` is set) or on `countdown (action: advance)`.
+on `manage_combat (action: advance)`. Narrative countdowns decrement on scene
+transitions (if `on_scene_transition` is set) or on `manage_countdown (action: advance)`.
 
 Expired countdowns are removed from the active set — they don't tick again.
 Create a fresh countdown with the same name.
@@ -201,4 +201,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

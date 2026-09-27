@@ -103,7 +103,7 @@ containment graph, not a paragraph of prose it hopes the AI remembers.
 I can navigate it with parser commands while playing — "go north," "take the
 medkit," "look around" — and exits connect in both directions. Your map is real.
 
-Source: README.md §2 (A world that's real).
+Source: README.md §2 (World).
 
 ### What you do
 
@@ -399,4 +399,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

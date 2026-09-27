@@ -1,14 +1,14 @@
 # Style Guide
 
 Every page in this wiki follows the rules below. They exist so readers find what they
-need, scan it fast, and leave knowing what to do. New contributors — read this first.
+need, scan it fast, and leave knowing what to do. Read this first before editing a page.
 
 ## Page anatomy
 
 Every page opens with four things, no exceptions:
 
 1. **What this page is** — one sentence. A tutorial? A how-to? A reference? State it.
-2. **Who it's for** — one sentence. Player. GM. Builder. Spec contributor.
+2. **Who it's for** — one sentence. Player. GM. Builder.
 3. **What you need before starting** — prerequisites. Software installed, a Novel created, a ruleset converted.
 4. **What you'll walk away with** — the outcome. A running server. A character sheet. A built adventure.
 
@@ -47,7 +47,7 @@ they call:
 
 Not: `lookup_spell("fireball")` or `roll_weapon_attack`.
 
-Source: README design conventions (README.md, HTML comment lines 1–37). Demo quotes
+Source: README design conventions (README.md, HTML comment lines 1–171). Demo quotes
 let readers recognize their own voice. Tool names are for the AI, not the human.
 
 **Benefit-first.** Open every section with what the reader gains, not what the system does.
@@ -60,7 +60,7 @@ Don't: "The roster stores character data across sessions."
 > "Every other AI GM trusts a prompt to keep secrets between badges; Holonovel enforces
 > badge boundaries server-side."
 
-Source: README.md §3 feature blurbs — four-beat cadence (benefit hook, mechanics,
+Source: README.md §2 feature blurbs — four-beat cadence (benefit hook, mechanics,
 competitive proof, closer).
 
 **Be friendly, not academic.** Write like you're explaining to someone at the table.
@@ -339,7 +339,6 @@ audiences' pages go in "See Also," not inline.
 | Player | "How do I play?" | Tutorial, How-to |
 | Game Master | "How do I run the world?" | How-to, Reference |
 | Builder | "How do I build a server?" | Tutorial, Reference |
-| Spec Contributor | "How do I improve the spec?" | Explanation, Reference |
 
 Source: MediaWiki Documentation Style Guide (audience and content — writing for
 technical audiences).
@@ -364,13 +363,13 @@ information is current. Update the date on every edit, even small ones.
 **Remove or mark outdated content.** If a page refers to a feature that has changed,
 update it or add a warning banner. Never leave wrong information live.
 
-**Periodic review.** Every six months, the contributor who last edited a page reviews
+**Periodic review.** Every six months, the maintainer who last edited a page reviews
 it for accuracy. Stale pages are flagged in the sidebar.
 
 **Dead link patrol.** Broken links are fixed within one week of discovery.
 
-**Feedback channel.** Every wiki page includes a way for readers to report problems.
-A "Report an issue" link or a note directing readers to the repo's issue tracker.
+**Maintained by the project owner.** The wiki is written and maintained by the
+project owner. Readers who find a problem can report it through the repository.
 
 Source: Pullflow documentation strategy guide; MediaWiki Documentation Style Guide
 (review and maintenance); GitHub Docs best practices.
@@ -409,4 +408,4 @@ Before publishing a page, verify:
 - [Home](Home) — the page that sets the tone
 - [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

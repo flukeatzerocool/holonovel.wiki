@@ -21,7 +21,7 @@ Source: spec §11 (REQ-262 through REQ-268).
 ### Tier 1: Ruleset Wisdom (vendor content)
 
 Curated play advice and reference material from established TTRPG communities. Processed
-at build time alongside ruleset extraction. Survives `synthesis (action: revert)`.
+at build time alongside ruleset extraction. Survives `manage_synthesis (action: revert)`.
 Examples:
 
 - Dungeon World SRD (GM principles, fronts, moves)
@@ -34,7 +34,7 @@ Source: spec §11.4 (REQ-225, REQ-227).
 ### Tier 2: External Synthesis (web research)
 
 Community play advice, actual-play breakdowns, and GM discussion gathered from web
-sources. Tagged `[supplementary]`. Removed by `synthesis (action: revert)`. Defaults to
+sources. Tagged `[supplementary]`. Removed by `manage_synthesis (action: revert)`. Defaults to
 off — activate it explicitly when you want it.
 
 Source: spec §11.1 (REQ-227).
@@ -71,7 +71,7 @@ Synthesis activates through natural language during the Build workflow or standa
 > "Run Synthesis. Tier 2, focused on dungeon design."
 > "Generate Novel synthesis from the current campaign state."
 
-Use `lore (action: suggest)` to get context-specific suggestions during play based on
+Use `manage_lore (action: suggest)` to get context-specific suggestions during play based on
 the current scene, NPCs, and lore.
 
 ## Reverting
@@ -90,4 +90,4 @@ Source: spec §11 (REQ-265).
 - [Game Mastering](Game-Mastering) — the GM tool surface
 - [Codex](Codex) — your worldbuilding vault
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

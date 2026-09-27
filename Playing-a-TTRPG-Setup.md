@@ -133,9 +133,10 @@ Source: README.md §1 (Quick start), spec §2.
 ### What Convert is
 
 Convert is a workflow that takes PDFs, HTML, or web pages and produces clean
-Markdown. Column detection reassembles tables that broke across page breaks.
-OCR (optical character recognition) recovers text trapped inside images. The
-result is structurally sound — every heading resolved, every reference traced.
+Markdown. Column detection restores reading order in multi-column layouts, and
+multi-page table reassembly merges table fragments split across page breaks.
+Scanned pages fall back to OCR (optical character recognition). The
+result is structurally sound — headings resolve and references trace.
 
 For our Mothership example, I run it on the books I'll play with:
 
@@ -187,10 +188,10 @@ Appendix H (preparation checklist).
 
 ### What Build is
 
-Build reads your Markdown and extracts every mechanic. Dice procedures, combat
-systems, equipment tables, condition tracks — each structured element becomes a
-tool or resource. Guidance prose becomes narrative material. What cannot be
-modeled stays searchable. Nothing is invented to fill a gap.
+Build reads your Markdown and extracts the mechanics. Dice procedures, combat
+systems, equipment tables, condition tracks — modeled elements become a
+tool or resource, and what cannot be modeled stays searchable. Guidance prose
+becomes narrative material. Nothing is invented to fill a gap.
 
 The result is a declarative ruleset package, installed to
 `.holonovel-state/rulesets/<slug>/`. For our example, that's
@@ -237,18 +238,18 @@ The build runs in phases:
 3. **Construction.** The AI writes the server: the index, the search and lookup
    tools, the dice and combat tools, the character tools, and the prompts.
 4. **Verification.** The convergence loop measures extraction and construction
-   quality and iterates until thresholds pass.
+   quality and iterates until thresholds pass or the three-attempt cap is reached.
 5. **The Pattern Buffer.** Adversarial checks hammer the server — tool sweeps,
    combat endurance, badge boundaries, corrupted-state recovery.
 
 I get a running server for my game, plus a model of what was extracted
 (`RULESET_MODEL.md`) and a record of every decision (`DECISIONS.md`).
 
-Source: spec §6 (Build process), README.md §2 (Your rulebooks, running).
+Source: spec §6 (Build process), README.md §2 (Build).
 
 ### What Build extracts — our Mothership example
 
-The discovery phase reads the Player's Survival Guide and lifts every mechanic
+The discovery phase reads the Player's Survival Guide and extracts the mechanics
 from the book — stats, saves, classes, health, stress, the d100 roll-under,
 skills, and gear — and builds them into the server. You don't type these
 yourself; the server carries them, and Build pulls the same kind of content from
@@ -270,7 +271,7 @@ communities — GM principles from Dungeon World, node-based design from The
 Alexandrian, lazy-prep shortcuts from Sly Flourish. It is tagged with its source
 and processed alongside your books.
 
-Source: spec §11.4 (Ruleset Wisdom), README.md §2 (Games that evolve).
+Source: spec §11.4 (Ruleset Wisdom), README.md §2 (Synthesis).
 
 ## Synthesis (optional)
 
@@ -288,7 +289,7 @@ It has three tiers:
 | Tier | Source | Removable |
 |------|--------|-----------|
 | Ruleset Wisdom | Your rulebooks and vendor craft content | No — build output |
-| External Synthesis | Web research — GM advice, actual-play notes | Yes — `synthesis (action: revert)` |
+| External Synthesis | Web research — GM advice, actual-play notes | Yes — `manage_synthesis (action: revert)` |
 | Internal Synthesis | Your own Novel state — NPCs, lore, journal | Yes — independently |
 
 ### Plan it
@@ -338,4 +339,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

@@ -63,7 +63,7 @@ is the architecture that breaks the copy-of-a-copy loop.
 
 **You don't need to learn commands.** You talk. "Start a new game called the Dragon
 Tomb." "Attack the ogre with my longsword." "Search the room for traps." The AI
-maps your intent to the right tool. You never need to know what `ruleset (action: roll)`
+maps your intent to the right tool. You never need to know what `manage_ruleset (action: roll)`
 is.
 
 **Mechanics are real.** When you fireball the goblins, the engine checks spell slots.
@@ -119,4 +119,4 @@ good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

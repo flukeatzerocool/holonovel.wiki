@@ -7,11 +7,11 @@ on first appearance; this page is the consolidated reference.
 
 | Term | Definition |
 |------|-----------|
-| **Badge** | A server-enforced role: Player, Game Master, Observer, or Editor. Formerly called "hat" — the terms are interchangeable. See also: [Badges](Badges). |
+| **Badge** | A server-enforced role: Player, Game Master, Observer, or Editor. The canonical term is "badge"; "hat" is the deprecated earlier name. See also: [Badges](Badges). |
 | **Builder** | The AI process that reads a ruleset and the specification, then constructs a running MCP server. The spec describes what the builder must do; the builder does it. |
 | **Building a Server** | Running the Convert → Build → Synthesis pipeline to produce a ruleset-specific MCP server. See also: [Building a Server](Building-a-Server). |
 | **Codex** | A server-level persistent library of reusable game artifacts — NPCs, characters, scenes, encounters, lore, factions, countdowns, rooms, things, equipment, spells, relationships, voice profiles, and adventures. Entries survive all Novels and can be imported into any Novel. See also: [Codex](Codex). |
-| **Convergence Loop** | The build verification cycle — the builder runs verification workflows, identifies defects, fixes them, and repeats until thresholds are met. |
+| **Convergence Loop** | The build verification cycle — the builder runs verification workflows, identifies defects, fixes them, and repeats up to three attempts per metric until thresholds are met. |
 | **Convert** | The workflow that turns PDF, HTML, or web-scraped rulebook source into clean, structurally sound Markdown that the Build workflow can read. |
 | **Enrich** | Deprecated term. See Synthesis. |
 | **Game Master (GM)** | The role that runs the world — sets scenes, controls NPCs, manages combat, creates lore, and uses every tool the server provides. |
@@ -23,15 +23,15 @@ on first appearance; this page is the consolidated reference.
 | **MCP** | Model Context Protocol — the protocol Holonovel servers use to expose tools, resources, and prompts to AI clients. |
 | **Novel** | A structured, typed, validated, checksummed save file holding the party, NPCs, scenes, lore, combat state, world model, story journal, factions, secrets — an entire campaign in one file. See also: [Novels](Novels). |
 | **Observer** | The badge that lets the AI play both Player and Game Master while you watch. Read-only access with configurable autonomy. |
-| **Pattern Buffer** | The build-time behavioral model — verifies that every requirement translates into working tool behavior via structured test scenarios. |
+| **Pattern Buffer** | The build-time behavioral model — verifies the covered requirements translate into working tool behavior via structured test scenarios. |
 | **Player** | The role that acts through the ruleset — makes skill checks, attacks, casts spells, explores. Communicates intent; the engine resolves it. |
 | **REQ** | A requirement in the Holonovel specification. Each REQ is a one-paragraph contract stating what the server must do, followed by acceptance criteria. |
 | **Roster** | The permanent character store. Characters saved here survive every campaign and rebuild. Novel-specific changes don't affect roster baselines. |
-| **Ruleset** | A tabletop RPG rulebook — the source material that the builder reads to construct a server. Currently: D&D 5e SRD v5.1. |
-| **Spec** | Short for "specification." The canonical document is `holonovel.md` — approximately <!-- @spec:line_count -->11,742 lines. |
+| **Ruleset** | A tabletop RPG rulebook — the source material that the builder reads to construct a server. For example: D&D 5e SRD v5.1; any supported rulebook. |
+| **Spec** | Short for "specification." The canonical document is `holonovel.md` — approximately <!-- @spec:line_count -->12,423 lines. |
 | **Synthesis** | The optional workflow that enriches a server with community GM advice, lore templates, and action patterns. Formerly called Enrichment. Three tiers: Ruleset Wisdom (vendor content), External Synthesis (web research), Internal Synthesis (generated from your Novel state). See also: [Synthesis](Synthesis). |
 | **Tool** | A function the MCP server exposes — dice rolls, character sheets, rules lookup, combat management, world-model navigation. The AI calls tools on your behalf when you describe what you want to do. |
-| **World model** | The spatial simulation layer — rooms, exits, containers, supports, and doors maintained as a real containment graph, not prose. Powered by the Inform programming language. See also: [World and Narrative Model](World-and-Narrative-Model). |
+| **World model** | The spatial simulation layer — rooms, exits, containers, supports, and doors maintained as a real containment graph, not prose. Conventions drawn from the Inform interactive-fiction language. See also: [World and Narrative Model](World-and-Narrative-Model). |
 
 ## Spec notation
 
@@ -46,6 +46,6 @@ on first appearance; this page is the consolidated reference.
 
 - [What Holonovel Is](What-Holonovel-Is) — the architecture explained
 - [Style Guide](Style-Guide) — how these pages are written
-- [Spec Contributing](Spec-Contributing) — how the specification works
+- [Tools](Tools) — the server's full tool catalog
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.

@@ -30,9 +30,6 @@
 - [Jobs](Jobs)
 - [Tools](Tools)
 
-**For Spec Contributors**
-- [Spec Contributing](Spec-Contributing)
-
 **Meta**
 - [Style Guide](Style-Guide)
 

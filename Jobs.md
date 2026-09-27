@@ -17,9 +17,9 @@ Convert runs once per source. If your rulebook is already clean Markdown, skip i
 
 ### What it handles
 
-**PDF conversion.** Column detection reassembles tables that span page breaks.
-OCR catches text embedded in images — page backgrounds, chapter art, initiative
-trackers presented as graphics. Headings are inferred from font size, weight,
+**PDF conversion.** Column detection restores reading order in multi-column
+layouts, and multi-page table reassembly merges table fragments split across page
+breaks. Scanned pages fall back to OCR. Headings are inferred from font size, weight,
 and position when explicit heading tags are absent. Cross-references (`see page
 42`) are resolved to anchors within the output.
 
@@ -142,7 +142,7 @@ Six dependency-ordered steps:
 
 1. **MCP skeleton.** `initialize`, `tools/list`, `resources/list`,
    `prompts/list`. The server handshakes correctly. G0b gates here.
-2. **Index.** Anchor tree from heading hierarchy. `ruleset (action: search)`
+2. **Index.** Anchor tree from heading hierarchy. `manage_ruleset (action: search)`
    tool with ranked results and source anchors.
 3. **Extraction pipeline.** Content-type detection (spell, monster, class,
    equipment). Entity and model extraction. Canonical lookups registered.
@@ -243,7 +243,7 @@ tier covers seven output modules:
 Ruleset Wisdom needs at least 4 of the 7 modules populated to reach the
 activation threshold. The remaining modules are populated by Tier 2.
 
-Ruleset Wisdom items survive `synthesis (action: revert)` — they're extracted
+Ruleset Wisdom items survive `manage_synthesis (action: revert)` — they're extracted
 from your books, same as spells and monsters.
 
 ### Tier 2: External Synthesis (web research)
@@ -291,7 +291,7 @@ Each tier has an independent removal boundary:
 
 - Reverting Tier 2 removes all community-sourced items; Tier 1 and 3 survive.
 - Removing Tier 3 removes novel-synthesized items; Tier 1 and 2 survive.
-- `synthesis (action: revert)` removes Tier 2 and Tier 3; Tier 1 (Ruleset
+- `manage_synthesis (action: revert)` removes Tier 2 and Tier 3; Tier 1 (Ruleset
   Wisdom) survives because it came from your books.
 
 Re-running synthesis replaces inactive items while preserving everything the
@@ -359,10 +359,10 @@ surface-to-sub-workflow mapping in §6.6 determines which sub-workflows to
 run. S1 (tool surface sweep) is always selected when new tools are added.
 
 Example: if only badge gating changed, only S6 (cross-badge boundary
-enforcement), S14h (Player badge `session (action: health)`), and S20 are
+enforcement), S14h (Player badge `manage_session (action: health)`), and S20 are
 selected. Combat, search, and lore scenarios are skipped.
 
-After verification, the server process is restarted and `session (action: health)`
+After verification, the server process is restarted and `manage_session (action: health)`
 confirms the updated specification version.
 
 ### What survives
@@ -379,10 +379,10 @@ notice the server changed underneath them.
 
 ### After the update
 
-Run `session (action: health)` to confirm the server reports the new spec
+Run `manage_session (action: health)` to confirm the server reports the new spec
 version. Check that your existing Novels resume without errors. If the update
 added new tools, verify they appear in your MCP client's tool list after restart.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-09-10.
+_Last updated:_ <!-- @spec:date -->2026-09-26.
