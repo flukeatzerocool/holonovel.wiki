@@ -140,4 +140,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Tools](Tools) — the tools your built server registers
 
-_Last updated:_ <!-- @spec:date -->2026-09-26.
+_Last updated:_ <!-- @spec:date -->2026-09-27.

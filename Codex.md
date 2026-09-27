@@ -96,4 +96,4 @@ Source: spec §5.6 (REQ-321).
 - [Synthesis](Synthesis) — community GM advice and lore templates
 - [Game Mastering](Game-Mastering) — the full GM tool surface
 
-_Last updated:_ <!-- @spec:date -->2026-09-26.
+_Last updated:_ <!-- @spec:date -->2026-09-27.

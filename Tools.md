@@ -180,4 +180,4 @@ Source: holonovel server source (`holonovel/src/index.ts`), spec §5 (server sur
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Badges](Badges) — the four badges and what each can do
 
-_Last updated:_ <!-- @spec:date -->2026-09-26.
+_Last updated:_ <!-- @spec:date -->2026-09-27.
