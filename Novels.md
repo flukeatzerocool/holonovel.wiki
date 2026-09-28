@@ -247,4 +247,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-09-27.
+_Last updated:_ <!-- @spec:date -->2026-09-28.

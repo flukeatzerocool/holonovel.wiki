@@ -116,4 +116,4 @@ Independent verification replays all workflows from a cold checkout.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ <!-- @spec:date -->2026-09-27.
+_Last updated:_ <!-- @spec:date -->2026-09-28.

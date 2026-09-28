@@ -121,4 +121,4 @@ Source: REQ-079, REQ-132.
 - [Game Mastering](Game-Mastering) — loading and running adventures
 - [Novels](Novels) — lore export and import
 
-_Last updated:_ <!-- @spec:date -->2026-09-27.
+_Last updated:_ <!-- @spec:date -->2026-09-28.
