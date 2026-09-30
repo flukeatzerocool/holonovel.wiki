@@ -385,4 +385,4 @@ added new tools, verify they appear in your MCP client's tool list after restart
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-09-29.
+_Last updated:_ <!-- @spec:date -->2026-09-30.
