@@ -111,4 +111,4 @@ Source: spec §1 (play model), spec §5.5 (badges and access), README.md §2
 
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ <!-- @spec:date -->2026-09-30.
+_Last updated:_ <!-- @spec:date -->2026-10-02.
