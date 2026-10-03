@@ -5,7 +5,7 @@ to know what the server can do. No prerequisites — this page describes the too
 don't need a running server to read it. You'll walk away with a complete catalog of
 every tool the base holonovel server registers, grouped by function.
 
-The holonovel server registers **<!-- @spec:tool_count -->33 tools**, **<!-- @spec:resource_count -->38 resources**, and **<!-- @spec:prompt_count -->5 prompts**.
+The holonovel server registers **<!-- @spec:tool_count -->30 tools**, **<!-- @spec:resource_count -->38 resources**, and **<!-- @spec:prompt_count -->5 prompts**.
 Each tool is an *action-discriminator*: one tool name, with an `action` parameter that
 selects what it does. So where the old surface exposed `create_character`, `set_lore_entry`,
 and `spec_health` as separate tools, today those are `manage_character (action: create)`,
@@ -180,4 +180,4 @@ Source: holonovel server source (`holonovel/src/index.ts`), spec §5 (server sur
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Badges](Badges) — the four badges and what each can do
 
-_Last updated:_ <!-- @spec:date -->2026-10-02.
+_Last updated:_ <!-- @spec:date -->2026-10-03.
