@@ -408,4 +408,4 @@ Before publishing a page, verify:
 - [Home](Home) — the page that sets the tone
 - [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
 
-_Last updated:_ <!-- @spec:date -->2026-10-03.
+_Last updated:_ <!-- @spec:date -->2026-10-09.
