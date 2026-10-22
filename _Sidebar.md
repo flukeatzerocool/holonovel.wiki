@@ -1,36 +1,39 @@
-**Holonovel Wiki**
+**Holonovel**
 
+**Start here**
 - [Home](Home)
 - [What Holonovel Is](What-Holonovel-Is)
-- [FAQ](FAQ)
-- [Glossary](Glossary)
-
-**Tutorials**
-- [Playing a TTRPG, Part 1: Setup](Playing-a-TTRPG-Setup)
-- [Playing a TTRPG, Part 2: The Novel](Playing-a-TTRPG-Novel)
-
-**For Players**
 - [Getting Started](Getting-Started)
+- [Playing Torre Nosferatu](Playing-Torre-Nosferatu)
+
+**Play**
 - [Playing the Game](Playing-the-Game)
 - [Character Creation](Character-Creation)
+- [Combat](Combat)
 - [Badges](Badges)
 
-**For Game Masters**
-- [Game Mastering](Game-Mastering)
-- [Combat](Combat)
-- [World and Narrative Model](World-and-Narrative-Model)
+**Play a campaign**
+- [Part 1: Setup](Playing-a-TTRPG-Setup)
+- [Part 2: The Novel](Playing-a-TTRPG-Novel)
 - [Novels](Novels)
+
+**Run**
+- [Game Mastering](Game-Mastering)
+- [Using Zed with Holonovel](Using-Zed-with-Holonovel)
+- [World and Narrative Model](World-and-Narrative-Model)
+- [Adventure Modules](Adventure-Modules)
 - [Codex](Codex)
 - [Synthesis](Synthesis)
-- [Adventure Modules](Adventure-Modules)
 
-**For Builders**
+**Build and maintain**
 - [Building a Server](Building-a-Server)
 - [Updating a Server](Updating-a-Server)
 - [Jobs](Jobs)
 - [Tools](Tools)
 
-**Meta**
+**Reference**
+- [Glossary](Glossary)
+- [FAQ](FAQ)
 - [Style Guide](Style-Guide)
 
 ---

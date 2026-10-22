@@ -308,8 +308,9 @@ Source: GitHub Docs style guide (links section); MediaWiki Documentation Style G
 
 ## Navigation
 
-**The sidebar** (`_Sidebar.md`) is the primary navigation. It groups pages by audience.
-Every page appears there.
+**The sidebar** (`_Sidebar.md`) is the primary navigation. It groups pages by the
+reader's journey — start, play, run a campaign, build, reference — and within a
+group by the work the reader is doing. Every content page appears there.
 
 **See Also section.** Every page ends with links to 2–3 related pages. This creates
 a mesh that survives the sidebar being hidden.
@@ -408,4 +409,4 @@ Before publishing a page, verify:
 - [Home](Home) — the page that sets the tone
 - [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

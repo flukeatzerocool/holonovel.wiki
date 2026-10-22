@@ -109,7 +109,8 @@ good at.
 
 ## Where to go next
 
-- [Getting Started](Getting-Started) — install and play in under two minutes
+- [Getting Started](Getting-Started) — install and connect a client
+- [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — the ruleset-free starter Novel, if you want to play before you build
 - [Playing the Game](Playing-the-Game) — everything you can do from the Player badge
 - [Game Mastering](Game-Mastering) — run worlds, build NPCs, trigger lore, control
 
@@ -119,4 +120,4 @@ good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

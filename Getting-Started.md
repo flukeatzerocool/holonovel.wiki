@@ -1,6 +1,6 @@
 # Getting Started
 
-**Tutorial.** For new players. You need Node.js 20+ and an MCP client.
+**Tutorial.** For new players. You need Node.js 24+ and an MCP client.
 By the end, you'll be running your own game server — freeform roleplay, or
 the rulebook of your choice.
 
@@ -14,7 +14,7 @@ mechanics on top.
 
 ## Prerequisites
 
-1. **Node.js 20 or newer.**
+1. **Node.js 24 or newer.**
    ```sh
    node --version
    ```
@@ -103,12 +103,14 @@ Source: spec §1 (play model), spec §5.5 (badges and access), README.md §2
 
 ## What next
 
+- [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — the ruleset-free starter Novel, if you want a playable first game with no rulebook
 - [Playing the Game](Playing-the-Game) — dice, combat, looking up rules, character sheets
 - [Game Mastering](Game-Mastering) — building worlds, running encounters, NPCs and lore
 - [What Holonovel Is](What-Holonovel-Is) — the architecture and why it doesn't break
 
 ## See also
 
+- [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — the bundled starter Novel
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

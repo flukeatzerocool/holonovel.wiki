@@ -29,7 +29,7 @@ Source: spec §6.1 (Workflow overview).
 
 ## Prerequisites
 
-1. **Node.js 20+.** The server runs on Node.
+1. **Node.js 24+.** The server runs on Node.
 2. **An AI with MCP client access.** Opencode, Claude Desktop, Continue.dev, Cursor.
    Holonovel is built and tested with DeepSeek on Opencode Go.
 3. **The specification.** Clone the repo or download `holonovel.md` — one file, the
@@ -139,5 +139,6 @@ Independent Verification workflow (spec §10).
 
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Tools](Tools) — the tools your built server registers
+- [Using Zed with Holonovel](Using-Zed-with-Holonovel) — spec-driven development in the editor
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

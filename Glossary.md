@@ -48,4 +48,4 @@ on first appearance; this page is the consolidated reference.
 - [Style Guide](Style-Guide) — how these pages are written
 - [Tools](Tools) — the server's full tool catalog
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

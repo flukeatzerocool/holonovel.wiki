@@ -413,6 +413,12 @@ produces an outline the GM develops during play.
 Each encounter is a single undoable step — scene, NPC, and lore entry
 snapshotted together. Undo restores the world to before the encounter existed.
 
+## See also
+
+- [Game Mastering](Game-Mastering) — the GM workflow that uses these layers
+- [Novels](Novels) — how the world and narrative state persist
+- [Adventure Modules](Adventure-Modules) — loading authored content into the world
+
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

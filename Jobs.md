@@ -383,6 +383,12 @@ Run `manage_session (action: health)` to confirm the server reports the new spec
 version. Check that your existing Novels resume without errors. If the update
 added new tools, verify they appear in your MCP client's tool list after restart.
 
+## See also
+
+- [Building a Server](Building-a-Server) — the full build path
+- [Updating a Server](Updating-a-Server) — the update decision and workflow
+- [Using Zed with Holonovel](Using-Zed-with-Holonovel) — driving the jobs from an editor agent
+
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

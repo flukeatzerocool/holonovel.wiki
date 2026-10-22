@@ -119,6 +119,7 @@ Source: REQ-079, REQ-132.
 ## See also
 
 - [Game Mastering](Game-Mastering) — loading and running adventures
+- [Using Zed with Holonovel](Using-Zed-with-Holonovel) — turning prose into module-ready scenes
 - [Novels](Novels) — lore export and import
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

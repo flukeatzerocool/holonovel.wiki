@@ -258,7 +258,8 @@ Source: spec §5.9 (REQ-093, REQ-097).
 ## See also
 
 - [Adventure Modules](Adventure-Modules) — adventure file format reference
+- [Using Zed with Holonovel](Using-Zed-with-Holonovel) — turn prose notes into playable scenes
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

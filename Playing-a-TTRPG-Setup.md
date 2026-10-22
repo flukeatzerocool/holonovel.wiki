@@ -1,6 +1,6 @@
 # Playing a TTRPG, Part 1: Setup
 
-**Tutorial.** For new players and builders. You have Node.js 20+, an MCP-capable
+**Tutorial.** For new players and builders. You have Node.js 24+, an MCP-capable
 AI client, and a legal copy of a tabletop RPG. I'll use Mothership as our example
 throughout, but everything here works for any game you own. By the end, you'll
 have a running game server — your rulebooks converted to Markdown and built into
@@ -70,7 +70,7 @@ Source: Opencode documentation (modes and thinking).
 
 ## What you need
 
-1. **Node.js 20 or newer.** Run `node --version` to check. Get it at
+1. **Node.js 24 or newer.** Run `node --version` to check. Get it at
    [nodejs.org](https://nodejs.org) if needed.
 
 2. **An MCP-capable AI client** with a capable model. Holonovel MCP works with
@@ -329,6 +329,7 @@ session zero, and build the crew. Continue to
 - [Synthesis](Synthesis) — the three tiers in detail
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Getting Started](Getting-Started) — installing and connecting the base server
+- [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — a ruleset-free starter if you want to play before you build
 
 ## Maintenance notes
 
@@ -339,4 +340,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

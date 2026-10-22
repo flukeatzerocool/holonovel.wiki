@@ -18,6 +18,10 @@ it into a different machine.
 Multiple Novels coexist on one server. One is active per connection. Novels
 are isolated — state from one Novel never leaks into another.
 
+A fresh install ships with [Torre Nosferatu](Playing-Torre-Nosferatu), a
+ruleset-free starter Novel. It is a normal Novel: you can export it, clone it,
+checkpoint it, and carry its NPCs into the Codex.
+
 > "Start a new game called the Dragon Tomb."
 > "Switch to my Ravenloft campaign."
 > "Resume the Sunken Temple game."
@@ -247,4 +251,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.

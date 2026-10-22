@@ -24,7 +24,7 @@ Run `npm install` in the `holonovel/` directory. All dependencies are listed in
 
 ### I get "command not found: npx" or "command not found: tsx"
 
-You need Node.js 20 or newer. `node --version` to check. Get it at
+You need Node.js 24 or newer. `node --version` to check. Get it at
 [nodejs.org](https://nodejs.org). `npx` ships with Node. `tsx` is installed
 by `npm install`.
 
@@ -201,4 +201,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-10-21.
+_Last updated:_ <!-- @spec:date -->2026-10-22.
