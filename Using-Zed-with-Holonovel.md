@@ -251,10 +251,12 @@ the secret.
 
 ### Start the clock
 
-> "Start a countdown called 'The Strige Arrive' at 4 beats. It is shared."
+> "Start a countdown called 'The Strige Arrive' at 4 beats. It is Game Master
+> only."
 
-A shared countdown shows the players that something is coming without telling
-them what. Advance it when a social beat fails or the scene stalls.
+A GM-only countdown keeps the threat hidden. A shared countdown gives the
+players a visible clock; name a shared clock for the pressure, not the secret.
+Advance it when a social beat fails or the scene stalls.
 
 ### Run the encounter
 
