@@ -1,12 +1,11 @@
 # Using Zed with Holonovel
 
-**How-to.** For Game Masters and builders. You have Zed installed, a model
-provider configured, and a Holonovel server or this repository open. By the end,
-you'll turn a paragraph of campaign prose into playable GM notes, load those
-notes into a Novel, and know which of Zed's three AI surfaces to use for each
-job.
+**How-to.** For Game Masters. You have Zed installed, a model provider configured,
+a Holonovel server running, and a folder of campaign notes. By the end, you'll keep
+your GM notes as Markdown files, use research and scene synthesis to enrich them,
+and load the result into a Novel.
 
-## Why Zed for this work
+## Why Zed for GM notes
 
 Zed is a Markdown editor with three AI surfaces that map cleanly onto campaign
 preparation:
@@ -20,6 +19,32 @@ The division matters. A scene description is a writing problem. Turning that
 scene into state the engine can enforce is a different problem. Zed handles the
 first; Holonovel handles the second.
 
+## Keep your notes as Markdown
+
+Your notes are plain `.md` files in one campaign folder. Markdown keeps them
+readable without Zed, diffable in version control, and portable to any editor.
+
+A layout that works:
+
+```text
+valmayor/
+├── AGENTS.md
+├── running-notes.md
+├── canon.md
+├── npcs/
+│   └── dulcinea.md
+├── scenes/
+│   └── 07-midnight-rally.md
+└── modules/
+    └── la-sangre-de-valmayor.md
+```
+
+- **One topic per file.** A scene, an NPC, or a faction gets its own file.
+- **Keep canon separate.** `canon.md` holds facts the AI must not contradict.
+- **Name scenes for the table.** `07-midnight-rally.md` sorts in play order.
+- **Mark GM-only material.** Put `*DM only*` at the top of a section the players
+  have not earned.
+
 ## Set up Zed
 
 1. **Install Zed.** Download it from <https://zed.dev/download>, or install it
@@ -30,12 +55,10 @@ first; Holonovel handles the second.
    - Your own API key from a provider such as Anthropic, or a gateway such as
      OpenRouter.
    - A local model server such as Ollama or LM Studio.
-3. **Open the campaign folder.** Keep the running notes, the adventure module,
-   and the Holonovel repository in one workspace so `@`-mentions can reach all
-   three.
+3. **Open the campaign folder.** Keep the running notes, the adventure modules,
+   and the scene files in one workspace so `@`-mentions can reach all of them.
 4. **Add project instructions.** Create `AGENTS.md` in the campaign folder with
-   the conventions the agent must follow. Holonovel's own repository already
-   has one; a campaign folder needs a shorter version.
+   the conventions the agent must follow.
 
 A useful campaign `AGENTS.md` is small:
 
@@ -44,6 +67,7 @@ A useful campaign `AGENTS.md` is small:
 
 - Read the running notes before rewriting a scene.
 - Never invent a rule that contradicts the bound ruleset.
+- Treat canon.md as the source of truth.
 - Mark GM-only material with *DM only*.
 - Preserve the author's voice; do not add jokes or modern idioms.
 - Before editing a scene, restate the player objective in one sentence.
@@ -57,9 +81,9 @@ lives at `~/.config/zed/keymap.json`. Open them with `Ctrl-,` and
 
 | Surface | Linux shortcut | What it does | Use it for |
 |---|---|---|---|
-| **Inline Assistant** | `Ctrl-Enter` | Sends the current selection or line to the model and replaces it with the response. | Rewriting one paragraph, one read-aloud block, or one NPC contract. |
+| **Inline Assistant** | `Ctrl-Enter` | Sends the current selection or line to the model and replaces it with the response. | Rewriting one paragraph, one read-aloud block, or one NPC note. |
 | **Edit Prediction** | `Alt-\` to request manually | Suggests the next edit from recent changes and cursor context. | Finishing a sentence or a table while you type. |
-| **Agent Panel** | `Ctrl-?` to toggle focus | Reads and searches the project, edits files, runs commands, and calls MCP tools. | Restructuring a whole module, creating several files, or driving Holonovel through MCP. |
+| **Agent Panel** | `Ctrl-?` to toggle focus | Reads and searches the project, edits files, runs commands, and calls MCP tools. | Researching a topic, restructuring a module, or driving Holonovel through MCP. |
 
 On macOS, substitute `Cmd` for `Ctrl` in the main shortcuts. The Inline
 Assistant is `Cmd-Enter`, and the Agent Panel toggles with `Cmd-?`. Manual Edit
@@ -71,12 +95,45 @@ defaults bind that chord to other actions. Open the panel with `Ctrl-?`, the
 sparkle icon in the status bar, or the command palette action
 `agent: new thread`.
 
+## Connect Holonovel as an MCP server
+
+Zed's Agent Panel can call Holonovel directly if you register the server under
+**Settings → AI → MCP Servers**. Add a local server with a command that starts
+the Holonovel server:
+
+```json
+{
+  "context_servers": {
+    "holonovel": {
+      "command": "sh",
+      "args": ["-c", "cd /path/to/holonovel && exec npx tsx src/index.ts"],
+      "env": {
+        "TTRPG_NOVEL": "default"
+      }
+    }
+  }
+}
+```
+
+Replace `/path/to/holonovel` with your checkout. The wrapper sets the working
+directory because the documented custom-server format has no separate `cwd`
+field. If your Zed build supports `cwd`, use it instead of the `sh -c` wrapper.
+
+Once the indicator next to the server is green, mention it by name in the Agent
+Panel:
+
+> "Using the holonovel server, switch to the Valmayor campaign and set the scene
+> to the amphitheater at midnight."
+
+Tool-calling quality varies by model. If the agent ignores the server, create an
+Agent Profile that enables only the Holonovel tools and disables the built-in
+file and terminal tools. That removes the competition.
+
 ## Workflow A: turn a paragraph into playable GM notes
 
 The example comes from two stages of the same campaign: the running notes in
-`D&D Vampire Hunters.md`, and the later table-ready module
-`la-sangre-de-valmayor.md`. The prose survives the rewrite. The structure is
-what changes.
+`running-notes.md`, and the later table-ready module `la-sangre-de-valmayor.md`.
+The prose survives the rewrite. The structure is what changes.
 
 > **Spoiler warning.** The example contains plot points from the author's home
 > campaign. Read it as a worked example, not as a published adventure.
@@ -125,7 +182,7 @@ Return, in this order:
 9. Succeeding and failing, both fail-forward.
 10. One exit line that hands the scene back to the players.
 
-Use @D&D Vampire Hunters.md for canon. Use @la-sangre-de-valmayor.md for the
+Use @running-notes.md for canon. Use @modules/la-sangre-de-valmayor.md for the
 scene skeleton. Do not invent lore that contradicts the notes.
 ```
 
@@ -206,7 +263,65 @@ The rewrite is better at the table for three reasons:
 - **It keeps the prose.** The read-aloud is still prose. The structure sits
   around it, not inside it.
 
-## Load the scene into Holonovel
+## Workflow B: research and synthesize new material
+
+Two kinds of enrichment feed your notes. **Research** brings in outside facts.
+**Synthesis** generates campaign-consistent material from the server's own state.
+Use both, then edit the result in your own voice.
+
+### Research outside material
+
+The Agent Panel can search the web and read the results. Ask for the facts you
+need, not a finished scene, and ask for sources so you can check them.
+
+> "Research medieval Spanish vampire folklore. List five details I can use in the
+> Valmayor arc, with a source for each."
+
+> "Read these two articles on running social scenes and summarize the techniques
+> that fit a horror campaign."
+
+Fold the notes into `canon.md` or the scene file. Keep the citation next to the
+claim so you can verify it later.
+
+### Synthesize from the campaign state
+
+Holonovel's synthesis surface generates advice and material from your ruleset and
+your Novel — NPCs, lore, and journal state. It runs in two external tiers plus
+Ruleset Wisdom:
+
+| Tier | Source | Removable |
+|------|--------|-----------|
+| Ruleset Wisdom | Your rulebooks and vendor craft content | No — build output |
+| External Synthesis | Web research — GM advice, actual-play notes | Yes — ask the server to revert it |
+| Internal Synthesis | Your own Novel state — NPCs, lore, journal | Yes — independently |
+
+Ask for what you need, then review it before it reaches the table:
+
+> "Using the holonovel server, synthesize scene ideas for the midnight rally from
+> the current campaign state."
+
+> "Generate a social encounter for the amphitheater. Keep it consistent with
+> Dulcinea's established voice and the strige threat."
+
+> "Synthesize community GM advice for running a horror rally, then show me what
+> you added."
+
+Synthesis is inert until you activate it. Keep what fits the campaign, revert the
+rest:
+
+> "Revert all Synthesis content."
+
+Ruleset Wisdom persists through a revert. Only the enrichment is removed.
+
+### Turn synthesized material into notes
+
+Generated material is a draft, not canon. Copy the useful parts into a scene file,
+mark GM-only secrets, and run the Workflow A prompt over anything that will be
+read aloud. Then load the notes into the campaign.
+
+Source: spec §11 (Synthesis), [Synthesis](Synthesis), [Building a Server](Building-a-Server).
+
+## Load your notes into Holonovel
 
 The GM notes are the script. Holonovel is the state. Create the state by talking
 to the server in the Game Master badge. The tool names stay in the engine; you
@@ -304,10 +419,10 @@ The dead rise in Avila with the sigil of Count Orlok on their graves.
 The server indexes the file and makes it searchable through the rules lookup.
 GM-only sections stay hidden from the Player badge.
 
-## Workflow B: keep the prose consistent
+## Workflow C: keep the prose consistent
 
-A model will happily flatten your campaign into generic fantasy. A few habits
-prevent that.
+A model will flatten your campaign into generic fantasy. A few habits prevent
+that.
 
 **Keep Edit Prediction out of prose.** It is useful for tables and code, and
 distracting in a read-aloud block. Disable it for Markdown or for the campaign
@@ -339,6 +454,10 @@ failure state. Then do the prose pass yourself, or with the Inline Assistant.
 thread, `@thread` in the Inline Assistant brings that context to a focused edit
 without re-explaining the campaign.
 
+```text
+@thread Refine Scene 7's read-aloud using the same constraints.
+```
+
 **Generate variants on purpose.** Multiple cursors send the same prompt to
 several places at once. `inline_alternatives` sends the same prompt to several
 models:
@@ -360,90 +479,6 @@ models:
 
 Use the variants for read-aloud tone, not for canon. Pick one, then edit it in
 your own voice.
-
-## Workflow C: spec-driven development with the Holonovel repo
-
-The Holonovel repository is a specification with a reference server. Zed's Agent
-Panel can work inside it if you give the agent the same rules a human
-maintainer follows.
-
-### Instructions and skills
-
-Zed loads `AGENTS.md` as project instructions. Holonovel already ships one at
-the repository root, so the agent sees the spec conventions, gate commands, and
-review rules.
-
-Use **Instructions** for always-on guidance:
-
-- Read the requirement before editing.
-- State the REQ ID the change implements.
-- Do not change behavior the specification does not describe.
-- Run the project's gates after editing.
-
-Use **Skills** for reusable workflows. A `spec-review` skill, for example, can
-run the eight-dimension review before a commit. Zed discovers skills in
-`~/.agents/skills/` and `<worktree>/.agents/skills/`, and the Agent Panel can
-invoke them by name or by slash command.
-
-### Plan first, then build
-
-1. Open the Agent Panel.
-2. Describe the goal in contract terms: "Implement REQ-014. The checkout
-   endpoint must reject carts with zero items. Read the spec first, then propose
-   a plan before editing."
-3. Review the plan. The agent should state what it will change, not only how.
-4. Approve the edit. Review the diff before accepting it.
-5. Run the gates. The repository's `npm run check:fast` and
-   `npm run check` are the acceptance tests.
-
-The same discipline applies to campaign notes. Ask for a plan before a
-whole-module rewrite. A plan is cheaper to reject than a rewritten file.
-
-### Scope a follow-up without re-explaining
-
-If a later change belongs to an earlier thread, reference the thread instead of
-restating the campaign:
-
-```text
-@thread Refine Scene 7's read-aloud using the same constraints.
-```
-
-This is the same `@thread` mechanism as Workflow B, applied to a development
-conversation.
-
-## Connect Holonovel as an MCP server
-
-Zed's Agent Panel can call Holonovel directly if you register the server under
-**Settings → AI → MCP Servers**. Add a local server with a command that starts
-the Holonovel server:
-
-```json
-{
-  "context_servers": {
-    "holonovel": {
-      "command": "sh",
-      "args": ["-c", "cd /path/to/holonovel && exec npx tsx src/index.ts"],
-      "env": {
-        "TTRPG_NOVEL": "default"
-      }
-    }
-  }
-}
-```
-
-Replace `/path/to/holonovel` with your checkout. The wrapper sets the working
-directory because the documented custom-server format has no separate `cwd`
-field. If your Zed build supports `cwd`, use it instead of the `sh -c` wrapper.
-
-Once the indicator next to the server is green, mention it by name in the Agent
-Panel:
-
-> "Using the holonovel server, switch to the Regreso campaign and set the scene
-> to the amphitheater at midnight."
-
-Tool-calling quality varies by model. If the agent ignores the server, create an
-Agent Profile that enables only the Holonovel tools and disables the built-in
-file and terminal tools. That removes the competition.
 
 ## Shortcut cheat sheet
 
@@ -474,7 +509,7 @@ tool calling, and that the thread's Agent Profile includes the tools you need.
 A model without tool support shows a "No tools" label.
 
 **Edit Prediction interferes with prose.** Disable it for Markdown or for the
-campaign folder with the settings in Workflow B.
+campaign folder with the settings in Workflow C.
 
 **The Holonovel MCP server is not active.** Check the working directory in the
 command, the Node.js version, and the server logs. Run the same command in a
@@ -489,7 +524,7 @@ model follows examples more reliably than adjectives.
 
 - [Adventure Modules](Adventure-Modules) — the Markdown format the server indexes
 - [Game Mastering](Game-Mastering) — the full GM tool surface
-- [Building a Server](Building-a-Server) — the spec-driven build workflow
+- [Synthesis](Synthesis) — the three enrichment tiers in detail
 
 ## Sources
 
@@ -497,9 +532,21 @@ model follows examples more reliably than adjectives.
 - Zed — Agent Panel: <https://zed.dev/docs/ai/agent-panel>
 - Zed — Edit Prediction: <https://zed.dev/docs/ai/edit-prediction>
 - Zed — Instructions: <https://zed.dev/docs/ai/instructions>
-- Zed — Skills: <https://zed.dev/docs/ai/skills>
 - Zed — MCP servers: <https://zed.dev/docs/ai/mcp>
 - Zed — Key bindings: <https://zed.dev/docs/key-bindings>
 - Zed — Linux default keymap: <https://github.com/zed-industries/zed/blob/main/assets/keymaps/default-linux.json>
+- Holonovel — spec §11 (Synthesis), Appendix K (adventure module format)
 
-_Last updated:_ <!-- @spec:date -->2026-10-22.
+## Maintenance notes
+
+Deliberate departures to preserve across future updates:
+
+- **This page is about GM notes and the Holonovel MCP server, not about
+  contributing to the Holonovel codebase.** Do not reintroduce spec-driven
+  development, repository skills, or gate commands.
+- **Any MCP-capable client and model works.** Do not harden the workflow into a
+  Zed-only or single-provider dependency.
+- **Prompt examples are intentionally terse.** Do not expand them back into
+  paragraph-length examples.
+
+_Last updated:_ <!-- @spec:date -->2026-10-24.

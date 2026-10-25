@@ -29,6 +29,25 @@ unless you want it to be.
 Source: spec §5.9 (REQ-088, REQ-095, REQ-096, REQ-117), README.md §2 (Novel,
 State & Recovery).
 
+## Session zero
+
+Session zero sets tone, safety, and the party before the story starts. The built-in
+session-zero prompt walks through all three.
+
+> "Run session zero."
+
+Player signals carry your decisions into every later turn. Five signals exist —
+pace, difficulty, tone, focus, and boundary — and each keeps the value you set and
+when you last changed it.
+
+> "Boundary: no body horror."
+> "Tone: slow-burn dread, not gore."
+
+Signals persist in the GM briefing until you change them. Read the content
+warnings your adventure lists before you start.
+
+Source: spec §5.6 (REQ-069, REQ-128), [Playing the Game](Playing-the-Game).
+
 ## Setting the scene
 
 > "Set the scene: a flooded ossuary. The air is thick with old incense.
@@ -262,4 +281,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ <!-- @spec:date -->2026-10-22.
+_Last updated:_ <!-- @spec:date -->2026-10-24.

@@ -40,6 +40,15 @@ Source: spec §6.1 (Workflow overview).
 
 Source: README.md §1.
 
+## Convert your rulebooks first
+
+If your books are PDFs, HTML, or web pages, run the Convert workflow before the
+build. Convert produces the clean Markdown this workflow reads. See
+[Converting Rulebooks](Converting-Rulebooks) for the source-format handling,
+validation, and output layout.
+
+Source: spec §6.1 (Convert workflow), Appendix G (source conversion).
+
 ## How it works
 
 The Build workflow runs in six phases (§6.2–§6.7):
@@ -137,8 +146,8 @@ Independent Verification workflow (spec §10).
 
 ## See also
 
+- [Converting Rulebooks](Converting-Rulebooks) — the step before the build
 - [Updating a Server](Updating-a-Server) — when the spec changes
-- [Tools](Tools) — the tools your built server registers
-- [Using Zed with Holonovel](Using-Zed-with-Holonovel) — spec-driven development in the editor
+- [Synthesis](Synthesis) — enrich the built server with GM advice and craft
 
-_Last updated:_ <!-- @spec:date -->2026-10-22.
+_Last updated:_ <!-- @spec:date -->2026-10-24.

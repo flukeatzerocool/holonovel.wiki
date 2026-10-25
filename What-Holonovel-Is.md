@@ -120,4 +120,4 @@ good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-_Last updated:_ <!-- @spec:date -->2026-10-22.
+_Last updated:_ <!-- @spec:date -->2026-10-24.

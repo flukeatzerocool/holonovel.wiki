@@ -28,7 +28,7 @@ on first appearance; this page is the consolidated reference.
 | **REQ** | A requirement in the Holonovel specification. Each REQ is a one-paragraph contract stating what the server must do, followed by acceptance criteria. |
 | **Roster** | The permanent character store. Characters saved here survive every campaign and rebuild. Novel-specific changes don't affect roster baselines. |
 | **Ruleset** | A tabletop RPG rulebook — the source material that the builder reads to construct a server. For example: D&D 5e SRD v5.1; any supported rulebook. |
-| **Spec** | Short for "specification." The canonical document is `holonovel.md` — approximately <!-- @spec:line_count -->13,035 lines. |
+| **Spec** | Short for "specification." The canonical document is `holonovel.md` — approximately <!-- @spec:line_count -->13,268 lines. |
 | **Synthesis** | The optional workflow that enriches a server with community GM advice, lore templates, and action patterns. Formerly called Enrichment. Three tiers: Ruleset Wisdom (vendor content), External Synthesis (web research), Internal Synthesis (generated from your Novel state). See also: [Synthesis](Synthesis). |
 | **Tool** | A function the MCP server exposes — dice rolls, character sheets, rules lookup, combat management, world-model navigation. The AI calls tools on your behalf when you describe what you want to do. |
 | **World model** | The spatial simulation layer — rooms, exits, containers, supports, and doors maintained as a real containment graph, not prose. Conventions drawn from the Inform interactive-fiction language. See also: [World and Narrative Model](World-and-Narrative-Model). |
@@ -48,4 +48,4 @@ on first appearance; this page is the consolidated reference.
 - [Style Guide](Style-Guide) — how these pages are written
 - [Tools](Tools) — the server's full tool catalog
 
-_Last updated:_ <!-- @spec:date -->2026-10-22.
+_Last updated:_ <!-- @spec:date -->2026-10-24.
