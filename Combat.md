@@ -107,6 +107,6 @@ Source: spec §5.6 (REQ-043).
 
 - [Game Mastering](Game-Mastering) — scenes, NPCs, countdowns, and narrative tools
 - [Playing the Game](Playing-the-Game) — dice rolls, actions, and signals
-- [World and Narrative Model](World-and-Narrative-Model) — the spatial simulation system
+- [World and Narrative Model](World-and-Narrative-Model) — the Holodeck engine
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

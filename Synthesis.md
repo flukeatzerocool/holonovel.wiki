@@ -11,18 +11,20 @@ produces guidance material — not rules, not mechanics. The output appears in b
 briefings as supplementary content, tagged by provenance so you know where every
 suggestion came from.
 
-Synthesis is three tiers. Each tier is independently activatable and removable. Inert by
-default — the GM activates what matters.
+Ruleset Wisdom is build output, active by default. Three synthesis source categories
+follow: external and internal synthesis are inert until the GM activates them, while
+player-authored items are active immediately. Each source activates independently;
+Ruleset Wisdom and player-authored items persist through revert.
 
-Source: spec §11 (REQ-262 through REQ-268).
+Source: spec §11 (REQ-260 through REQ-268).
 
-## The three tiers
+## Source layers
 
-### Tier 1: Ruleset Wisdom (vendor content)
+### Ruleset Wisdom (build output)
 
 Curated play advice and reference material from established TTRPG communities. Processed
-at build time alongside ruleset extraction. Survives `manage_synthesis (action: revert)`.
-Examples:
+at build time alongside ruleset extraction. Active by default. Survives
+`manage_synthesis (action: revert)`. Examples:
 
 - Dungeon World SRD (GM principles, fronts, moves)
 - Ironsworn: Starforged SRD (vows, progress tracks, oracle moves)
@@ -31,25 +33,34 @@ Examples:
 
 Source: spec §11.4 (REQ-225, REQ-227).
 
-### Tier 2: External Synthesis (web research)
+### External Synthesis (web research)
 
 Community play advice, actual-play breakdowns, and GM discussion gathered from web
-sources. Tagged `[supplementary]`. Removed by `manage_synthesis (action: revert)`. Defaults to
-off — activate it explicitly when you want it.
+sources. Tagged `[supplementary]`. Removed by `manage_synthesis (action: revert)`. Inert
+by default — activate it explicitly when you want it.
 
 Source: spec §11.1 (REQ-227).
 
-### Tier 3: Internal Synthesis (Novel-generated)
+### Internal Synthesis (Novel-generated)
 
 Synthesized from your own Novel state — lore entries, NPC backgrounds, faction goals,
 story journal entries, scene history. Tagged `[supplementary]` with `novel://` source
-URIs. Generated on demand. Removed independently from external synthesis.
+URIs. Generated on demand and inert by default. Removed independently from external
+synthesis.
 
 Source: spec §11.2.
 
+### Player-authored items
+
+The GM can add guidance directly. Player-authored items carry the `[player]` tag and are
+active immediately. They persist through `manage_synthesis (action: revert)` and can be
+deactivated individually.
+
+Source: spec §11 (REQ-260, REQ-260e).
+
 ## Output modules
 
-Synthesis produces content across seven output modules:
+Ruleset Wisdom and synthesis sources produce content across seven output modules:
 
 | Module | What it provides |
 |--------|-----------------|
@@ -68,8 +79,9 @@ Source: spec §11.1 (REQ-080, REQ-159, REQ-225).
 Synthesis activates through natural language during the Build workflow or standalone:
 
 > "Synthesize the server with community GM advice."
-> "Run Synthesis. Tier 2, focused on dungeon design."
-> "Generate Novel synthesis from the current campaign state."
+> "Run external synthesis, focused on dungeon design."
+> "Generate internal synthesis from the current campaign state."
+> "Add a player-authored note: the ossuary floods when the third bell rings."
 
 Use `manage_lore (action: suggest)` to get context-specific suggestions during play based on
 the current scene, NPCs, and lore.
@@ -78,9 +90,8 @@ the current scene, NPCs, and lore.
 
 > "Revert all Synthesis content."
 
-Each tier reverts independently. Ruleset Wisdom (Tier 1) survives revert — it's build
-output, not enrichment. External and Internal Synthesis are removed. The server returns
-to pre-synthesis state.
+External and internal synthesis revert independently. Ruleset Wisdom and player-authored
+items survive revert. The server returns to its pre-synthesis state.
 
 Source: spec §11 (REQ-265).
 
@@ -90,4 +101,4 @@ Source: spec §11 (REQ-265).
 - [Game Mastering](Game-Mastering) — the GM tool surface
 - [Codex](Codex) — your worldbuilding vault
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

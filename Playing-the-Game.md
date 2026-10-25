@@ -42,7 +42,7 @@ a spell being cast without a slot), it's rejected with a corrective suggestion.
 You never see the invalid narration.
 
 Source: spec §5.1 (REQ-003 — roll transparency, REQ-312 — pre-narration
-validation), README.md §2 (Dice).
+validation).
 
 ## Action suggestions
 
@@ -57,8 +57,7 @@ badge's visible tools. Your GM briefing also surfaces proactive Available
 Actions: the most contextually relevant moves given the current scene,
 filtered by what your character can actually do.
 
-Source: spec §5.3 (REQ-023, REQ-084a), §5.8 (REQ-084), README.md §2
-(Action Suggestions).
+Source: spec §5.3 (REQ-023, REQ-084a), §5.8 (REQ-084).
 
 ## Looking up rules
 
@@ -74,7 +73,7 @@ ordered by relevance. Canonical lookups include pointers to related sections
 when the source text cross-references them.
 
 Source: spec §5.1 (REQ-113), §5.2 (REQ-111), §5.3 (REQ-110, REQ-112), §5.8
-(REQ-114) — rules access, README.md §2 (Rules Access).
+(REQ-114) — rules access.
 
 ## Player signals
 
@@ -90,7 +89,7 @@ Five axes: pace, difficulty, tone, focus, and boundary. Each signal carries
 the value you set and when you last updated it. Signals don't get buried in
 chat history — they're part of the GM's briefing every turn.
 
-Source: spec §5.6 (REQ-069, REQ-128), README.md §2 (Player Signal).
+Source: spec §5.6 (REQ-069, REQ-128).
 
 ## Knowledge gating
 
@@ -108,7 +107,7 @@ Every mutation is a snapshot. Undo reverts the last step — 10 levels minimum
 per badge. Redo puts it back. The undo stack survives server restarts.
 Mutations clear the redo stack, matching standard undo/redo semantics.
 
-Source: spec §5.6 (REQ-041, REQ-116). README.md §2 (State & Recovery).
+Source: spec §5.6 (REQ-041, REQ-116).
 
 ## See also
 
@@ -119,4 +118,4 @@ Source: spec §5.6 (REQ-041, REQ-116). README.md §2 (State & Recovery).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

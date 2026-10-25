@@ -2,8 +2,8 @@
 
 **Reference.** For Game Masters and players. A Novel is your entire campaign
 in one file — party, NPCs, scenes, lore, combat state, world model, story
-journal, factions, secrets, everything. This page covers the full Novel
-lifecycle.
+journal, factions, secrets, and the settings that shape play. This page covers
+the full Novel lifecycle and configuration.
 
 ---
 
@@ -25,6 +25,29 @@ checkpoint it, and carry its NPCs into the Codex.
 > "Start a new game called the Dragon Tomb."
 > "Switch to my Ravenloft campaign."
 > "Resume the Sunken Temple game."
+
+---
+
+## Settings and customization
+
+A Novel stores the configuration that shapes its game, not just campaign state.
+Settings travel with the save: export, clone, or checkpoint carries them.
+
+- **Badges.** Each Novel carries its own active badge — Player, Game Master,
+  Observer, or Editor. Badge enforcement is server-side. See [Badges](Badges).
+- **Autonomy.** Four sliders decide how much the AI handles: level,
+  confirmation, safety, and creativity. See [Badges](Badges#autonomy).
+- **Player signals.** Pace, difficulty, tone, focus, and boundary persist in the
+  GM briefing. See [Playing the Game](Playing-the-Game#player-signals).
+- **Narrative directives.** GM-only standing instructions that shape every
+  response. See [Game Mastering](Game-Mastering#narrative-directives).
+- **Synthesis state.** Activation and deactivation are saved with the Novel. See
+  [Synthesis](Synthesis).
+- **Content scope.** Ruleset binding, supplementary rulesets, briefing order,
+  and enabled action patterns decide what appears during play.
+
+Every Novel-scoped setting is saved with the Novel, so a clone or checkpoint
+preserves the exact game you configured.
 
 ---
 
@@ -251,4 +274,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

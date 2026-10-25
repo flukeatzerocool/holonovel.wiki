@@ -2,16 +2,16 @@
 
 Holonovel is an MCP game server that reads tabletop RPG rulebooks and builds a
 running server — dice, combat, character management, rules lookup, narrative
-tools, world model, and campaign persistence. The engine enforces every rule.
+tools, the Holodeck, and campaign persistence. The engine enforces every rule.
 The AI narrates. Build a server for any rulebook — D&D 5e, Starfinder, or your own.
 
 ## What ships in this repo
 
 | Server | What it is | Tools | Resources | Prompts |
 |--------|-----------|-------|-----------|---------|
-| **holonovel** | Ruleset-free world-model base — rooms, things, exits, parser commands, narrative tools | [<!-- @spec:tool_count -->36](Tools) | <!-- @spec:resource_count -->40 | <!-- @spec:prompt_count -->6 |
+| **holonovel** | Ruleset-free Holodeck base — rooms, things, exits, parser commands, narrative tools | [<!-- @spec:tool_count -->36](Tools) | <!-- @spec:resource_count -->40 | <!-- @spec:prompt_count -->6 |
 
-The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->561 requirements,
+The server runs from the specification (`holonovel.md`) — <!-- @spec:req_count -->563 requirements,
 <!-- @spec:verification_workflow_count -->11 verification workflows (<!-- @spec:gate_list -->G0, G0a, G0b, G1, G2, G3, G4, G5, G6, G7, G8). The spec is the permanent artifact;
 servers are rebuilt on demand.
 
@@ -50,7 +50,7 @@ follow the order, or jump to the step you need.
   call. The roster survives every campaign and rebuild. See
   [Character Creation](Character-Creation).
 - **Build a world that remembers.** Rooms, exits, containers, and doors form a
-  real containment graph, not prose. See
+  real containment graph, coupled to scenes, NPCs, and lore. See
   [World and Narrative Model](World-and-Narrative-Model).
 - **Run combat the engine tracks.** Initiative, conditions, and turn order
   survive restarts. See [Combat](Combat).
@@ -75,7 +75,7 @@ page to know what you are reading and whether it is for you.
 | Specification | [`holonovel.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel.md) |
 | README (project overview) | [`README.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/README.md) |
 | Changelog | [`CHANGELOG.md`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/CHANGELOG.md) |
-| World-model base server | [`holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel) |
+| Holodeck base server | [`holonovel/`](https://git.gay/flukeatzerocool/Holonovel/src/branch/main/holonovel) |
 | Issues | [Issues](https://git.gay/flukeatzerocool/Holonovel/issues) |
 
 ## See also
@@ -85,4 +85,4 @@ page to know what you are reading and whether it is for you.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

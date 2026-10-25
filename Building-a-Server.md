@@ -17,12 +17,12 @@ Building involves these workflows:
 |----------|-------------|-----------------|
 | **Convert** | Turn PDF/HTML/web scrape into clean Markdown. Validates structure. | Your rulebook isn't Markdown yet. |
 | **Build** | Read the ruleset, discover mechanics, construct MCP server, verify. | You want a running game server. |
-| **Synthesis** | Add community GM advice, lore templates, and action patterns — three independently removable tiers. | You want GM aids beyond the rulebook. |
+| **Synthesis** | Add Ruleset Wisdom and external, internal, and player-authored guidance — independently activatable sources. | You want GM aids beyond the rulebook. |
 | **Update** | Reconcile an existing server with a revised spec. Gap audit, implement, re-verify. | The spec changed and your server needs to follow. |
 
 The Build workflow supports a **ruleset-free** mode (§6.2) — a build that
-produces a world-model server with the full narrative scaffold,
-world model, parser commands, and badge gating, but no ruleset-specific mechanics. Use
+produces a Holodeck server with the full narrative scaffold, spatial world model,
+parser commands, and Novel-scoped badge gating, but no ruleset-specific mechanics. Use
 this when you want interactive fiction infrastructure without a rulebook.
 
 Source: spec §6.1 (Workflow overview).
@@ -150,4 +150,4 @@ Independent Verification workflow (spec §10).
 - [Updating a Server](Updating-a-Server) — when the spec changes
 - [Synthesis](Synthesis) — enrich the built server with GM advice and craft
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

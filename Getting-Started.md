@@ -39,7 +39,7 @@ npm install
 npm run start
 ```
 
-That's it. The server is running. It gives you the world model — rooms, things,
+That's it. The server is running. It gives you the Holodeck — rooms, things,
 exits, parser commands — plus narrative tools and campaign persistence. No
 rulebook required: you can start freeform roleplay right now.
 
@@ -73,7 +73,7 @@ Source: README.md §1 (config example verified against live holonovel server).
 
 ## Your first session
 
-Open a fresh conversation. Your AI now has access to the world model and
+Open a fresh conversation. Your AI now has access to the Holodeck and
 narrative tools. Here's what you say:
 
 > "Start a new game called the Dragon Tomb."
@@ -98,8 +98,7 @@ you watch.
 
 Your AI Game Master answers. You're playing.
 
-Source: spec §1 (play model), spec §5.5 (badges and access), README.md §2
-(Novel, Character, Badge).
+Source: spec §1 (play model), spec §5.5 (badges and access).
 
 ## What next
 
@@ -113,4 +112,4 @@ Source: spec §1 (play model), spec §5.5 (badges and access), README.md §2
 - [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — the bundled starter Novel
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

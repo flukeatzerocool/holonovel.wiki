@@ -306,12 +306,12 @@ Ask for what you need, then review it before it reaches the table:
 > "Synthesize community GM advice for running a horror rally, then show me what
 > you added."
 
-Synthesis is inert until you activate it. Keep what fits the campaign, revert the
-rest:
+External and internal synthesis are inert until you activate them; Ruleset Wisdom is
+active by default. Keep what fits the campaign, revert the rest:
 
 > "Revert all Synthesis content."
 
-Ruleset Wisdom persists through a revert. Only the enrichment is removed.
+Ruleset Wisdom and player-authored items persist through a revert. External and internal synthesis are removed.
 
 ### Turn synthesized material into notes
 
@@ -549,4 +549,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

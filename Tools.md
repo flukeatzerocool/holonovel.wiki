@@ -114,7 +114,7 @@ full access matrix.
 
 | Tool | Actions | What it does |
 |------|---------|--------------|
-| `manage_synthesis` | run, revert, list, activate, deactivate, toggle, toggle_action, player_add, player_remove, player_list | Run and manage the optional enrichment workflow — community GM advice, lore templates, and action patterns — across three independently removable tiers. |
+| `manage_synthesis` | run, revert, list, activate, deactivate, toggle, toggle_action, player_add, player_remove, player_list | Run and manage Ruleset Wisdom plus external, internal, and player-authored guidance — independently activatable sources. |
 
 ## Session and health
 
@@ -180,4 +180,4 @@ Source: holonovel server source (`holonovel/src/index.ts`), spec §5 (server sur
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Badges](Badges) — the four badges and what each can do
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

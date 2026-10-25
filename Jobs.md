@@ -222,13 +222,14 @@ A running MCP server. Plus four handoff artifacts (plus LICENSE.md):
 
 ## Synthesis
 
-Synthesis augments a server with supplementary guidance across three tiers. It
-runs after Build — you can re-run it at any time without rebuilding.
+Synthesis augments a server with Ruleset Wisdom and three guidance source
+categories: external, internal, and player-authored. It runs after Build — you can
+re-run it at any time without rebuilding.
 
-### Tier 1: Ruleset Wisdom (vendor content)
+### Ruleset Wisdom (build output)
 
-Extracted from your rulebooks and curated vendor content during Build. This
-tier covers seven output modules:
+Extracted from your rulebooks and curated vendor content during Build. Active by
+default. It covers seven output modules:
 
 | Module | Source | Example content |
 |--------|--------|----------------|
@@ -241,12 +242,12 @@ tier covers seven output modules:
 | `narrative_voices` | Inspirational media citations | Tone guidance from Appendix N, suggested viewing |
 
 Ruleset Wisdom needs at least 4 of the 7 modules populated to reach the
-activation threshold. The remaining modules are populated by Tier 2.
+activation threshold. The remaining modules are populated by external synthesis.
 
 Ruleset Wisdom items survive `manage_synthesis (action: revert)` — they're extracted
 from your books, same as spells and monsters.
 
-### Tier 2: External Synthesis (web research)
+### External Synthesis (web research)
 
 Web-sourced GM advice, actual-play breakdowns, designer interviews, and
 community best practices. Tagged with source URLs, confidence scores, and
@@ -254,12 +255,12 @@ freshness timestamps. Refreshed on re-run — stale items are replaced.
 
 > "Find me GM advice and actual-play examples for running horror one-shots."
 
-Tier 2 fills modules that Tier 1 couldn't populate from the ruleset alone.
+External synthesis fills modules that Ruleset Wisdom couldn't populate from the ruleset alone.
 If your book has no inspirational media section, external synthesis provides
 `narrative_voices`. If your book's GM advice is thin, external synthesis
 fills `adventure_advice`.
 
-### Tier 3: Internal Synthesis (Novel-generated)
+### Internal Synthesis (Novel-generated)
 
 Synthesized from your own world state as you play. Re-run periodically during
 a campaign:
@@ -273,26 +274,35 @@ What it generates:
 - Discovered lore becomes lore templates for similar locations
 - Player decisions become action pattern suggestions
 
+### Player-authored items
+
+The GM can add guidance directly. Player-authored items carry the `[player]` tag
+and are active immediately. They survive `manage_synthesis (action: revert)` and
+can be deactivated individually.
+
 ### Activation model
 
-Every synthesis item is inert by default. The GM activates what matters:
+Ruleset Wisdom items are active by default. External and internal synthesis items
+are inert until the GM activates them. Player-authored items are active
+immediately:
 
 > "Activate the goblin voice examples for the Sunken Temple."
 > "Deactivate the horror genre advice — this session is investigation."
 
-Activation state persists with the Novel. Toggle modules on and off at
-runtime. Player-authored items live alongside ruleset and community content.
+Activation state persists with the Novel. Toggle modules on and off at runtime.
 
-### Independent tiers
+### Independent source layers
 
-Each tier has an independent removal boundary:
+Each source has an independent removal boundary:
 
 > "Revert community synthesis — keep the ruleset material."
 
-- Reverting Tier 2 removes all community-sourced items; Tier 1 and 3 survive.
-- Removing Tier 3 removes novel-synthesized items; Tier 1 and 2 survive.
-- `manage_synthesis (action: revert)` removes Tier 2 and Tier 3; Tier 1 (Ruleset
-  Wisdom) survives because it came from your books.
+- Reverting external synthesis removes all community-sourced items; Ruleset
+  Wisdom, internal synthesis, and player-authored items survive.
+- Reverting internal synthesis removes Novel-generated items; the other sources
+  survive.
+- `manage_synthesis (action: revert)` removes external and internal synthesis;
+  Ruleset Wisdom and player-authored items survive.
 
 Re-running synthesis replaces inactive items while preserving everything the
 GM has activated.
@@ -391,4 +401,4 @@ added new tools, verify they appear in your MCP client's tool list after restart
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

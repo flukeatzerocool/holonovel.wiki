@@ -151,14 +151,16 @@ wrong system. See [Codex](Codex) for the full reference.
 
 ### How do I get GM advice for my campaign?
 
-Synthesis adds community GM advice, lore templates, and action patterns to your
-server. Inert by default — you activate it:
+Synthesis adds Ruleset Wisdom plus community GM advice, lore templates, and action
+patterns to your server. Ruleset Wisdom is active by default; external and internal
+synthesis are inert until you activate them:
 
 > "Run Synthesis. Focus on dungeon design."
 
-Three tiers: Ruleset Wisdom (vendor content), External Synthesis (web research),
-Internal Synthesis (generated from your Novel state). Each tier independently
-removable. See [Synthesis](Synthesis).
+Ruleset Wisdom (build output), External Synthesis (web research), Internal Synthesis
+(generated from your Novel state), and player-authored items. Each source activates
+independently; Ruleset Wisdom and player-authored items persist through revert. See
+[Synthesis](Synthesis).
 
 ### I want to add an enemy mid-combat
 
@@ -201,4 +203,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

@@ -60,7 +60,7 @@ Don't: "The roster stores character data across sessions."
 > "Every other AI GM trusts a prompt to keep secrets between badges; Holonovel enforces
 > badge boundaries server-side."
 
-Source: README.md §2 feature blurbs — four-beat cadence (benefit hook, mechanics,
+Source: README feature blurbs — four-beat cadence (benefit hook, mechanics,
 competitive proof, closer).
 
 **Be friendly, not academic.** Write like you're explaining to someone at the table.
@@ -350,7 +350,7 @@ Every page stands alone. A reader should understand it without opening the repos
 But every claim cites its source — a spec section, a REQ number, or a README section —
 so a skeptical reader can verify.
 
-Format: "per REQ-066" or "see spec §6.5" or "source: README.md §2."
+Format: "per REQ-066" or "see spec §6.5" or "source: README.md."
 
 Source: User requirement — self-contained pages with cited sources.
 
@@ -409,4 +409,4 @@ Before publishing a page, verify:
 - [Home](Home) — the page that sets the tone
 - [What Holonovel Is](What-Holonovel-Is) — explanation page following Diátaxis and topic-based design
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

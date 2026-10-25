@@ -1,14 +1,15 @@
 # Badges
 
-**Explanation.** For players and Game Masters. You've heard the term "hat" used
-interchangeably — badges are hats. This page explains what badges are, why they exist,
-and how they work.
+**Explanation.** For players and Game Masters. The older term "hat" is deprecated; the
+canonical term is badge. This page explains what badges are, why they exist, and how they
+work.
 
 ## What badges are
 
-A badge is a role the server enforces. Four badges, switched without restart. Badge
-gating is not a prompt instruction — it is enforced server-side. The response the player
-sees never leaks what the GM knows.
+A badge is a role the server enforces. Badges are Novel-scoped: each Novel carries its own
+active badge, switching Novels loads that Novel's badge, and enforcement runs server-side.
+Four badges, switched without restart. Badge gating is not a prompt instruction. The
+response the player sees never leaks what the GM knows.
 
 Badges are a narrative-integrity feature, not a security boundary. `set_badge` is always
 callable by design — Holonovel targets solo play where the same person wears both roles.
@@ -125,4 +126,4 @@ Source: spec §1 (REQ-307, REQ-308).
 - [What Holonovel Is](What-Holonovel-Is) — why badges exist instead of logins
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

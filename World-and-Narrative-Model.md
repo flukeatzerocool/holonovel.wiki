@@ -1,8 +1,32 @@
 # World and Narrative Model
 
-**Reference.** For Game Masters and builders. Holonovel has two infrastructure
-layers beneath every game — a world model (spatial simulation) and a narrative
-model (story depth). This page covers both in complete detail.
+**Reference.** For Game Masters and builders. The Holodeck is Holonovel's
+simulation engine. It runs on two coupled models — a world model (spatial
+simulation) and a narrative model (story depth) — plus the ruleset mechanics
+that act on both. This page covers the models and the couplings between them.
+
+The Novel is the save file for the engine. The Holodeck runs live; the Novel
+preserves the state.
+
+---
+
+## The Holodeck
+
+The Holodeck is the narrative world model: the core engine that drives the
+simulation. It turns a saved Novel into a running game. The spatial model
+tracks rooms, exits, containers, supports, and doors. The narrative model
+tracks scenes, NPCs, lore, factions, secrets, relationships, vows, countdowns,
+and the story journal. Ruleset mechanics mutate both.
+
+The models are coupled, not adjacent. A scene resolves its location against a
+room. An NPC occupies a physical place. A secret anchors to the place it
+concerns. A countdown's consequence mutates the room it targets. A mechanical
+outcome — damage, a destroyed object, a doused light — changes the world it
+touches. The story journal records the consequence, and later scenes can recall
+it.
+
+The server evaluates the couplings. The AI narrates the result. Nothing is left
+to a "remember this" instruction.
 
 ---
 
@@ -415,10 +439,10 @@ snapshotted together. Undo restores the world to before the encounter existed.
 
 ## See also
 
-- [Game Mastering](Game-Mastering) — the GM workflow that uses these layers
-- [Novels](Novels) — how the world and narrative state persist
+- [Game Mastering](Game-Mastering) — the GM workflow that uses the Holodeck
+- [Novels](Novels) — the save file that preserves Holodeck state
 - [Adventure Modules](Adventure-Modules) — loading authored content into the world
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.

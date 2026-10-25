@@ -90,6 +90,13 @@ Holonovel doesn't pick. The server enforces every mechanic. The AI narrates. The
 Novel preserves everything. D&D 5e ships today. Starfinder tomorrow. One spec. Any
 game. Zero code. Your books. Your server. Your Holodeck.
 
+Rules-aware MCP servers have narrowed that gap: several now enforce mechanics and keep
+durable campaign state. The field still splits the job — one server owns mechanics and
+persistence, another owns retrieval, another owns hosting. In the October 2026
+competitive review, no other reviewed server combined arbitrary rulebook ingestion,
+spatial containment, and server-side role enforcement. Holonovel's difference is that
+combination, not any single feature.
+
 A human Game Master at a physical table gives you social presence no software can
 match. A VTT gives you dynamic lighting and battlemaps. An LLM storyteller gives you
 frictionless start-up. Holonovel gives you something none of them do: rules that
@@ -120,4 +127,4 @@ good at.
 - [Building a Server](Building-a-Server) — bring your own ruleset
 - [Home](Home)
 
-_Last updated:_ <!-- @spec:date -->2026-10-24.
+_Last updated:_ <!-- @spec:date -->2026-10-25.
