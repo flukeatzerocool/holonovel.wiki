@@ -122,4 +122,4 @@ Source: REQ-079, REQ-132.
 - [Using Zed with Holonovel](Using-Zed-with-Holonovel) — turning prose into module-ready scenes
 - [Novels](Novels) — lore export and import
 
-_Last updated:_ <!-- @spec:date -->2026-10-25.
+_Last updated:_ <!-- @spec:date -->2026-10-26.
