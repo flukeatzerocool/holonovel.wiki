@@ -369,10 +369,10 @@ surface-to-sub-workflow mapping in §6.6 determines which sub-workflows to
 run. S1 (tool surface sweep) is always selected when new tools are added.
 
 Example: if only badge gating changed, only S6 (cross-badge boundary
-enforcement), S14h (Player badge `manage_session (action: health)`), and S20 are
+enforcement), S14h (Player badge `manage_diagnostics (action: health)`), and S20 are
 selected. Combat, search, and lore scenarios are skipped.
 
-After verification, the server process is restarted and `manage_session (action: health)`
+After verification, the server process is restarted and `manage_diagnostics (action: health)`
 confirms the updated specification version.
 
 ### What survives
@@ -389,7 +389,7 @@ notice the server changed underneath them.
 
 ### After the update
 
-Run `manage_session (action: health)` to confirm the server reports the new spec
+Run `manage_diagnostics (action: health)` to confirm the server reports the new spec
 version. Check that your existing Novels resume without errors. If the update
 added new tools, verify they appear in your MCP client's tool list after restart.
 
@@ -401,4 +401,4 @@ added new tools, verify they appear in your MCP client's tool list after restart
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.

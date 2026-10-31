@@ -90,7 +90,7 @@ what each enables.
    boundaries respected).
 2. Check the entry is enabled: `manage_lore (action: toggle)` may have disabled it.
 3. Check the token budget: if lore entries exceed `TTRPG_MAX_LORE_TOKENS`,
-   low-priority entries are omitted. `manage_session (action: health)` reports
+   low-priority entries are omitted. `manage_diagnostics (action: health)` reports
    suppression counts.
 4. Check badge scope: `game_master` entries don't appear in Player badge briefing.
 
@@ -99,7 +99,7 @@ what each enables.
 Combat state should survive restarts. If it didn't:
 
 1. Check that `TTRPG_NOVEL` is set to the correct Novel slug.
-2. Check `manage_session (action: health)` for corruption warnings — a corrupt state file
+2. Check `manage_diagnostics (action: health)` for corruption warnings — a corrupt state file
    triggers structured recovery (auto-restore from `.bak`).
 3. If both primary and backup are corrupt, the server reports which keys could
    not be parsed. Export what you can, start a fresh Novel, and re-import.
@@ -203,4 +203,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.

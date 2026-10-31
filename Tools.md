@@ -5,14 +5,14 @@ to know what the server can do. No prerequisites — this page describes the too
 don't need a running server to read it. You'll walk away with a complete catalog of
 every tool the base holonovel server registers, grouped by function.
 
-The holonovel server registers **<!-- @spec:tool_count -->36 tools**, **<!-- @spec:resource_count -->40 resources**, and **<!-- @spec:prompt_count -->6 prompts**.
+The holonovel server registers **<!-- @spec:tool_count -->37 tools**, **<!-- @spec:resource_count -->40 resources**, and **<!-- @spec:prompt_count -->6 prompts**.
 Each tool is an *action-discriminator*: one tool name, with an `action` parameter that
 selects what it does. So where the old surface exposed `create_character`, `set_lore_entry`,
 and `spec_health` as separate tools, today those are `manage_character (action: create)`,
-`manage_lore (action: set)`, and `manage_session (action: health)`. Installed ruleset
+`manage_lore (action: set)`, and `manage_diagnostics (action: health)`. Installed ruleset
 packages register their own tools at runtime under a `<slug>_` prefix (for example
 `mothership_search_rules`), so those aren't listed here — run
-`manage_session (action: discover)` or `manage_ruleset (action: list)` to see the
+`manage_context (action: discover)` or `manage_ruleset (action: list)` to see the
 live set for your server. Resources and prompts are summarized at the end.
 
 Each entry names the tool, its actions, and what it does. Most mutation actions are
@@ -120,7 +120,8 @@ full access matrix.
 
 | Tool | Actions | What it does |
 |------|---------|--------------|
-| `manage_session` | recap, verbosity, briefing_order, compress, health, subscribe, discover, category, event, history | Summarize the session, set output verbosity, reorder the badge briefing, compress the audit log, report `spec_health`, subscribe to event notifications, and discover or read the event log. |
+| `manage_context` | recap, verbosity, briefing_order, discover | Summarize the session, set output verbosity, reorder the badge briefing, and discover tools. |
+| `manage_diagnostics` | health, compress, compact, subscribe, category, event, history, verify, replay, visibility_check, visibility_audit | Report `spec_health`, summarize or compact the audit log, subscribe to event notifications, read the event log, verify or replay state, and scan for GM-only disclosure. |
 
 ## Belief, identity, and causal state
 
@@ -180,4 +181,4 @@ Source: holonovel server source (`holonovel/src/index.ts`), spec §5 (server sur
 - [What Holonovel Is](What-Holonovel-Is) — why the engine enforces and the AI narrates
 - [Badges](Badges) — the four badges and what each can do
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.

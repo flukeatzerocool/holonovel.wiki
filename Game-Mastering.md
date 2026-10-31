@@ -265,7 +265,7 @@ Source: spec §5.9 (REQ-096), Appendix Q (Novel Interchange Format).
 > "Recap the session."
 > "How's the game looking?"
 
-Session recaps summarize recent activity. `manage_session (action: health)` reports the
+Session recaps summarize recent activity. `manage_diagnostics (action: health)` reports the
 `spec_health` summary — per-Novel metrics: NPC count, lore count, audit log size,
 snapshot depth, file size, and a `healthy` flag.
 
@@ -278,4 +278,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.

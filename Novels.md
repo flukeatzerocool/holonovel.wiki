@@ -248,7 +248,7 @@ Reports per-Novel metrics:
 | Corruption status | Whether the file passed integrity checks |
 | Healthy flag | `true` if all checks pass |
 
-If corruption is detected, `manage_session (action: health)` reports which property
+If corruption is detected, `manage_diagnostics (action: health)` reports which property
 groups failed validation and whether auto-recovery from `.bak` succeeded.
 
 ---
@@ -274,4 +274,4 @@ parsed and offers structured recovery — export what you can.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.

@@ -418,7 +418,7 @@ record, and the engine remembers it forever.
 > "Record: Sister Mora revealed the High Priest's betrayal. She joined the
 > party."
 
-Journal entries survive every rebuild. They are surfaced in `manage_session (action: recap)`,
+Journal entries survive every rebuild. They are surfaced in `manage_context (action: recap)`,
 `badge_briefing`, and `manage_novel (action: export)`. The journal is typed — each entry has a
 category (decision, moment, revelation, bond, consequence) and a timestamp.
 
@@ -445,4 +445,4 @@ snapshotted together. Undo restores the world to before the encounter existed.
 
 ---
 
-_Last updated:_ <!-- @spec:date -->2026-10-26.
+_Last updated:_ <!-- @spec:date -->2026-10-31.
