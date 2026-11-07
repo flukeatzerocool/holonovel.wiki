@@ -112,4 +112,4 @@ Source: spec §1 (play model), spec §5.5 (badges and access).
 - [Playing Torre Nosferatu](Playing-Torre-Nosferatu) — the bundled starter Novel
 - [FAQ](FAQ) — common setup problems and solutions
 
-_Last updated:_ <!-- @spec:date -->2026-10-31.
+_Last updated:_ <!-- @spec:date -->2026-11-07.

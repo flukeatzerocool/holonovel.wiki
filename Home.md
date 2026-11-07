@@ -85,4 +85,4 @@ page to know what you are reading and whether it is for you.
 - [Style Guide](Style-Guide) — how these pages are written
 - [FAQ](FAQ) — common problems, fast answers
 
-_Last updated:_ <!-- @spec:date -->2026-10-31.
+_Last updated:_ <!-- @spec:date -->2026-11-07.

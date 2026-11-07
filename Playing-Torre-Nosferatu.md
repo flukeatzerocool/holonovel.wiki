@@ -152,4 +152,4 @@ packaged Novel, or to `off` and create a Novel by hand.
 - [Novels](Novels) — the full campaign lifecycle
 - [Codex](Codex) — keep the people and places for another campaign
 
-_Last updated:_ <!-- @spec:date -->2026-10-31.
+_Last updated:_ <!-- @spec:date -->2026-11-07.
