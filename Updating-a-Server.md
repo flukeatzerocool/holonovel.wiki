@@ -3,6 +3,21 @@
 **How-to.** For builders with an existing Holonovel server. The specification has
 changed. Your server needs to follow — without losing your campaigns.
 
+> **Running the packaged server (`npx holonovel`)?** You do not need this page's
+> build workflow. `npx -y holonovel` always runs the latest published version;
+> when a format changes, older campaigns re-stamp automatically at the next start
+> and the originals are backed up beside them. To reconcile on demand, run
+> `npx -y holonovel update` (`--dry-run` previews; `--json` is machine-readable).
+> Backups are `*.bak-<epoch>` for campaigns, roster, codex, and server notes, and
+> `rulesets-backup-<slug>-<timestamp>` for packages; to roll back, stop the
+> server and copy the backup over the original. Installed rulesets built outside
+> this repository are re-stamped at the current package format when they pass
+> the package gates, otherwise they are reported deferred with the reason. Set
+> `TTRPG_AUTO_MIGRATE=off` to stop the automatic startup write, and pin a release
+> with `npx -y holonovel@2026.11.08` when you want to stay put. The rest of this
+> page is for people who build and maintain their own server from the
+> specification.
+
 ## When to update
 
 The specification (`holonovel.md`) is a living document. It improves — new requirements,
