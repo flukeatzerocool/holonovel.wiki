@@ -203,4 +203,4 @@ Source: spec §6.6 (exit criteria).
 - [Glossary](Glossary) — every Holonovel term defined
 - [Character Creation](Character-Creation) — building your character
 
-_Last updated:_ <!-- @spec:date -->2026-11-07.
+_Last updated:_ <!-- @spec:date -->2026-11-08.

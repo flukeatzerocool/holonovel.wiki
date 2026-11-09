@@ -15,8 +15,8 @@ own light. Count Orlok rides the edge of your candle and never crosses it.
 
 The tower is authored, not generated. Rooms, items, and changes persist.
 Backtracking returns you to the floor you altered, not a fresh one. The Novel
-holds 85 rooms, six NPCs, and 17 lore entries, with two countdowns: **The
-Candle** (60 wax) and **Dread** (8).
+holds 94 rooms, six NPCs, and 17 lore entries, with three countdowns: **The
+Candle** (starts at 30 of 100), **Dread** (8), and **Matches**.
 
 Source: REQ-565, `holonovel/content/torre-nosferatu.source.json`.
 
@@ -152,4 +152,4 @@ packaged Novel, or to `off` and create a Novel by hand.
 - [Novels](Novels) — the full campaign lifecycle
 - [Codex](Codex) — keep the people and places for another campaign
 
-_Last updated:_ <!-- @spec:date -->2026-11-07.
+_Last updated:_ <!-- @spec:date -->2026-11-08.

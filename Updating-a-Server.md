@@ -114,4 +114,4 @@ verify they appear in your MCP client's tool list after restart.
 - [Building a Server](Building-a-Server) — building from scratch
 - [FAQ](FAQ) — common update issues
 
-_Last updated:_ <!-- @spec:date -->2026-11-07.
+_Last updated:_ <!-- @spec:date -->2026-11-08.

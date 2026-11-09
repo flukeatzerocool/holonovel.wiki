@@ -549,4 +549,4 @@ Deliberate departures to preserve across future updates:
 - **Prompt examples are intentionally terse.** Do not expand them back into
   paragraph-length examples.
 
-_Last updated:_ <!-- @spec:date -->2026-11-07.
+_Last updated:_ <!-- @spec:date -->2026-11-08.
