@@ -70,6 +70,16 @@ rm .holonovel-state/starter-seeded.json
 
 The server seeds the Novel only when both the save and the sentinel are absent.
 
+### Put on the Player badge
+
+The seeded Novel starts on the Editor badge (`none`), which sees everything
+the Game Master sees. Put on the Player badge before you play:
+
+> "Put on my Player badge. Let's play."
+
+The Player badge sees shared lore and what the character has learned; the
+Editor badge remains available for inspecting state and editing the Novel.
+
 ## The loop
 
 1. **Find the light.** Wax is the clock. A stub, a pool, or a cache buys another
@@ -152,4 +162,4 @@ packaged Novel, or to `off` and create a Novel by hand.
 - [Novels](Novels) — the full campaign lifecycle
 - [Codex](Codex) — keep the people and places for another campaign
 
-_Last updated:_ <!-- @spec:date -->2026-11-08.
+_Last updated:_ <!-- @spec:date -->2026-11-16.
