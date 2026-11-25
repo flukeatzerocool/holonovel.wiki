@@ -85,4 +85,4 @@ Build the ruleset from your converted Markdown. See
 - Holonovel spec Appendix G (source conversion)
 - Holonovel spec Appendix H (preparation checklist)
 
-_Last updated:_ <!-- @spec:date -->2026-11-19.
+_Last updated:_ <!-- @spec:date -->2026-11-25.

@@ -278,4 +278,4 @@ Source: spec §5.9 (REQ-093, REQ-097).
 - [Novels](Novels) — lore export and import
 - [Playing the Game](Playing-the-Game) — the player side
 
-_Last updated:_ <!-- @spec:date -->2026-11-19.
+_Last updated:_ <!-- @spec:date -->2026-11-25.
