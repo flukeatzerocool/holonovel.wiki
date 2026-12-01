@@ -109,4 +109,4 @@ Source: spec §5.6 (REQ-043).
 - [Playing the Game](Playing-the-Game) — dice rolls, actions, and signals
 - [World and Narrative Model](World-and-Narrative-Model) — the Holodeck engine
 
-_Last updated:_ <!-- @spec:date -->2026-11-25.
+_Last updated:_ <!-- @spec:date -->2026-11-30.
