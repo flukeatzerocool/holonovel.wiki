@@ -8,15 +8,16 @@ known how to resume, remove, or reset it.
 ## What Torre Nosferatu is
 
 Torre Nosferatu is a ruleset-free gothic-horror Novel that ships with a fresh
-Holonovel install. You wake at the top of a seven-floor tower with one candle
-and no memory of climbing. Every floor hides a key to the stair down. The wax
+Holonovel install. You wake at the top of a seven-place tower with one candle
+and no memory of climbing. Each place hides a key to the stair down. The wax
 burns with every step. Five strangers are hunting the same exit, each on their
-own light. Count Orlok rides the edge of your candle and never crosses it.
+own clock. Count Orlok rides the edge of your candle and never crosses it.
 
 The tower is authored, not generated. Rooms, items, and changes persist.
-Backtracking returns you to the floor you altered, not a fresh one. The Novel
-holds 94 rooms, six NPCs, and 17 lore entries, with three countdowns: **The
-Candle** (starts at 30 of 100), **Dread** (8), and **Matches**.
+Backtracking returns you to the place you altered, not a fresh one. The Novel
+holds 36 rooms across seven named places and the threshold, six NPCs, 14
+countdowns, and 17 lore entries. It starts with 21 of 42 wax; seven bundles add
+three each, and the designed descent is 35 transitions.
 
 Source: REQ-565, `holonovel/content/torre-nosferatu.source.json`.
 
@@ -31,9 +32,10 @@ teaches the parts every Holonovel game shares:
 - Watching a countdown change the pressure.
 - Discovering lore by keyword rather than by exposition.
 
-The Spire, the top floor, is a gentle tutorial: wax, exploration, and at most one
-teaching creature. Social play, Dread, and traps begin on the sixth floor and
-deepen as you descend.
+The Spire, the arrival room, is a gentle tutorial: the first wax, the first
+portrait, and the first choice. Each place below adds one decision that is not
+walking — a bargain, a trap, a rival's cache — and the difficulty is the
+decision, not route recall.
 
 ## Start it
 
@@ -50,8 +52,9 @@ If the Novel is already active, resume it by name:
 
 > "Resume Torre Nosferatu."
 
-The server's data directory is set by `TTRPG_DATA_DIR`. It defaults to
-`.holonovel-state` inside the server checkout.
+The server's data directory is set by `TTRPG_DATA_DIR`. It defaults to the
+per-OS user-data location; an existing `.holonovel-state` beside the server is
+preserved.
 
 ### Opt out
 
@@ -80,15 +83,30 @@ the Game Master sees. Put on the Player badge before you play:
 The Player badge sees shared lore and what the character has learned; the
 Editor badge remains available for inspecting state and editing the Novel.
 
+## The seven places
+
+| Floor | Place | Survivor | The decision |
+|---|---|---|---|
+| 7 | The Long Gallery | — | The painted key or the Mirror Room |
+| 6 | The Counting House | Nadja | The ledger, the boxes, or her terms |
+| 5 | The Velvet Salon | Ilona | Her candle or the boudoir key |
+| 4 | The Vitrine | Sister Marta | The jar or a page for the combination |
+| 3 | The Long Table | Vlask | The tallow vat or the dry stores |
+| 2 | The Sleepers | Petr | Wake him or search the bell room |
+| 1 | The Muster | Nadja's clock | Pay, force the bar, or find the guard-room key |
+
+The threshold, **Beyond the Threshold**, lies past The Antechamber's exit.
+
 ## The loop
 
-1. **Find the light.** Wax is the clock. A stub, a pool, or a cache buys another
-   stretch of play.
-2. **Find the key.** Each floor's key unlocks the stair down. The floors are
-   winding graphs: several stairwells, loops, and dead ends.
-3. **Choose the company.** The five survivors trade, hoard, and race. Warmth and
-   cruelty both count. They are not a party; they are a crowd with the same
-   problem.
+1. **Find the light.** Wax is the clock. Seven bundles add three each; the
+   designed path leaves two wax after the hazards.
+2. **Find the key.** Each place's key unlocks the stair down. The main room
+   connects to both the key room and the hazard; the hazard is on the only
+   winning route, and the stair stays locked until the key is in hand.
+3. **Choose the company.** The five survivors trade, hoard, and race on clocks.
+   A bargain or threat can retreat a cache; a wax reserve that fires turns the
+   survivor hostile.
 4. **Watch the weather.** Dread is the tower's mood. It rises with cruelty and
    with time, and it changes how close Orlok can come.
 5. **Reach the ground floor.** The front door is the only exit. Escape on your
@@ -100,8 +118,8 @@ match to relight it does the same. He does not chase; he collects.
 ## The cast and the threat
 
 The survivors are Vlask the hoarder, Sister Marta the archivist, Ilona the
-bitten, Petr the innocent, and Nadja the rival. Each has a voice, a goal, and a
-reason to spend your wax or save it. Count Orlok is the sixth.
+bitten, Petr the innocent, and Nadja the rival. Each has a voice, a goal, a wax
+reserve, and a cache clock. Count Orlok is the sixth.
 
 Orlok is not a combat encounter. He is the consequence of running out of light.
 He speaks rarely, only when Dread shifts, and never explains himself. The
@@ -115,17 +133,21 @@ details below stay behind a spoiler fold.
 <details>
 <summary>Open the four-beat walkthrough</summary>
 
-1. **Setup — the Spire.** You wake at the top. The first wax is within reach.
-   The figure at the light's edge is unnamed. The floor teaches "find wax, keep
-   the flame" without naming a mechanic.
-2. **Escalation — the descent.** The tower becomes a graph. Keys, locks, and
-   backtracking replace a straight corridor. The first survivor appears, and the
-   question becomes whether to share light.
-3. **Turning point — the social floors.** The survivors' agendas surface.
-   Dread begins to read as weather. Orlok's distance tracks the light. A bargain
-   can save wax or cost you the exit.
-4. **Climax — the ground floor.** The front door, the last key, and the last of
-   the candle. The ending is earned by the light you kept, not by a roll.
+1. **Setup — The Spire.** You wake at the top. The first wax is within reach,
+   the portrait watches, and the sealed stair up is a dead end. The floor
+   teaches "find wax, keep the flame" without naming a mechanic.
+2. **Escalation — The Long Gallery and The Counting House.** The mirror gives
+   back the room and not you. Nadja sells the ledger answer and races you to
+   the strongroom cache. The first survivor choice is whether to pay her or
+   outwalk her clock.
+3. **Turning point — the middle places.** Ilona trades light for passage and
+   drains wax when lit; Marta trades the jar's combination for a page; Vlask
+   sells wax and strips the tallow. Dread reads as weather, and the caches fire
+   if you linger.
+4. **Climax — The Sleepers and The Muster.** Petr's kindness costs wax, the
+   bell room offers the second key, and the last floor asks you to pay Nadja,
+   force the bar, or reach the guard-room key before her final clock. The
+   ending is earned by the light you kept, not by a roll.
 
 </details>
 
@@ -162,4 +184,4 @@ packaged Novel, or to `off` and create a Novel by hand.
 - [Novels](Novels) — the full campaign lifecycle
 - [Codex](Codex) — keep the people and places for another campaign
 
-_Last updated:_ <!-- @spec:date -->2026-11-30.
+_Last updated:_ <!-- @spec:date -->2026-12-12.
