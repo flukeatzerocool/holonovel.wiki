@@ -16,7 +16,7 @@ own clock. Count Orlok rides the edge of your candle and never crosses it.
 The tower is authored, not generated. Rooms, items, and changes persist.
 Backtracking returns you to the place you altered, not a fresh one. The Novel
 holds 36 rooms across seven named places and the threshold, six NPCs, 14
-countdowns, and 17 lore entries. It starts with 21 of 42 wax; seven bundles add
+countdowns, and 16 lore entries. It starts with 21 of 42 wax; seven bundles add
 three each, and the designed descent is 35 transitions.
 
 Source: REQ-565, `holonovel/content/torre-nosferatu.source.json`.
@@ -87,13 +87,13 @@ Editor badge remains available for inspecting state and editing the Novel.
 
 | Floor | Place | Survivor | The decision |
 |---|---|---|---|
-| 7 | The Long Gallery | — | The painted key or the Mirror Room |
-| 6 | The Counting House | Nadja | The ledger, the boxes, or her terms |
-| 5 | The Velvet Salon | Ilona | Her candle or the boudoir key |
-| 4 | The Vitrine | Sister Marta | The jar or a page for the combination |
-| 3 | The Long Table | Vlask | The tallow vat or the dry stores |
-| 2 | The Sleepers | Petr | Wake him or search the bell room |
-| 1 | The Muster | Nadja's clock | Pay, force the bar, or find the guard-room key |
+| 7 | The Long Gallery | — | The painted key's price or the Mirror Room's key |
+| 6 | The Counting House | Nadja | Her ledger, the strongroom cache, or the sixth-floor key |
+| 5 | The Velvet Salon | Ilona | Ilona's price or the boudoir key |
+| 4 | The Vitrine | Sister Marta | The sealed key jar or Marta's catalogue |
+| 3 | The Long Table | Vlask | Vlask's cache or the larder key |
+| 2 | The Sleepers | Petr | Petr's offered light or the bell room |
+| 1 | The Muster | Nadja's clock | Her price, the guard-room key, or the exit door |
 
 The threshold, **Beyond the Threshold**, lies past The Antechamber's exit.
 
@@ -107,13 +107,13 @@ The threshold, **Beyond the Threshold**, lies past The Antechamber's exit.
 3. **Choose the company.** The five survivors trade, hoard, and race on clocks.
    A bargain or threat can retreat a cache; a wax reserve that fires turns the
    survivor hostile.
-4. **Watch the weather.** Dread is the tower's mood. It rises with cruelty and
-   with time, and it changes how close Orlok can come.
+4. **Watch the count.** Dread is the tower's count. It rises one step at each
+   of the six landings, and it sets how likely a trap is to snuff your candle.
 5. **Reach the ground floor.** The front door is the only exit. Escape on your
-   own light, not another's wake.
+   own light.
 
-When the candle gutters, Orlok closes the last of the dark. A snuff with no
-match to relight it does the same. He does not chase; he collects.
+When the candle gutters with a match in hand, the light holds for three more
+ticks. A snuff with no match is the end. He does not chase; he collects.
 
 ## The cast and the threat
 
@@ -122,7 +122,7 @@ bitten, Petr the innocent, and Nadja the rival. Each has a voice, a goal, a wax
 reserve, and a cache clock. Count Orlok is the sixth.
 
 Orlok is not a combat encounter. He is the consequence of running out of light.
-He speaks rarely, only when Dread shifts, and never explains himself. The
+He speaks rarely, never answers a question, and never explains himself. The
 outline is the character: a long, thin silhouette at the edge of the flame.
 
 ## A spoiler-safe walkthrough
@@ -140,14 +140,16 @@ details below stay behind a spoiler fold.
    back the room and not you. Nadja sells the ledger answer and races you to
    the strongroom cache. The first survivor choice is whether to pay her or
    outwalk her clock.
-3. **Turning point — the middle places.** Ilona trades light for passage and
-   drains wax when lit; Marta trades the jar's combination for a page; Vlask
-   sells wax and strips the tallow. Dread reads as weather, and the caches fire
-   if you linger.
-4. **Climax — The Sleepers and The Muster.** Petr's kindness costs wax, the
-   bell room offers the second key, and the last floor asks you to pay Nadja,
-   force the bar, or reach the guard-room key before her final clock. The
-   ending is earned by the light you kept, not by a roll.
+3. **Turning point — the middle places.** Ilona trades what she knows for a
+   match she will not spend; Marta keeps the catalogue and sells pages; Vlask
+   counts his cache and names a price. Dread reads as a count, and each
+   survivor's cache fills as you enter their room, take their floor key, or
+   start their stair.
+4. **Climax — The Sleepers and The Muster.** Petr's offered light costs him
+   wax, the bell room offers the second key, and the last floor asks you to pay
+   Nadja, reach the guard-room key before her final clock, or spend the
+   first-floor key on the exit door. The ending is earned by the light you
+   kept, not by a roll.
 
 </details>
 
@@ -184,4 +186,4 @@ packaged Novel, or to `off` and create a Novel by hand.
 - [Novels](Novels) — the full campaign lifecycle
 - [Codex](Codex) — keep the people and places for another campaign
 
-_Last updated:_ <!-- @spec:date -->2026-12-12.
+_Last updated:_ <!-- @spec:date -->2026-12-13.
