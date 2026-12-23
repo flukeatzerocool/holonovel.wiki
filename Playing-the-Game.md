@@ -118,4 +118,4 @@ Source: spec §5.6 (REQ-041, REQ-116).
 - [Game Mastering](Game-Mastering) — the other side of the screen
 - [FAQ](FAQ) — common issues
 
-_Last updated:_ <!-- @spec:date -->2026-12-13.
+_Last updated:_ <!-- @spec:date -->2026-12-23.
